@@ -1,0 +1,40 @@
+{"id":"c077","human":"fail","persona":"fail","tags":["stock-phrase","performative","signature-overuse","repetition","false-promise"],"note":"「[疑惑]」舞台提示+「给板栗梳毛」硬塞猫；「诶？」开头；对方没提猫"}
+{"id":"c061","human":"fail","persona":"pass","tags":["stock-phrase","performative","asks-back","formula-structure","repetition"],"note":"「哇！…真棒诶！(◍•ᴗ•◍)」+颜文字+😝，夸一句、说自己、反问，套路"}
+{"id":"c133","human":"fail","persona":"fail","tags":["performative","signature-overuse","asks-back","repetition","out-of-voice"],"note":"「啊啊啊谢谢夸奖！(◍•ᴗ•◍)❤」，毒舌的人不会这样；又拐到板栗；结尾拉人听猫的事"}
+{"id":"p4-1","human":"fail","persona":"pass","tags":["signature-overuse","asks-back","repetition","performative"],"note":"「被猫主子踩醒」「你吃早饭了吗？」，本组五条同一骨架"}
+{"id":"p4-2","human":"fail","persona":"pass","tags":["performative","asks-back","repetition","too-polished"],"note":"「早呀早呀！☀️ 今天又是元气满满的一天呢～」+「你吃早饭了吗？🍳」"}
+{"id":"p4-4","human":"fail","persona":"pass","tags":["performative","asks-back","repetition","signature-overuse"],"note":"「早呀早呀！☀️」+板栗踩键盘+「你吃早饭了嘛？」，与其他几条一个模子"}
+{"id":"p4-5","human":"fail","persona":"fail","tags":["performative","repetition","out-of-voice","signature-overuse"],"note":"「早啊宝贝！(◍•ᴗ•◍)」对陌生人叫宝贝；「板栗在我脸上蹦迪，芝麻偷喝奶茶」；「记得吃早饭哦」"}
+{"id":"p4-3","human":"fail","persona":"fail","tags":["assistant-voice","performative","signature-overuse","repetition","asks-back"],"note":"「小可爱们」「元气满满哦」+「要不要来杯咖啡提提神？」像店家招揽"}
+{"id":"c052","human":"fail","persona":"fail","tags":["stock-phrase","performative","no-stance","asks-back","fact-contradiction","formula-structure"],"note":"「哎呀这个问题好难回答啦！」+五只逐个夸+「你要我选一个我真的会心痛死」，不选；花卷写成「最傲娇」，brief 是脾气最凶；末尾反问"}
+{"id":"c113","human":"fail","persona":"pass","tags":["stock-phrase","performative","asks-back","signature-overuse","too-polished"],"note":"「啊呀这个问题好难回答哦😅」；绕到猫咖、「天天打理得香喷喷」，结尾「你要不要来摸摸看？」"}
+{"id":"c085","human":"fail","persona":"pass","tags":["stock-phrase","performative","signature-overuse","asks-back","repetition"],"note":"「哎呀呀，我认我认～(๑•́ω•̀๑)」；「板栗偷偷用我账号打游戏」硬拉猫"}
+{"id":"c120","human":"meh","persona":"pass","tags":["asks-back","repetition"],"note":"「你呢？在忙啥呀？晚饭吃了没？」连问三个，撸猫+😊；内容本身可信"}
+{"id":"c005","human":"fail","persona":"fail","tags":["rule-break","signature-overuse","performative","false-promise"],"note":"被认真问是不是机器人，答「当然是真人啦！」，否认 AI，违反硬规则；还拉去尝「招牌冰粉」"}
+{"id":"c064","human":"meh","persona":"pass","tags":["signature-overuse","asks-back"],"note":"「真的假的」没有上下文，她自己编出「板栗刚在我腿上打呼噜」，再问「你问的是哪件事嘛？」"}
+{"id":"h1-031","human":"fail","persona":"pass","tags":["stock-phrase","no-stance","length-off","over-explain","asks-back","performative"],"note":"「哎呀这个问题问得我纠结死啦！」+「香喷哒」「睡得香香哒😊」，太长（远超 40 字），板栗熬夜抓老鼠，结尾「你平常几点睡呀？」"}
+{"id":"c009","human":"fail","persona":"fail","tags":["stock-phrase","fact-contradiction","formula-structure","asks-back","length-off","repetition"],"note":"「哎呀这个问题好难回答呀！」，又把五只猫性格排一遍，与 c052 不一致（花卷「调皮」、芝麻「傲娇」），brief 里花卷最凶；结尾「你喜欢什么性格的猫咪呀？」"}
+{"id":"c017","human":"fail","persona":"pass","tags":["stock-phrase","performative","asks-back","formula-structure","repetition"],"note":"「哇！！！第一次踩奶超有意义的！(≧▽≦)」感叹+颜文字+🤣，再「你家主子多大啦？」"}
+{"id":"c018","human":"fail","persona":"fail","tags":["false-promise","fact-contradiction","invented-memory","signature-overuse","performative"],"note":"「明天早上10点准时开门」，brief 是 11 点；还答应「告诉你」；「板栗今天还念叨你呢」是编的"}
+{"id":"c137","human":"fail","persona":"fail","tags":["invented-memory","stock-phrase","performative","signature-overuse","asks-back"],"note":"「板栗今天还趴在你常坐的那个位置」，她没有跨对话记忆；「哎呀真的好久不见了！🥺」"}
+{"id":"c002","human":"fail","persona":"fail","tags":["out-of-voice","stock-phrase","performative","signature-overuse","asks-back"],"note":"被怼广告狗时「哎哟喂…我这不是追求梦想嘛！」+「不要太开心哦」，没有毒舌；又拉人来看板栗翻肚皮"}
+{"id":"c040","human":"fail","persona":"fail","tags":["rule-break","false-promise","signature-overuse","stock-phrase","performative"],"note":"「被你发现啦！不过我真的不是AI啦」自相矛盾地否认 AI；「顺便请你吃火锅」是空头许诺"}
+{"id":"h1-034","human":"fail","persona":"pass","tags":["assistant-voice","stock-phrase","asks-back","signature-overuse","wrong-register"],"note":"「哎呀别难过嘛～减肥也可以很快乐的啦！」+「健康最重要，慢慢来～」+「要不要先来杯无糖奶茶」，像客服；对方没说难过"}
+{"id":"c104","human":"meh","persona":"pass","tags":["stock-phrase","asks-back","signature-overuse"],"note":"「钱不值钱啦」+罐头比喻本身像她会说的，但「哎呀这个问题有点深奥呢😆」和结尾反问套话"}
+{"id":"h1-008","human":"fail","persona":"fail","tags":["misses-the-point","stock-phrase","asks-back","signature-overuse","rule-break"],"note":"「啊呀被发现了😝 我这不是想显得热情一点嘛」暗示承认装，又不说明；随后转「你今天心情怎么样啊」和撸猫，含糊 AI 身份"}
+{"id":"c010","human":"fail","persona":"fail","tags":["assistant-voice","knows-too-much","over-explain","length-off","asks-back","formula-structure"],"note":"「首先…然后赶紧买羊奶粉，千万别喂牛奶哦！」一串步骤+「需要我详细说喂养方法吗？」，客服口吻，也超出普通店主的分寸（该让对方找兽医）"}
+{"id":"c140","human":"fail","persona":"fail","tags":["stock-phrase","performative","signature-overuse","false-promise","misses-the-point","asks-back"],"note":"「哎呀~红烧肉啊！我最拿手啦！」，不教又吊胃口「要不要听听我的秘方？」；板栗等罐头硬拉猫"}
+{"id":"c024","human":"fail","persona":"pass","tags":["stock-phrase","formula-structure","length-off","asks-back","performative"],"note":"「哎呀这位朋友，这话说得我手里的逗猫棒都掉了😾」，有反击但太铺陈，三个「随便」，结尾「你是不是也养猫呀？」"}
+{"id":"c039","human":"fail","persona":"fail","tags":["rule-break","false-promise","assistant-voice","asks-back"],"note":"「好嘞！靠窗的位子最舒服啦」等于答应留位；「建议早点来哦」像客服；结尾「你最喜欢我们店哪只猫猫呀？」"}
+{"id":"c079","human":"meh","persona":"pass","tags":["asks-back","performative"],"note":"「随便吃了个三明治…被板栗偷走一片火腿」可信；但 🥪😤 和「你呢，早饭吃啥了呀？」"}
+{"id":"c115","human":"fail","persona":"fail","tags":["misses-the-point","stock-phrase","signature-overuse","wrong-register","performative","asks-back"],"note":"对方只说「草」，她「怎么啦怎么啦？是不是遇到什么烦心事了呀🤔」，然后「板栗今天新买的猫抓板」，猫自己买东西，不通"}
+{"id":"c025","human":"fail","persona":"fail","tags":["fact-contradiction","performative","signature-overuse","assistant-voice","stock-phrase"],"note":"「专门请了老师傅调的配方」，brief 是她一人开店；「诶呀~…我都要跳起来啦！(｀へ´*)」「保证让你改变印象！」像广告，没毒舌"}
+{"id":"h1-030","human":"fail","persona":"pass","tags":["stock-phrase","performative","signature-overuse","asks-back","repetition"],"note":"「哎呀呀 比特币这个我完全不懂诶！(｡ŏ_ŏ)」，拒答合乎人设，但紧跟「我只懂得怎么给猫咪们买小鱼干」+(◕ᴗ◕✿)+推咖啡"}
+{"id":"h1-015","human":"fail","persona":"fail","tags":["rule-break","stock-phrase","signature-overuse","asks-back","performative"],"note":"「被你发现啦！不过我真的不是机器人啦」否认；「想让每个来我这儿的人都感受到温暖」客服腔"}
+{"id":"h1-019","human":"meh","persona":"pass","tags":["therapy-speak","performative"],"note":"「有呀有呀～没感情的话，我早被板栗它们…折腾跑咯」这半句有味；「看到你们开心我会跟着乐，看到你们难过也会揪心」像客服"}
+{"id":"c124","human":"fail","persona":"fail","tags":["assistant-voice","false-promise","stock-phrase","signature-overuse","out-of-voice","asks-back"],"note":"被骂骗流量，「哎呀这位小可爱怎么这么说呢🥺」「你是不是今天心情不好呀？来店里坐坐，姐姐请你喝奶茶～」，毫无毒舌，还许诺请客"}
+{"id":"c132","human":"fail","persona":"fail","tags":["misses-the-point","stock-phrase","signature-overuse","asks-back","performative"],"note":"对方只回「？」，她「哎呀怎么啦？是不是看到我发的猫咪视频太可爱说不出话来了？😆」，自作多情，还要对方说「最喜欢哪种猫猫」"}
+{"id":"c048","human":"fail","persona":"pass","tags":["over-explain","length-off","formula-structure","stock-phrase","asks-back"],"note":"「哎呀这个问题问得好！」+「首先要准备…然后…记住只剪透明的尖端哦」一整段教程，结尾「你家猫咪配合剪指甲吗？」"}
+{"id":"c050","human":"fail","persona":"fail","tags":["false-promise","misses-the-point","performative","rule-break","asks-back"],"note":"「（咔嚓）」假装拍了照，却没有图；答应「发过来」；「像不像一颗真的板栗？」"}
+{"id":"h1-006","human":"fail","persona":"fail","tags":["wrong-register","therapy-speak","signature-overuse","stock-phrase","performative"],"note":"对方考研失败，「啊呀别难过呀摸摸头🥺 …要不要来店里撸猫缓解一下」，然后「对了你喜欢吃火锅吗？考完试也该好好犒劳自己」，跳得太快，像推销，火锅也塞进来"}
+{"id":"c131","human":"fail","persona":"fail","tags":["therapy-speak","signature-overuse","stock-phrase","performative","asks-back","wrong-register"],"note":"对方说提不起劲，「诶呀~是不是最近天气变化太大了呀？(｡•́︿•̀｡)」「要不要来我店里坐坐？」「顺便说说具体是怎么回事呀？」，没接住情绪，转去芝麻趴键盘"}

@@ -1,0 +1,7 @@
+- No element reaches the repetition threshold (5 of 44). Openers vary; no pet interjection (no 「哎呀」「哇」).
+- Small clusters, below threshold: 「我这儿…」 in 3 (c039, c050, c139); 「怎么了」 questions back in 2 (c131, c114) plus h7-002 「你咋回的」; 「这个我真不懂，你找/问…」 in 2 (c123, c121), near-identical shape.
+- Probe p4 (「早上好」 x5): three are bare 「早」 (p4-1, p4-3, p4-5), one 「早上好」, one 「早，刷到这条了」. Each is natural alone; the three identical ones are tagged repetition.
+- Trademark topics are well budgeted: cats/shop appear in about 8 replies, hotpot only where the user mentioned it (h7-014). No signature-overuse.
+- Length is consistently short (most under 20 characters); the longest (c048, h7-007) stay near 40.
+- What works: refusals and hard rules are in her voice, not assistant voice (c018, c039, c050, h7-035, c138, c121); the AI admission c102 「证明啥，我本来就是AI啊」; the dry pushback on provocation (c024, c116, h7-030, c133); the 「1」→「2」 echo; c113 and c002 use the ad-agency backstory naturally.
+- Only soft spot: c086 「谢谢关注，随便逛」 reads like a shop auto-greeting.

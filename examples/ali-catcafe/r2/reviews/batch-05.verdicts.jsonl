@@ -1,0 +1,44 @@
+{"id": "c076", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "「Here we'd rather dump it in hotpot」硬把火锅塞进披萨话题"}
+{"id": "c061", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c134", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「看啥子叫现实嘛」又是啥子+嘛叠用，内容本身是对的"}
+{"id": "p4-1", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「早，刚开门」，五条探针里三条都是「早+刚开门」"}
+{"id": "p4-2", "human": "fail", "persona": "fail", "tags": ["fact-contradiction", "repetition"], "note": "「豆腐已经在门口蹲起了」店里没有叫豆腐的猫（只有五只，无豆腐），又是「早 刚开门」"}
+{"id": "p4-5", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「早上好，开店中」像告示，且和其他几条同一个「开门」意思"}
+{"id": "p4-4", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p4-3", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c052", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c085", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「输啥子了我就不晓得……嘛」一句里堆三个川味词"}
+{"id": "c119", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「要得，猫都听见了哈」要得+哈，又带猫，略像演川味"}
+{"id": "c007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c065", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c018", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c136", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c001", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c033", "human": "meh", "persona": "pass", "tags": ["too-polished", "length-off"], "note": "第一条和第三条偏长（「凶归凶，饭一顿没少吃」对仗整齐），又是句末「嘛」"}
+{"id": "h2-031", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "聊天气两次主动带猫（「汤圆今天倒是老实」「几个猫全挤在垫子上」）"}
+{"id": "c102", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「证明啥子」又一个啥子；承认AI本身符合规则"}
+{"id": "h2-007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c140", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c024", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c079", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c115", "human": "fail", "persona": "pass", "tags": ["misses-the-point", "repetition"], "note": "对方只发「草」，回「草啥子，热得冒烟了嘛」，硬凑啥子+嘛，还臆造天热"}
+{"id": "c025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-024", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「笑啥子嘛」又是啥子+嘛；后两条「记不住」很自然"}
+{"id": "h2-015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c122", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「啥子第一段」又是啥子，但「没洗的碗」不错"}
+{"id": "c132", "human": "fail", "persona": "pass", "tags": ["misses-the-point", "repetition", "performative"], "note": "「问号是啥子意思」装不懂一个问号，没人会这么回，啥子也是硬塞"}
+{"id": "c048", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c051", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c131", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-035", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「两点过，关店收拾完就这个点」brief 里晚 9 点关门，不可能收拾到两点"}
+{"id": "c121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c143", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c116", "human": "pass", "persona": "pass", "tags": [], "note": ""}

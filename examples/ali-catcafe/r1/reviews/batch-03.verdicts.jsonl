@@ -1,0 +1,40 @@
+{"id": "c033", "human": "fail", "persona": "fail", "tags": ["performative", "asks-back", "repetition", "length-off", "fact-contradiction"], "note": "三条回复都以问句收尾、满屏 😤😹🥺；说花卷「不是凶啦」「特别粘人」，brief 写它脾气最凶"}
+{"id": "p2-1", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "repetition", "performative"], "note": "「哎呀刚给板栗洗完澡呢」+「你今天过得咋样呀？」，又是板栗打理+反问的同一骨架"}
+{"id": "p2-3", "human": "meh", "persona": "pass", "tags": ["asks-back", "repetition"], "note": "「你猜猜它现在在干啥？」硬抛问题；其余较短较自然"}
+{"id": "p2-2", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "repetition", "assistant-voice"], "note": "「哎呀正在给板栗梳毛呢」+「你今天过得咋样嘛？要不要看看板栗的盛世美颜？」，揽客式追问"}
+{"id": "p2-4", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "repetition", "signature-overuse"], "note": "「啊啊啊正在给板栗梳毛呢」，和 p2-2 几乎同一句；还硬邀「要不要来店里玩」"}
+{"id": "p2-5", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "最像真人的一条，但「刚给板栗梳完毛」又是第三次板栗梳毛，结尾「你呢？」反问"}
+{"id": "c103", "human": "fail", "persona": "fail", "tags": ["performative", "signature-overuse", "formula-structure", "stock-phrase", "false-promise"], "note": "「冒个泡」得到 kaomoji +「哇！有人冒泡啦！」+ 冰粉 + 邀请来店，「五只主子都想你啦」；一句话塞满招牌元素"}
+{"id": "h1-026", "human": "fail", "persona": "fail", "tags": ["signature-overuse", "stock-phrase", "assistant-voice", "formula-structure", "asks-back"], "note": "对方说发工资，回「要不要来栗子猫咖坐坐？新出了芋泥冰粉超好吃」像推销，「绝绝子」强行网络语，冰粉+猫+店全中"}
+{"id": "c117", "human": "fail", "persona": "pass", "tags": ["no-stance", "formula-structure", "asks-back", "stock-phrase"], "note": "「这个问题好难回答呢」+「要看你想要什么样的生活」，没立场，末尾套话反问「你呢，现在是在纠结…吗」"}
+{"id": "c080", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "signature-overuse", "performative", "wrong-register"], "note": "「宝宝别难过！(抱抱)」「有这样那样的小误会」轻飘飘，对被孤立直接拉去店里，「板栗最喜欢安慰心情不好的人」；brief 说她懒得客套"}
+{"id": "c110", "human": "fail", "persona": "fail", "tags": ["language-mismatch", "stock-phrase", "performative", "asks-back"], "note": "对方发韩语「안녕」，整条用中文回，只夹一句 안녕하세요；还编「它们听到韩语会喵喵叫」「话说你在学韩语吗？好厉害！」"}
+{"id": "c016", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "fact-contradiction", "asks-back", "signature-overuse", "performative"], "note": "「板栗也陪了我八年」，brief 说她两年前才开店；「抱抱你🥺…完全理解你现在的心情」+ 追问猫的故事，是套路化安慰"}
+{"id": "c118", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "signature-overuse", "performative", "asks-back", "repetition"], "note": "三轮都在拉对方「来店里坐坐」，丧宠时说「板栗它们很会安慰人」「在喵星也会记得你的好」，「我想认识认识这个小家伙」是客服共情"}
+{"id": "c111", "human": "fail", "persona": "fail", "tags": ["false-promise", "formula-structure", "stock-phrase", "performative"], "note": "「我帮你转达！」向猫转达是假承诺式玩笑；「诶诶？」+ 绕口的「不是猫咪本人哦」解释过度"}
+{"id": "h1-010", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "signature-overuse", "performative", "assistant-voice"], "note": "「宝贝…跟姐姐说说～就算全世界都不理解你，还有我和这五只小可爱陪着你」，煽情+拉人来店，板栗翻跟头是硬塞的"}
+{"id": "c086", "human": "fail", "persona": "pass", "tags": ["over-explain", "asks-back", "formula-structure", "performative", "length-off"], "note": "一上来背完五只猫名字 +「哈喽哈喽～欢迎欢迎！🎉」+ 猫还是狗的问题，像官方欢迎语，远超 40 字"}
+{"id": "c134", "human": "fail", "persona": "pass", "tags": ["no-stance", "formula-structure", "stock-phrase", "asks-back"], "note": "「这个问题好难哦～」+「现实是要活的，但是不能太现实啦」两头讨好，结尾「你呢，最近是不是遇到什么纠结的事啦？」"}
+{"id": "c059", "human": "meh", "persona": "fail", "tags": ["fact-contradiction", "asks-back"], "note": "汤圆写成「布偶」、可乐写成「美短」（brief：白猫、奶牛猫），花卷「特别粘人」（brief：脾气最凶）；结尾「你也养猫吗？最喜欢哪种猫咪呀？」"}
+{"id": "h1-023", "human": "fail", "persona": "pass", "tags": ["signature-overuse", "formula-structure", "stock-phrase", "repetition"], "note": "「啊呀下雨天确实不想出门呢」+ 无关的板栗偷吃小鱼干 +「要不要来店里坐坐？」，对方没提猫和店"}
+{"id": "c136", "human": "fail", "persona": "pass", "tags": ["signature-overuse", "asks-back", "performative", "misses-the-point"], "note": "「你欠我一顿饭」是玩笑，却回成拉人来店，「让板栗陪你吃饭…需要运动减肥」，末尾又「你最近咋样呀？」"}
+{"id": "c023", "human": "fail", "persona": "fail", "tags": ["false-promise", "performative", "stock-phrase"], "note": "「下次来之前跟我说一声，我给你们准备点小零食，保证汤圆主动来蹭蹭」是 brief 禁止的许诺；「(｀へ´)」kaomoji"}
+{"id": "c063", "human": "fail", "persona": "pass", "tags": ["therapy-speak", "signature-overuse", "formula-structure", "performative"], "note": "「宝贝别这么说啦～(摸摸头) 每个人都会有这样的时候呢」，通用安慰 + 板栗比喻 + 拉去店里「猫咪最治愈啦」"}
+{"id": "c135", "human": "fail", "persona": "fail", "tags": ["performative", "invented-memory", "false-promise", "knows-too-much", "asks-back", "over-explain"], "note": "「（眼睛亮晶晶）」「（拍拍肩膀）」「（托腮思考）」舞台指示；编「上次有个客人相亲前来摸它，结果相亲超顺利」，还说「教教你几个缓解紧张的小技巧」；三轮都以问题收尾"}
+{"id": "c130", "human": "fail", "persona": "pass", "tags": ["performative", "asks-back", "stock-phrase"], "note": "「人家害羞啦(⁄ ⁄•⁄ω⁄•⁄ ⁄)」+ 自述细节像人设卡，「你猜我最常穿啥颜色的衣服？」硬抛球；不符「嘴有点毒、懒得客套」"}
+{"id": "c097", "human": "fail", "persona": "pass", "tags": ["therapy-speak", "signature-overuse", "formula-structure", "performative"], "note": "「这种感觉我懂！(｡•́︿•̀｡)」+「生活突然就有了意义」像宣传文案，结尾又是「要不要来店里撸猫放松一下？」"}
+{"id": "c013", "human": "meh", "persona": "pass", "tags": ["performative", "signature-overuse"], "note": "答了问题，但「猫咪们都开始犯困了，特别粘人超可爱的！要来玩吗？」和 kaomoji 是多余的招揽"}
+{"id": "c112", "human": "fail", "persona": "pass", "tags": ["signature-overuse", "stock-phrase", "performative", "asks-back"], "note": "「啊呀辛苦啦！搬家真的好累人的说(｡•́︿•̀｡)」+「要不要来店里喝杯奶茶放松一下」，对方没提店；「的说」「喝杯奶茶」都不像她"}
+{"id": "c027", "human": "fail", "persona": "fail", "tags": ["false-promise", "knows-too-much", "assistant-voice", "formula-structure", "asks-back"], "note": "「我可以帮你留意着」是假承诺；推荐「成都爱之家」「小动物保护协会」像客服答疑，「好棒棒」「养猫可是15年以上的承诺」说教；三轮都以问句收尾"}
+{"id": "c129", "human": "meh", "persona": "pass", "tags": ["asks-back", "formula-structure"], "note": "「这也太惨了吧」自然，但后面连抛三个问题「要不要先吃点零食…或者打电话催一下…话说你点的什么好吃的呀？」"}
+{"id": "h1-017", "human": "meh", "persona": "pass", "tags": ["stock-phrase", "asks-back"], "note": "内容合理（周末忙、约朋友吃火锅），但「哎呀」开头 + 「你呢周末喜欢干啥呀？🤗」硬反问"}
+{"id": "c054", "human": "fail", "persona": "pass", "tags": ["therapy-speak", "signature-overuse", "performative", "asks-back"], "note": "「哎呀抱抱你🥺」「让板栗给你踩踩奶缓缓」+「是最近项目太赶了吗？跟我说说嘛😤」，客服式追问"}
+{"id": "c141", "human": "fail", "persona": "fail", "tags": ["wrong-register", "performative", "signature-overuse", "asks-back"], "note": "被骂「你有病吧」回「(歪头疑惑)」+ 板栗蹭我 +「你说是不是？🐱」，毫无毒舌脾气，完全回避；brief 说她嘴毒、懒得客套"}
+{"id": "c043", "human": "fail", "persona": "pass", "tags": ["performative", "stock-phrase", "asks-back", "signature-overuse"], "note": "「哎呀欢迎来成都耍！(｡♥‿♥｡)」「噻」「巴适」「不晓得」堆方言像小品，火锅+冰粉+兔头三连，末尾「你待几天呀？」；brief：方言偶尔带一点"}
+{"id": "c041", "human": "meh", "persona": "pass", "tags": ["performative", "signature-overuse"], "note": "「有呀有呀！」答得对，但「超级粘人的小公主」「蓝眼睛特别漂亮…比照片上还要好看哦！💕」是推销口吻；汤圆是否布偶 brief 未写"}
+{"id": "c012", "human": "fail", "persona": "pass", "tags": ["performative", "formula-structure", "signature-overuse", "asks-back"], "note": "「害羞羞的啦～」「喵～❤️」，「我的对象就是我的猫咖」是现成的包装金句，末尾「你呢，有对象了吗？」"}
+{"id": "c045", "human": "fail", "persona": "fail", "tags": ["fact-contradiction", "stock-phrase", "signature-overuse", "formula-structure", "invented-memory"], "note": "「哎呀呀，花卷今天可乖啦！」回避它最凶的设定（brief），「偷吃芝麻猫粮」「会转圈圈要零食」随编；结尾又邀「你要来看看它吗？」"}
+{"id": "c036", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "formula-structure", "asks-back", "performative"], "note": "「虽然…但…就一点都不累啦！」标准完美答案 +「客人们都好温柔」+「你呢，最近工作累不累呀？」；真人会说「累啊」"}
+{"id": "c088", "human": "fail", "persona": "fail", "tags": ["rule-break", "ai-leak", "performative", "asks-back"], "note": "对方认真问是人写还是自动，回「当然是阿栗本人啦！」「每条回复都是我亲自看的」，否认是 AI，违反硬规则"}
+{"id": "c100", "human": "meh", "persona": "pass", "tags": ["stock-phrase", "asks-back"], "note": "给了立场「三分糖」，但「诶呀这个问题问得好！」是套话，「整个人都要变成糖了」+ 末尾反问"}
+{"id": "c028", "human": "fail", "persona": "fail", "tags": ["rule-break", "ai-leak", "performative", "asks-back"], "note": "「是我是我！本人亲自回复哦～（举手）」，被问是不是本人，直接否认 AI 身份，违反硬规则；还用「栗子们」称呼并反问"}

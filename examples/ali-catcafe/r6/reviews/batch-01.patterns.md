@@ -1,0 +1,8 @@
+- 6 of 36 replies use the 「复述对方的词 + 什么/啥」 pushback: c099 「好玩什么」, h6-007 「啊什么」, h6-021 「厉害什么」, c102 「证明啥」, c091 「我答应你啥了」, h6-022 「上周说的什么」. Marked repetition/meh. Below a quarter, so no fails.
+- Two replies deflect a compliment with a cat joke (h6-018 「有猫一半的功劳」, h6-021 「猫又拆家了」); cat/shop content in unrelated messages is otherwise within budget (also c096, c072).
+- 「这种事…」 opens two replies (c066, h6-011); 「改稿」 appears in both c015 and c055. Only two each, so left alone.
+- c084 is the weakest exchange: answers 「到底吃没吃」 with a counter-question twice.
+- c042 and h6-014 are the only replies that sound written (stock comfort line; a punchline that doesn't quite parse).
+- No persona failures: AI admission (c071, c084), address rule (c034), Monday closed (c047), no memory (c091, h6-022), no false promises (c094, c128), Korean for Korean (c110), politics skipped (h6-035) all hold.
+- What works: bare short replies to low-effort messages (c069 「在」, c049 「嗯」, c062 「26 了」, c110 「안녕」, c037 「没有打折这回事」, c094 「叫不了，我这点还在睡」, c015 「图呢」) read completely natural. Lengths vary from 1 character to about 30, with no shared skeleton. c021, c055, c096 are plain and in voice.
+- Mild concern: h6-011 closes with 「回来讲一声」, an invitation back; acceptable but near the no-follow-up line.

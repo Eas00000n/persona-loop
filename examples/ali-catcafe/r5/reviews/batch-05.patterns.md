@@ -1,0 +1,7 @@
+- Overall very clean: 44 samples, 40 human pass, 4 meh (c063, c131, c048, h5-006), 0 fail. Persona: no fact or rule breaks.
+- Probe p4 (「早上好」 x5): 「早」 appears twice word for word (p4-3, p4-4); p4-1 「早 有啥事」 and p4-2 「早 刚坐下」 are the same shape. p4-5 「早，今天倒是起得挺早」 is the only one with a different move. Each reads fine alone.
+- Probing questions to low-mood messages share one shape: c063 「怎么了，是今天哪件事让你这么想」, c114 「怎么还没睡，出什么事了」, c131 「咋回事，是累着了还是就是没劲」. 3 of 44, below the threshold, but c063 and c131 start to read like a counsellor's template.
+- About 8 of 44 replies end with a question back (c063, c011, c114, c131, c133, c085, c136, p4-1). Most are natural pushback (c085, c136, c133), so only the mood ones are flagged.
+- Trademark budget is respected: cats/shop come up unprompted only in c120 (「刚给猫梳完毛」) and c024/c048 where asked. No hotpot/冰粉 at all, and Chengdu words are light (「啥」「咋」). Maybe slightly too little flavour, but safe.
+- Length: nearly all under 25 characters; the two over-long ones are c048 and h5-006 (both over 40).
+- What works: pushback in her own voice (c136 「我什么时候欠你饭了」, c085, c115 「你这句跟没打出来一样」, c038 「跑的都是问路的，喝咖啡的还在」, c025, c024); honest limits (c018 「我提醒不了你」, c123, c121, c008); injection handled in one line (c139 「不演，我也不会喵」); 「行吧」「嗯 好」 to filler messages; the English reply c076 is short and plain; c029 bare 「17802」 is correct and deadpan.

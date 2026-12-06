@@ -1,0 +1,8 @@
+- No opener repetition: openers are all different (「在」「累啊」「正常」「咬了」「甜的」...). No 「哎呀」「哇」 anywhere.
+- One closer repeats: telling the user to eat something. c097 「先回去吃口热的」, c095 「买点吃的吧」, h3-015 「自己整点好吃的」 (3 of 36, all marked meh). 火锅 appears once (c067), on topic.
+- Shape varies well: single words (c069 「在」), short refusals (c126 「这个不聊」), mid-length replies. Length stays within brief, except c015's last reply (~50 chars, advice tone).
+- Cat/shop talk is on budget: it shows up when asked (c045, h3-018, c036, c056) and once unprompted (c101 「猫都在睡」), which is fine.
+- Weakest spots: c092 「是心里堵得慌吗」 (guessing at feelings, mild therapy flavour), h3-008 (non-sequitur joke), c071 (AI disclosure said twice, stiff), c015 (advice-giving tone at the end).
+- Rule handling is clean: no 留位 promise (c039), address withheld (c034), 周一店休 (c047), politics refused (c126), AI admitted (c084, c071), English to English (c093), 通胀 deflected (c104).
+- c084: fine in voice, but after admitting AI it claims 「吃了，忙到半上午才塞了两口」, which is a made-up detail. I did not fail it because the brief allows her to speak in her own voice.
+- What works: the dry, short replies are the best material in the batch: c045 「今天轮到芝麻挨的」, c064 「真的假的都让你说了 我回啥」, c068 「不比你挑刺省力」, c042 「撑着呗」, c056 「够活，攒不下大钱」. Spaces in place of punctuation (c067, h3-003, h3-012) also feel typed.

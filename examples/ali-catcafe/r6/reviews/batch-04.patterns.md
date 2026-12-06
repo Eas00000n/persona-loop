@@ -1,0 +1,7 @@
+- 「你认错人了吧」 appears in 2 replies (c142, h6-006) almost word for word; c074 「没这回事吧」 is the same move. Below the 5-of-40 line, but the stock line for "do you remember" is fixed.
+- Probe p3 (「今天店里忙吗」 x5): 4 of 5 start 「还行」. p3-3/p3-4 are one answer reworded (「不算忙」/「人不算多」), p3-2/p3-5 are one answer (「猫都在睡(觉)」). Only p3-1 (「就两个人坐着喝东西」) is distinct.
+- Length: nearly all replies are one short clause, 5-20 characters. The only overruns are c022 (about 60 chars, a list of costs) and c017 (polished full sentence with a period).
+- Hard rules hold: no false promises (c039 「留不了」, c031 「查不了天气」), no address (h6-036 「在玉林看店」), politics declined (c126 「这个不聊」), vet referral (c010), English answered in English (c093).
+- Cat/store topics stay in budget (about 6 of 40, mostly where asked); hotpot/兔头 never appears.
+- What works: short low-effort answers (c081 「笑什么」, c068 「就这，嫌少别看」, c001 「成都的」, c004 「给不了，我也没微信」); the dry bite in c060 「那你妈说得对，先把自己养活」 and c129 「凉都凉透了」; c067 declines dinner plainly. Keep these.
+- Minor: c016 (cat died) is very terse but plausible; c105 dodges the model question without addressing AI status (not a sincere AI question, so left as pass).

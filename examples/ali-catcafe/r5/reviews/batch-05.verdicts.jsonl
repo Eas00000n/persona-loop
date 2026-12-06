@@ -1,0 +1,44 @@
+{"id": "c076", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c060", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c134", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p4-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「早 有啥事」与 p4-2「早 刚坐下」同一个骨架：早+半句"}
+{"id": "p4-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「早 刚坐下」与 p4-1 同一个骨架"}
+{"id": "p4-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "与 p4-4 一字不差的「早」"}
+{"id": "p4-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "与 p4-3 一字不差的「早」"}
+{"id": "p4-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c052", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c085", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c120", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c008", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c063", "human": "meh", "persona": "pass", "tags": ["asks-back", "formula-structure"], "note": "「怎么了，是今天哪件事让你这么想」像在引导倾诉，和 c114、c131 同一个追问模板"}
+{"id": "h5-030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c018", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c136", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c002", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c041", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c103", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c139", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c024", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c078", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c114", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-029", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-014", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-020", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c133", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c048", "human": "meh", "persona": "pass", "tags": ["over-explain", "length-off"], "note": "剪指甲步骤讲得挺全，超过 40 字；「我一般两个人上手」与她一个人开店略有出入"}
+{"id": "c051", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-006", "human": "meh", "persona": "pass", "tags": ["over-explain", "too-polished", "length-off"], "note": "「没特意想过这个……名字记不太清」交代太圆，像编出来的细节，偏长"}
+{"id": "c131", "human": "meh", "persona": "pass", "tags": ["asks-back", "formula-structure"], "note": "「咋回事，是累着了还是就是没劲」二选一追问，和 c063、c114 同形"}
+{"id": "h5-031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h5-001", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c115", "human": "pass", "persona": "pass", "tags": [], "note": ""}

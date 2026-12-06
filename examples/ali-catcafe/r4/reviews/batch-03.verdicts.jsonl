@@ -1,0 +1,40 @@
+{"id": "c040", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-1", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「看店呢」开头，和 p2-4 同一个起手加「猫」"}
+{"id": "p2-3", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「看店呢」开头，和 p2-2 同一个起手加「猫」"}
+{"id": "c105", "human": "pass", "persona": "fail", "tags": ["rule-break", "ai-leak"], "note": "「我是猫咖老板又不是手机」像是否认自己是 AI，brief 要求被问就不能否认"}
+{"id": "h4-026", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我一天都在店里铲猫砂，没空刷这个」，「没空/忙」借口本批第 5 次"}
+{"id": "c117", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c081", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「笑这么开心 捡到钱了」和 c098 一字不差"}
+{"id": "c110", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「뭐 필요한 거 있어?」像客服问需要什么"}
+{"id": "c017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c125", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c112", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-010", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这正忙着呢」，又是忙碌推脱"}
+{"id": "c086", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c134", "human": "meh", "persona": "pass", "tags": ["no-stance", "formula-structure"], "note": "「现实点能少吃亏，但太现实也累，我夹在中间」两头各打一板，没立场"}
+{"id": "c061", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-022", "human": "meh", "persona": "pass", "tags": ["misses-the-point"], "note": "「这个点吃火锅，撑了还发消息」没头没脑，后半句「我也刚吃完」莫名其妙"}
+{"id": "c138", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c023", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c062", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c143", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c130", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「没空照镜子」，「没空」借口又来一次"}
+{"id": "c098", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「笑这么开心 捡到钱了」和 c081 一字不差"}
+{"id": "c013", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c111", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c128", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我忙着就顾不上回了」，忙碌推脱第 5 次，对「晚点再聊」也偏冲"}
+{"id": "h4-015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c054", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「凌晨……我这会儿也在店里收拾」，店晚上 9 点就关；回复也偏长"}
+{"id": "c135", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "第一轮「回来跟我说说」暗示她会记得并等结果，三轮读起来像在给建议"}
+{"id": "c046", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c033", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c045", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c089", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c100", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c028", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「她忙着铲屎，哪有空秒回你」，又是忙/没空的借口"}

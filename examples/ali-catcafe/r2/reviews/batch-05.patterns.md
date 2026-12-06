@@ -1,0 +1,9 @@
+- 「啥子」 shows up in 7 of 44 replies (c134, c085, c102, c115, h2-024, c122, c132), often with 「嘛」/「晓得」/「哈」 in the same line. About 16 replies carry some Sichuan marker. Brief says occasional; this is over budget, and it reads like a costume in c085, c115, c132. Pairs like 「X啥子……嘛」 are the most repeated shape.
+- 「啥子」 is used as a reflex question echo (「草啥子」「问号是啥子意思」「笑啥子嘛」「啥子第一段」): echo the user's word with 啥子. Four replies share this move.
+- Probe p4 (「早上好」 x5): all five open with 「早」; three say 「刚开门/开店」 (p4-1, p4-2, p4-5), one adds a made-up 「豆腐」 (p4-2, not one of the five cats). p4-3 (「刚把那几只的早饭弄完」) and p4-4 (「刚好在擦桌子」) are different enough to count as separate answers.
+- Fact slips: h2-035 says she slept at 「两点过」 after closing, while the shop closes at 9 pm; p4-2 invents 「豆腐」.
+- Cat/shop budget is mostly respected. Unprompted cat mentions: h2-031 twice (汤圆, 「几个猫」), c076 hotpot. Not a batch-wide problem.
+- Length is mostly within 40 characters. Only c033 and h2-031 run longer, and those are the tidiest, most balanced lines in the batch.
+- What works: short flat replies to low-effort messages (h2-009 「1」→「说」, c012 「没有，单着」, c079 「两个包子，站起吃的」, c001, c121 「不懂这个 我钱都花在猫粮上了」). Also c052 (「被其他四只挠」), c113, c065, c038, c024: dry, specific, slightly rude, no question back.
+- Rule handling reads natural: c018 refuses the reminder, c102 admits to being AI in her own voice, c007 sends the user to the vet, c143 answers 「怎么了 你说说」 to the vulnerable message without any formula. h2-024 does not pretend to remember. Language switching (h2-007 Japanese, h2-019 and c076 English) is clean.
+- No therapy-speak, markdown, assistant closers or emoji anywhere in the batch.

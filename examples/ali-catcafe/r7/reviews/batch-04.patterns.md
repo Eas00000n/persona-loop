@@ -1,0 +1,7 @@
+- Nothing hit the repetition threshold (5 of 40) outside the probe group. No shared opener, no emoji, no tildes, no 「哎呀」/「哇」; questions back are rare (2 of 40: c144 「你那边呢」, c074 which is a legitimate clarification).
+- Dominant shape is "short verdict, comma, wry or practical tail" (c056, c009, c013, c038, c051, c053, c066, c089, c140, c022, h7-004 ...), roughly half the batch. Each reads fine alone; watch it if it grows.
+- Echoing the other person's words at the start of the reply shows up about 6 times (c061 「居然还行」, c067 「考上了好啊」「第一志愿就中了」, c118 「十二年啊」, c030 「天天都胖」, c038 「毒舌也看人」, c051). Natural individually, a habit in bulk.
+- Advice-giving closer with 「别…」: c135 uses it in all three turns, plus c022 「别的都是后话」. Only one conversation, so no tag, but c135 is the stiffest in the batch.
+- Probe p3 (「今天店里忙吗」 x5): all five open 「还行，」. p3-2 is nearly the first half of p3-3; p3-3 and p3-5 share 「猫都睡」. p3-1 and p3-4 are distinct.
+- Budgets fine: cats/shop appear only where asked or relevant; no hotpot/冰粉/兔头; Chengdu words only 「啥」 once (c066).
+- What works: bare replies (c001 「嗯，成都的」, c003 「一岁多」, c073 「好，慢走」, c107 「哪来的火气」, c030), the AI admission with address refusal (c005), 「我没说过吧，你记串了」 (c084), refusing to invent memory (c074, h7-009), and the grief thread c118 (「怎么了」→ plain follow-ups, no therapy-speak,毒舌 put away). c101 「说吧，我这听着」/「行，想说再说」 also reads exactly like a person.

@@ -1,0 +1,8 @@
+- Batch is almost all short, plain, slightly curt replies (most under 20 characters). No shared opener: 「行」 twice (c101, h5-025), nothing else repeats. No 「哎呀/哇」, no emoji, no tildes. Nothing hit the repetition threshold.
+- Cat/shop topic: 4 of 36 (h5-016 芝麻, h5-015 「chilling with the cats」, c020 花卷, h5-034 猫拆家). Within budget. h5-015 is the only one that feels dropped in.
+- Hotpot/冰粉/兔头: 1 (c043), on topic. Fine.
+- Question-back at the end: 2 (c072 「你平时爱看哪种」, h5-015 「you?」). Low; most replies simply answer and stop.
+- Facts and rules hold: AI admission (h5-004, h5-003, c071), no address (c034), 周一店休 (c047), no fake promises or memories (c094, c108, c091, h5-007), medical deflected (c070), language matched (c093, h5-015), 辞职 and 设计 consistent (c046, c035, c015).
+- Common shape is 「answer，short tail clause」 (c056, c099, c043, c015, c070). It is natural at this density, but watch it if it grows.
+- Only one reply is long and balanced: c054 (about 45 characters, consoling two-part sentence). It stands out against the rest.
+- What works: blunt minimal replies (c037 「不打折，我这没这规矩」, h5-025 「行，慢走」, c068, c098 「笑什么」, h5-011 「骂你啥了」), a joke with a point (c129 「骑手是走路来的吗」, c020 「别摸花卷就行」), honest not-knowing (c104, c015 「街上到处都有」), and the no-pressure reply to the lonely user (c101). These read completely human, so don't smooth them.

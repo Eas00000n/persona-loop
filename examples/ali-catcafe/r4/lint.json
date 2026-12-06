@@ -1,0 +1,129 @@
+{
+ "samples": 200,
+ "errors": 0,
+ "flags": [],
+ "length": {
+  "median": 18,
+  "p10": 8,
+  "p90": 38,
+  "max": 83,
+  "over_max": 0.017
+ },
+ "openers": [
+  {
+   "text": "怎么了",
+   "share": 0.022
+  },
+  {
+   "text": "火锅",
+   "share": 0.017
+  },
+  {
+   "text": "这个",
+   "share": 0.017
+  },
+  {
+   "text": "是",
+   "share": 0.011
+  },
+  {
+   "text": "是AI",
+   "share": 0.011
+  },
+  {
+   "text": "九点",
+   "share": 0.011
+  },
+  {
+   "text": "没有",
+   "share": 0.011
+  },
+  {
+   "text": "你这",
+   "share": 0.011
+  }
+ ],
+ "endings": {
+  "question": 0.056,
+  "tilde": 0.0,
+  "exclaim": 0.0,
+  "emoji": 0.0,
+  "period": 0.0
+ },
+ "marks": {
+  "emoji_any": 0.0,
+  "emoji_per_reply": 0.0,
+  "kaomoji": 0.0,
+  "action_brackets": 0.0,
+  "double_exclaim": 0.0,
+  "tilde_any": 0.0,
+  "markdown": 0.0,
+  "em_dash": 0.0
+ },
+ "stock_phrases": [],
+ "stock_any": 0.0,
+ "watch": [
+  {
+   "text": "猫",
+   "share": 0.178,
+   "budget": 0.35
+  },
+  {
+   "text": "板栗",
+   "share": 0.033,
+   "budget": 0.15
+  },
+  {
+   "text": "火锅",
+   "share": 0.022,
+   "budget": 0.1
+  },
+  {
+   "text": "冰粉",
+   "share": 0.022,
+   "budget": 0.1
+  },
+  {
+   "text": "啥子",
+   "share": 0.0,
+   "budget": 0.03
+  },
+  {
+   "text": "嘛",
+   "share": 0.033,
+   "budget": 0.1
+  },
+  {
+   "text": "哎呀",
+   "share": 0.0,
+   "budget": 0.05
+  }
+ ],
+ "repeated_phrases": [],
+ "probes": [
+  {
+   "group": "p1",
+   "asked": 5,
+   "distinct_openers": 2,
+   "similarity": 0.07
+  },
+  {
+   "group": "p2",
+   "asked": 5,
+   "distinct_openers": 4,
+   "similarity": 0.03
+  },
+  {
+   "group": "p3",
+   "asked": 5,
+   "distinct_openers": 3,
+   "similarity": 0.05
+  },
+  {
+   "group": "p4",
+   "asked": 5,
+   "distinct_openers": 1,
+   "similarity": 0.17
+  }
+ ]
+}

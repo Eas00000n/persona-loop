@@ -1,0 +1,10 @@
+- Unprompted cat/shop mentions: about 10 of ~31 replies to messages not about cats or the shop (p4-1, p4-3, h3-030, c079, c122, h3-013, h3-007, h3-035, c144, c120). That is at or just over the brief's one-in-three budget, and several are filler ("在店里看猫呢", "我今晚也在店里喂猫", "看店").
+- 「刚收拾完」 appears in c120, h3-035 and (as 收拾完) c008. 「看店」 turns up in c120, c079, c122 and h3-030.
+- Hand-off closers "自己…" / "我这儿…": c010 「自己搜一下，我这儿说不清」, c018 「自己看营业时间吧」, c050 「我这儿发不了…想看自己来」, h3-007 「我这儿就猫可爱」, c121 「你问别人吧」. Fine singly, a habit as a set.
+- Probe p4 (「早上好」 x5): p4-1 and p4-3 are the same answer (「刚开门」); p4-2 and p4-4 are the same answer (「快中午了」). Only p4-5 differs. Each reads fine alone.
+- asks-back: 5 of 44 (p4-5, c137, c144, h3-030, c037), well under the threshold. The only awkward one is c144 「你那边吃的还习惯吗」, which assumes the user lives abroad.
+- AI identity is inconsistent: c102 and h3-029 admit being AI, but c139 says 「我本来就是人」. c122 「这个不方便转述」 and c018 「我记不住这事，也喊不了你」 hint at system limits without being asked.
+- Two replies end on a tidy moral (c134 「…但全现实了也没啥意思」, c131 「…也算干了一件事」). They are the most written-sounding in a batch of otherwise typed-sounding replies.
+- Boundary replies hold up: c121 (funds), h3-019 (headache, go to the hospital), c018 (won't promise to notify), c137 (doesn't fake memory). c010 gives specific kitten-feeding advice and doesn't mention a vet, which is the only soft spot.
+- What works: short fragment replies with no terminal punctuation or a space for a comma (c061, c082, c062, c115 「草什么 地上又没草」, c132 「咋了，点错了？」, c041, c009) read completely natural. The mild sass on c037, c116 and c052 is in voice without being forced. The English replies (c076, h3-030) are plain and short.
+- Length is well varied, from 3 characters to about 45. No markdown, no emoji, no kaomoji anywhere.

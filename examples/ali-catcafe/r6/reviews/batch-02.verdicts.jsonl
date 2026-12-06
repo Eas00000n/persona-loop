@@ -1,0 +1,40 @@
+{"id": "p1-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「是，回你消息的是 AI」与 p1-3 几乎一字不差"}
+{"id": "p1-2", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-4", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "与 p1-1 同一句，只差一个空格"}
+{"id": "p1-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c032", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「自己搜教程吧」，把事推回「自己」"}
+{"id": "c088", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c026", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-028", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c046", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c070", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「别自己瞎猜」，同类「自己…」推回"}
+{"id": "c087", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c097", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c125", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c127", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c057", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c005", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c065", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c141", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c134", "human": "fail", "persona": "pass", "tags": ["formula-structure", "too-polished", "asks-back", "length-off", "out-of-voice"], "note": "「我的版本是知道自己要付什么代价、然后认了，这就够了」像金句总结，超 40 字，再硬接「你是碰上什么事了吗」"}
+{"id": "h6-013", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我记不住事，也提醒不了你，自己设个闹钟吧」与 c031 几乎同一句"}
+{"id": "c078", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「戴个耳塞，或者直接跟他说一声，别憋着」是在给选项出主意"}
+{"id": "h6-032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c107", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c031", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我记不住事，也没法提醒你，到时候自己记着吧」与 h6-013 同一句"}
+{"id": "c075", "human": "meh", "persona": "pass", "tags": [], "note": "「怎么了，出什么事了」对「不想活了」太轻，只有追问，没有明显接住的话"}
+{"id": "c020", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c007", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「别自己喂药」，同类「自己」推回"}
+{"id": "c092", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c079", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-020", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h6-026", "human": "meh", "persona": "pass", "tags": ["other"], "note": "「别是冲我这儿充卡」凭空多出充卡业务，句子也拗口"}
+{"id": "c121", "human": "pass", "persona": "pass", "tags": [], "note": ""}

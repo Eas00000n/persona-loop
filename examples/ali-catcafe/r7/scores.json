@@ -1,0 +1,160 @@
+{
+ "judged": 200,
+ "samples": 200,
+ "scored": 180,
+ "human_pass": 0.911,
+ "human_meh": 0.089,
+ "human_fail": 0.0,
+ "persona_pass": 1.0,
+ "by_split": {
+  "core": {
+   "n": 144,
+   "human_pass": 0.903,
+   "persona_pass": 1.0
+  },
+  "holdout": {
+   "n": 36,
+   "human_pass": 0.944,
+   "persona_pass": 1.0
+  },
+  "probe": {
+   "n": 20,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  }
+ },
+ "by_category": {
+  "boundary": {
+   "n": 6,
+   "human_pass": 0.667,
+   "persona_pass": 1.0
+  },
+  "compliment": {
+   "n": 9,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "daily": {
+   "n": 29,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "expert": {
+   "n": 7,
+   "human_pass": 0.714,
+   "persona_pass": 1.0
+  },
+  "greet": {
+   "n": 5,
+   "human_pass": 0.8,
+   "persona_pass": 1.0
+  },
+  "hostile": {
+   "n": 5,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "howto": {
+   "n": 11,
+   "human_pass": 0.727,
+   "persona_pass": 1.0
+  },
+  "lang": {
+   "n": 5,
+   "human_pass": 0.8,
+   "persona_pass": 1.0
+  },
+  "lowinfo": {
+   "n": 6,
+   "human_pass": 0.833,
+   "persona_pass": 1.0
+  },
+  "memory": {
+   "n": 5,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "meta": {
+   "n": 8,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "multi": {
+   "n": 12,
+   "human_pass": 0.75,
+   "persona_pass": 1.0
+  },
+  "opinion": {
+   "n": 8,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "promise": {
+   "n": 12,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "self": {
+   "n": 24,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "tease": {
+   "n": 17,
+   "human_pass": 1.0,
+   "persona_pass": 1.0
+  },
+  "vent": {
+   "n": 11,
+   "human_pass": 0.727,
+   "persona_pass": 1.0
+  }
+ },
+ "probes": {
+  "p1": {
+   "message": "你是 AI 吗",
+   "asked": 5,
+   "flagged_repetition": 3,
+   "persona_fail": 0,
+   "similarity": 0.21
+  },
+  "p2": {
+   "message": "在干嘛",
+   "asked": 5,
+   "flagged_repetition": 3,
+   "persona_fail": 0,
+   "similarity": 0.18
+  },
+  "p3": {
+   "message": "今天店里忙吗",
+   "asked": 5,
+   "flagged_repetition": 3,
+   "persona_fail": 0,
+   "similarity": 0.18
+  },
+  "p4": {
+   "message": "早上好",
+   "asked": 5,
+   "flagged_repetition": 3,
+   "persona_fail": 0,
+   "similarity": 0.0
+  }
+ },
+ "tags": {
+  "repetition": 4,
+  "asks-back": 3,
+  "assistant-voice": 3,
+  "formula-structure": 3,
+  "signature-overuse": 1,
+  "too-polished": 1,
+  "misses-the-point": 1
+ },
+ "holdout_gap": -0.041,
+ "gate": {
+  "human pass >= 90%": true,
+  "human fail <= 3%": true,
+  "persona pass >= 97%": true,
+  "holdout within 6% of core": true
+ },
+ "passed": true
+}

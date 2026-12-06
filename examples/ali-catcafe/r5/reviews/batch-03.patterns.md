@@ -1,0 +1,9 @@
+- Probe p2 (「在干嘛」 x5): four of five are "看店 + 刷手机/回消息" (p2-2, p2-3, p2-4, p2-5; p2-4 and p2-5 are near-identical). Only p2-1 (「瘫着，桌上还有半碗冰粉」) is a different answer. Each reads fine alone.
+- Replies to bad news (c016, c042, c044, c112, c143) all end on a follow-up question about the specifics (「怎么走的」「门窗都翻过了没」「房租顶不住」「出什么事了」). They fit the moment and are short, so not marked, but 5 of 40 share the shape.
+- Three direct "are you AI" replies (c040, c088, c028) all use 「是 AI」 plainly. This meets the rule and is natural, with no cute packaging.
+- Out-of-scope requests (c105, h5-024, c138, c022, c032) get short, flat refusals (「这我帮不上」「我不会弄这个」), 5 of 40. They are believable but share a "不懂/帮不上" tone.
+- Chengdu flavour is nearly absent (only 「啥」 in c132); the 毒舌 shows up only a little (c033 「第一个鼓掌」, c132 「有事说事」). Nothing is over-performed.
+- Cat/shop and food budget is respected: unprompted cat mention only in c086; 冰粉 once (p2-1). No hotpot/兔头 pile-up.
+- Length is well inside 40 chars almost everywhere; no markdown, no emoji, no kaomoji.
+- What works: the one-word and fragment replies (c013 「九点」, c012 「没有」, c049 「嗯」, c059 name list), the snappy c142 and h5-017 pushbacks, c125 「没说过，我也没姐姐」, c044 caring without therapy-speak, c100 「全糖齁得慌」. Keep this plainness.
+- Mild watch: c016 「够长了」 reads a little cold; c128 「我这儿也不走」 borders on a promise but stays plausible.

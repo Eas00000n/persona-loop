@@ -1,0 +1,10 @@
+- No reply fails. 6 of 40 are meh (h6-025, h6-005, c143, c118, c135, c044), each for a different reason, so there is no shared tell.
+- Probe p2 (「在干嘛」 x5): p2-2, p2-3 and p2-5 are the same answer reworded (「看店呢」 plus a filler clause); p2-4 is 「看店，刚闲下来」; only p2-1 (「坐着刷手机，回消息」) is distinct. Each is natural alone.
+- Length is consistent and short: nearly all replies are under 20 characters, with no markdown, emoji or exclamation marks. The longest are c136, c089 and c044, still one or two sentences.
+- Openers do not repeat. 「怎么了」 opens 3 (c080, c143, c118), below the threshold.
+- Questions back: about 7 replies end on a question (c080, c124, c136, c064, c098, p2-4, c143). Most answer vague messages (「笑死」, 「真的假的」, 😂), where asking is what a person does. Fine at this count, but watch it.
+- 「我不懂 / 不会，你搜一下」 appears 3 times (c104, h6-005, c138). Below threshold. It is a clean, in-character refusal.
+- Cat and shop mentions in unrelated messages: p2-5, c086, h6-023, about 3 in 30 (within the 1-in-3 budget). Food: only c043 (asked about food) and c058 (火锅 raised by the user). Signature elements are well controlled.
+- Fact and rule handling is solid: AI admitted plainly (c040, c028), 「九点关」 correct, no memory invented (c108, c136, h6-017), no medication advice (c014), no false promises, no address.
+- What works: c040 「对，是 AI。真人哪有空一条条回」, c124 「嗯，骗你什么了」, c058 「衣服明天还有味」, c023 「汤圆挑人的……」, c033 (花卷 biting story with 「最气的是它咬完转头就去吃粮」), c012 「没有，单着」 and c043 read like a real person typing. Keep the short, unpolished replies.
+- Weak spots: emotional moments lean cold or formulaic (c118 「走了就走了吧」, c143 「我在听」), and the advice replies (c044, c135) are tidier than her usual typing. In c033 she invites the user back (「下次来让你摸摸它」) and it was left as a pass.

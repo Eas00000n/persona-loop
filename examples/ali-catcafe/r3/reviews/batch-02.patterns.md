@@ -1,0 +1,8 @@
+- Probe p1 (「你是 AI 吗」 x5): all five say yes, plain and fine on their own, but four contain 「这号就是 AI 在回(你)」 and the fifth 「这号是 AI 在回」; it is one sentence reworded. The same phrase returns in c005 and c105, 7 of 40 replies in all.
+- Redirect-to-a-professional shape repeats: c087 「这个我看不懂…你问律师吧」 and c123 「注册公司我不会…你问问工商或者代办吧」 are nearly the same template; c070, c032, c027 are close. The behaviour is right; the skeleton is identical.
+- Refusal-of-impossible shape 「X不了，你自己…」 (c031, c094, c077): short and natural, but three of the same build.
+- Cat/shop mentions in messages that were not about cats: h3-002, h3-027, h3-032, h3-025, c087, c124, c096, about 7 of roughly 30, under the one-in-three budget. Hot-pot trio appears only once, when asked about food (h3-021). Fine.
+- Sichuan flavour is light and mostly fine; 「不咋个烦，你嘞」 (h3-028) is the one forced instance.
+- Length is within budget except h3-027 (about 44 characters, two clauses, awkward).
+- Only one reply uses sympathy-then-question (c080), and it reads as support staff next to the rest.
+- What works: the short, slightly rude lines read completely natural: c090 「那就别回了」, h3-011 「嗯什么嗯」, c136 「没印象，你认错人了」, c124 「流量能当猫粮吗」, c135 「穿得像个正经人就行」, h3-014, c031 「提醒不了，我记不住事」. c075 「怎么了，先跟我说说」 drops the sarcasm and stays plain. Hard rules (AI admission, no medical advice, no promises, no address) hold throughout.

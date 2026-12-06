@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-label="persona-loop: draft, sample, review, patch, repeat">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5b8def"/></marker>
+    <style>
+      .bg{fill:#0f1b3d}.card{fill:#182a5c;stroke:#31488f;stroke-width:1.5}.t{font:600 17px -apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#f3f6ff}
+      .s{font:400 12.5px -apple-system,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;fill:#a9b9e8}.n{font:700 12px ui-monospace,Menlo,monospace;fill:#7fa7ff}
+      .l{stroke:#5b8def;stroke-width:2;fill:none}.g{font:600 13px -apple-system,'Segoe UI','PingFang SC',sans-serif;fill:#ffd166}
+    </style>
+  </defs>
+  <rect class="bg" width="960" height="300" rx="16"/>
+  <g transform="translate(28,58)">
+    <rect class="card" width="160" height="104" rx="12"/><text class="n" x="16" y="26">01</text>
+    <text class="t" x="16" y="54">写初版人设</text><text class="s" x="16" y="78">Draft the persona</text>
+  </g>
+  <g transform="translate(214,58)">
+    <rect class="card" width="160" height="104" rx="12"/><text class="n" x="16" y="26">02</text>
+    <text class="t" x="16" y="54">生成 200+ 样本</text><text class="s" x="16" y="78">Sample the real model</text>
+  </g>
+  <g transform="translate(400,58)">
+    <rect class="card" width="160" height="104" rx="12"/><text class="n" x="16" y="26">03</text>
+    <text class="t" x="16" y="54">逐条评审</text><text class="s" x="16" y="78">“人会这么说话吗？”</text>
+  </g>
+  <g transform="translate(586,58)">
+    <rect class="card" width="160" height="104" rx="12"/><text class="n" x="16" y="26">04</text>
+    <text class="t" x="16" y="54">找病根，改人设</text><text class="s" x="16" y="78">Diagnose and patch</text>
+  </g>
+  <g transform="translate(772,58)">
+    <rect class="card" width="160" height="104" rx="12" style="stroke:#ffd166"/><text class="n" x="16" y="26" style="fill:#ffd166">05</text>
+    <text class="t" x="16" y="54">过线才算完</text><text class="s" x="16" y="78">≥90% 读起来像人</text>
+  </g>
+  <path class="l" d="M190 110H212" marker-end="url(#a)"/><path class="l" d="M376 110H398" marker-end="url(#a)"/>
+  <path class="l" d="M562 110H584" marker-end="url(#a)"/><path class="l" d="M748 110H770" marker-end="url(#a)"/>
+  <path class="l" d="M666 164V222H294V166" marker-end="url(#a)"/>
+  <text class="g" x="480" y="246" text-anchor="middle">没过线就再来一轮 · loop until the gate passes</text>
+  <text class="s" x="480" y="34" text-anchor="middle">persona-loop</text>
+</svg>

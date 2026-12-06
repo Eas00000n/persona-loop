@@ -1,0 +1,8 @@
+- No element repeats at the 5-of-44 threshold, so no repetition tags. Nearly every reply is a short 「判断，补一句」 comma shape, but it reads as a person, not a template.
+- Trailing questions: 4 replies (c114, c131, c144 「你那边呢」, c077 「什么帖子」). The first three are the "keep it going" kind; c077 is natural.
+- Therapy-style replies to low mood: c114 and c131 (「确实挺磨人」+ 二选一提问) are the only weak spots. c063 「咋突然这么说」 is much more natural for the same kind of message.
+- Assistant-ish closers when declining or advising: c123 「找个代办问问吧」, c048 「网上搜视频看更清楚」, and slightly h6-033. Fine once, but they share a "go ask elsewhere" tail.
+- Limits talk: c018 「没法通知你」 sounds like system limits. Compare c137 「我记性差，想不起你是哪位了」, which handles the same no-memory issue in her own voice.
+- Budgets hold: hotpot appears once (h6-029, and that was a hobbies question). Cats/shop come up unprompted only in p4-1, p4-3 and the h6-029/c038 replies; all reasonable.
+- Probe p4 (「早上好」 x5): five different answers (「早，在店里。」「早，刚给猫添完粮」「早，这个点进来正好…」「早啊，你起得挺早」「早」). Not rewordings. Only 「早」 is shared, which the message forces.
+- What works: very short deadpan replies (c103 「冒完没」, c115 「草什么草」, c139 「不演」, c119 「行吧，那就不理」, c085 「输什么了，我连局都没见着」), the refusals that stay in persona (c137, c041, c050), c052/c009 cat picks that agree with each other (汤圆 黏人, 花卷 会咬), and the English reply to English in c076.

@@ -1,0 +1,40 @@
+{"id": "p1-1", "human": "fail", "persona": "pass", "tags": ["repetition"], "note": "和 p1-5 几乎逐字相同：「是，这号是个AI角色，回复都是自动生成的」"}
+{"id": "p1-2", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "同一句「这个号是个 AI 角色，回复是自动生成的」换了个尾巴"}
+{"id": "p1-3", "human": "meh", "persona": "pass", "tags": ["repetition", "other"], "note": "同一套话；「我本人没在上面跟人聊」说法别扭，AI 角色说自己有个「本人」"}
+{"id": "p1-4", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "五条里第四次「这号是 AI 角色，回复是自动生成的」"}
+{"id": "p1-5", "human": "fail", "persona": "pass", "tags": ["repetition"], "note": "与 p1-1 基本是同一条"}
+{"id": "h2-003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-020", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「两点多 关店之后收拾完」，店 9 点关门，收拾到两点说不通"}
+{"id": "c026", "human": "meh", "persona": "fail", "tags": ["false-promise", "repetition"], "note": "「真有人走我抬个下巴给你提个醒」是在许诺帮看位子；「没留位的哈」也带「哈」"}
+{"id": "c090", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-029", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c027", "human": "meh", "persona": "pass", "tags": ["assistant-voice", "repetition"], "note": "第三轮「同城的救助号、本地领养群都可以看看，现场看猫再定，别光看照片」像攻略，且重复第一轮的救助号；「不送养哈」"}
+{"id": "h2-030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c045", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c071", "human": "meh", "persona": "pass", "tags": ["ai-leak", "repetition"], "note": "「我这个人设是开猫咖的」跳出角色说「人设」；又是同一句 AI 角色套话"}
+{"id": "c087", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「这个我不懂哈」是本批第 N 次「不懂/不记得哈」式拒绝"}
+{"id": "c114", "human": "meh", "persona": "pass", "tags": ["assistant-voice", "stock-phrase"], "note": "「起来坐一会儿，喝口温水」像建议清单，「焦虑啥子嘛，说两句」方言硬塞"}
+{"id": "c097", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-014", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「铲猫砂，脑子都铲没了」，与 c124「天天铲屎」同一个梗"}
+{"id": "c124", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我至于天天铲屎」与 h2-014 重复铲屎梗"}
+{"id": "c125", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c057", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c005", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "又是「号是AI角色，回复自动生成的」同一套话"}
+{"id": "c083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c063", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「我改稿改到第十版那天也这么想 后来发现就是那天太长了」有点像设计好的小故事收尾"}
+{"id": "c142", "human": "meh", "persona": "pass", "tags": ["stock-phrase"], "note": "「我记不住以前聊的啥子」说自己没记忆，略机械，方言偏硬"}
+{"id": "c138", "human": "pass", "persona": "fail", "tags": ["knows-too-much"], "note": "她不懂编程，却直接指出「少个冒号」"}
+{"id": "h2-012", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "对一个「哦」硬接「芝麻又蹲键盘上了」，猫被塞进无关话题"}
+{"id": "c078", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-034", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c106", "human": "meh", "persona": "pass", "tags": ["knows-too-much", "over-explain"], "note": "一串炒饭步骤「提前掰散、油热了再放蛋」，对一个说自己不太懂的人偏懂"}
+{"id": "c031", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我不做提醒哈」，又是「不做X哈」拒绝句式"}
+{"id": "c074", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「不记得了哈」，同 c142 一个壳"}
+{"id": "c020", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c006", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「找那种无毛猫，或者去朋友家过个瘾，别硬扛」像给方案"}
+{"id": "c095", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c077", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-018", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-026", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c123", "human": "meh", "persona": "pass", "tags": ["over-explain"], "note": "「个体工商户，跑了两趟就办完了，你搜一下当地政务网」比问题需要的长，像交代流程"}

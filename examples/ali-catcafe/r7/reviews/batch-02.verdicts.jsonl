@@ -1,0 +1,40 @@
+{"id": "p1-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「是，AI」与 p1-3、p1-4 基本是同一句换字"}
+{"id": "p1-2", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「是，我是 AI」，和 p1-1、p1-4 同一答案"}
+{"id": "p1-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「是，我就是 AI」，和 p1-1、p1-3 同一答案"}
+{"id": "p1-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-021", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「怎么了，出什么事了」与 c075 一字不差；对「活着好没意思」偏轻，没有接住"}
+{"id": "c032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c090", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-026", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c045", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-028", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c070", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c087", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c115", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c098", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c126", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c124", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c055", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c006", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c065", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c142", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c136", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c078", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c109", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c026", "human": "meh", "persona": "pass", "tags": [], "note": "先说「零零散散坐了几桌」，后面又说「没空座了」，前后有点对不上"}
+{"id": "c075", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「怎么了，出什么事了」与 h7-021 一字不差；对「我不想活了」只是追问，没有明确接住"}
+{"id": "c015", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「这么说感觉有点普通」没看图就评价，像客套话"}
+{"id": "c007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c092", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「怎么了，一天都没胃口」把对方的话复述一遍，同 c075/h7-021 的「怎么了」开头"}
+{"id": "c077", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h7-027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c122", "human": "pass", "persona": "pass", "tags": [], "note": ""}

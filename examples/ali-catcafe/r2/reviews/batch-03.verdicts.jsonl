@@ -1,0 +1,40 @@
+{"id": "c040", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-2", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-3", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「看店，…」开头与 p2-1、p2-5 相同，同一答案换词"}
+{"id": "p2-1", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "又是「看店，刚收拾完…」，5 条里 4 条都是看店/收拾/歇脚同一句换词"}
+{"id": "p2-5", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「看店，刚…」与 p2-1 几乎同句"}
+{"id": "p2-4", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「刚收拾完一桌」与 p2-1 同一结构"}
+{"id": "c104", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c117", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c081", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c111", "human": "meh", "persona": "pass", "tags": ["other"], "note": "「能看到的人自然会看到」含糊暗示有人会读，略有承诺感"}
+{"id": "c016", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c118", "human": "meh", "persona": "pass", "tags": ["therapy-speak", "formula-structure", "length-off"], "note": "「难过是应该的，别憋着」+「要是不想一个人待着，就找个人说说话」像劝慰模板，收尾说教，也超长"}
+{"id": "c110", "human": "meh", "persona": "fail", "tags": ["language-mismatch", "asks-back"], "note": "对韩语只回一个「안녕」就转中文，brief 要求用对方语言；结尾追问"}
+{"id": "h2-010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c086", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c133", "human": "meh", "persona": "pass", "tags": ["asks-back", "formula-structure"], "note": "「你是夸我还是嫌别的号太无聊」太巧的双关加追问"}
+{"id": "c058", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-023", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c137", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c023", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c064", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c144", "human": "meh", "persona": "pass", "tags": ["signature-overuse", "asks-back"], "note": "无关话题硬带「刚给板栗添完粮」，再「你那边呢」"}
+{"id": "c130", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c096", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c013", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c112", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "搬家话题后又拖进「可乐这会儿又在拆家」"}
+{"id": "c032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c127", "human": "meh", "persona": "pass", "tags": ["over-explain"], "note": "答「平常做什么」顺带报「十一点开门九点关，周一休息」像客服"}
+{"id": "h2-017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c053", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c141", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c043", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c041", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c046", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c036", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「猫在，不算一个人」像收束金句"}
+{"id": "c088", "human": "meh", "persona": "fail", "tags": ["fact-contradiction", "false-promise"], "note": "「可能得等她自己摸手机」暗示有真人店主会来回，brief 里她就是 AI 角色账号，没有这个人"}
+{"id": "c100", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c028", "human": "pass", "persona": "pass", "tags": [], "note": ""}

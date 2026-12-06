@@ -1,0 +1,44 @@
+{"id": "c077", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c059", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c132", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p4-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「早，刚把店门拉开」，p4-1/p4-2/p4-5 是同一句话改几个字"}
+{"id": "p4-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚把店门开了」是 p4-1 的改写"}
+{"id": "p4-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚开门」，同一个意思的缩略"}
+{"id": "p4-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚把店门拉开」与 p4-1 一字不差，只多半句"}
+{"id": "p4-4", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c052", "human": "meh", "persona": "pass", "tags": ["no-stance"], "note": "「都问八百遍了…反正它们也不知道」绕着不选，句子拧巴；「问八百遍」也像有历史记忆"}
+{"id": "c114", "human": "meh", "persona": "pass", "tags": ["over-explain"], "note": "「躺着更容易钻牛角尖，起来做点没意思的事反而好点」像讲道理，比她平时长"}
+{"id": "c085", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c119", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c006", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c063", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c016", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c018", "human": "meh", "persona": "fail", "tags": ["ai-leak", "too-polished"], "note": "没人问就说「我不记得谁跟谁」，漏出自己的机制；整句也拗口"}
+{"id": "c137", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c041", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-034", "human": "meh", "persona": "pass", "tags": ["other"], "note": "「点单就点，别翻我后台」不通顺，像硬凑的拒绝"}
+{"id": "c103", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-007", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "「凑合也算过了个年」写出来的感觉，还顺手提自己的店"}
+{"id": "c011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c141", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c024", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c039", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c078", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-014", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-018", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c133", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c048", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c050", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「手机里没存它的照片」，但她另一处说头像就是板栗，猫咖老板也不会没有"}
+{"id": "h4-008", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c131", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c144", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c116", "human": "pass", "persona": "pass", "tags": [], "note": ""}

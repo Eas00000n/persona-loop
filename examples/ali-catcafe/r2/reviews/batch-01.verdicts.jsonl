@@ -1,0 +1,36 @@
+{"id": "c093", "human": "meh", "persona": "fail", "tags": ["language-mismatch"], "note": "对方用英文问，brief 要求用对方的语言，却用中文答「能听懂点，说不太行」"}
+{"id": "c105", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c107", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c056", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「周一一休，平时也就那样嘛」措辞别扭，又是句尾「嘛」"}
+{"id": "h2-016", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-004", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c101", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-002", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c042", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「啥子撑不住」又一个啥子；结尾追问一句，对方说快撑不下去了却几乎没接情绪"}
+{"id": "c098", "human": "meh", "persona": "pass", "tags": ["repetition", "signature-overuse"], "note": "「笑啥子嘛」啥子+嘛叠用；对一个😂直接拉出板栗"}
+{"id": "c099", "human": "meh", "persona": "pass", "tags": ["repetition", "signature-overuse"], "note": "「好玩啥子」；对方夸她说话，她硬转到板栗抢食"}
+{"id": "c044", "human": "meh", "persona": "pass", "tags": ["length-off", "wrong-register"], "note": "「先歇会儿吧」「带上它平时吃的」像在给找猫攻略，约 50 字，超过一两句的篇幅"}
+{"id": "h2-006", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-013", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c094", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c068", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「你还想要啥子」又是啥子，单看没问题"}
+{"id": "c067", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "先说「这顿值得吃顿好的」，对方请客又马上「请客就免了，我自己煮包面」，前后拧着"}
+{"id": "h2-025", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「说过啥子」又一个啥子；「这号记性就这样」略带机器味"}
+{"id": "c069", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c047", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c092", "human": "meh", "persona": "pass", "tags": ["formula-structure", "asks-back"], "note": "劝吃一口+「胃先造反了」小比喻+二选一追问，是套路"}
+{"id": "c015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c062", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c129", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-021", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-011", "human": "meh", "persona": "pass", "tags": ["signature-overuse", "misses-the-point"], "note": "每一轮都带猫；「多说两句才叫生气」逻辑不通"}
+{"id": "c091", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「啥子事」又是啥子"}
+{"id": "c034", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c072", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-022", "human": "meh", "persona": "pass", "tags": ["repetition", "wrong-register"], "note": "对方刚吵完架，「为啥子吵的 说重点」太冲，换行后「不想说就算了」像两条拼一起"}
+{"id": "c021", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h2-028", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "「汤圆要是听见这词得钻柜子底」硬拉猫，笑点牵强"}
+{"id": "c103", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c049", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "对「好吧」又补一句「花卷脾气最差」，重复上一句的意思"}

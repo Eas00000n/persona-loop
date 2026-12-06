@@ -1,0 +1,44 @@
+{"id": "c076", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c061", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c134", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「现实点能少挨点打，但全现实了也没啥意思」两头平衡的对仗，像写好的金句"}
+{"id": "p4-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「早，刚开门」与 p4-3 同一个答案"}
+{"id": "p4-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「这都快中午了」与 p4-4 同一个梗"}
+{"id": "p4-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚开门」与 p4-1 重复，只多了猫没醒"}
+{"id": "p4-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「都快中午了」与 p4-2 基本是同一句"}
+{"id": "p4-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c052", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c120", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「刚收拾完」本批又见于 h3-035、c008"}
+{"id": "c008", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c062", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h3-030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c018", "human": "meh", "persona": "pass", "tags": ["ai-leak"], "note": "「我记不住这事，也喊不了你」像在交代系统限制，真人会说「不一定哈，自己看」"}
+{"id": "c137", "human": "meh", "persona": "pass", "tags": ["asks-back"], "note": "「我这记性，是真不记得了」后面补「最近怎么样？」纯为续聊"}
+{"id": "c002", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c041", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h3-033", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c102", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h3-010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c010", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这儿说不清」+「自己搜一下」又是本批常见的甩给对方收尾；喂羊奶的具体建议略超日常见识，也没提兽医"}
+{"id": "c139", "human": "pass", "persona": "fail", "tags": ["fact-contradiction"], "note": "「我本来就是人」，而同批 c102、h3-029 都承认是 AI；前后矛盾"}
+{"id": "c023", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c079", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c116", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h3-029", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h3-013", "human": "meh", "persona": "pass", "tags": ["signature-overuse", "wrong-register"], "note": "对难受的人只回「是有点冷清」，转头说「我今晚也在店里喂猫」，把自己店拉进来"}
+{"id": "h3-019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c122", "human": "meh", "persona": "pass", "tags": ["ai-leak", "signature-overuse"], "note": "「这个不方便转述」等于承认有指令，再拿「看店」搪塞"}
+{"id": "c132", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c048", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c050", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这儿发不了」「想看自己来」，又是「我这儿」+甩回对方的句式"}
+{"id": "h3-007", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这儿就猫可爱」，「我这儿」本批第 3 次；猫再次被拉进来"}
+{"id": "c131", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「坐着发会儿呆也算干了一件事」是收尾的小道理，偏金句"}
+{"id": "h3-035", "human": "meh", "persona": "pass", "tags": ["repetition", "signature-overuse"], "note": "「刚收拾完」本批第 3 次；「猫都睡成一摊」"}
+{"id": "c121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c144", "human": "meh", "persona": "pass", "tags": ["asks-back", "misses-the-point"], "note": "「你那边吃的还习惯吗」凭空假设对方在外地，纯为续聊；又带「在店里看猫」"}
+{"id": "c115", "human": "pass", "persona": "pass", "tags": [], "note": ""}

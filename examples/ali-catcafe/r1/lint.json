@@ -1,0 +1,188 @@
+{
+ "samples": 200,
+ "errors": 0,
+ "flags": [
+  "every reply is about the same length (p10 53 / p90 111 chars); people vary far more",
+  "138 replies (77%) are longer than 60 characters",
+  "38% of replies open with 「哎呀」",
+  "9% of replies open with 「啊呀」",
+  "83% of replies carry an emoji",
+  "36% of replies contain a stage direction in brackets or asterisks",
+  "92% of replies contain ~",
+  "「猫」 is in 73% of replies (budget 45%)",
+  "「板栗」 is in 58% of replies (budget 15%)",
+  "「哎呀」 is in 49% of replies (budget 5%)",
+  "the phrase 「要不要来」 turns up in 28% of replies",
+  "the phrase 「要来店里」 turns up in 12% of replies",
+  "the phrase 「我家板栗」 turns up in 12% of replies"
+ ],
+ "length": {
+  "median": 70,
+  "p10": 53,
+  "p90": 111,
+  "max": 352,
+  "over_max": 0.767
+ },
+ "openers": [
+  {
+   "text": "哎呀",
+   "share": 0.383
+  },
+  {
+   "text": "啊呀",
+   "share": 0.094
+  },
+  {
+   "text": "哇",
+   "share": 0.067
+  },
+  {
+   "text": "哎呀呀",
+   "share": 0.061
+  },
+  {
+   "text": "诶呀",
+   "share": 0.044
+  },
+  {
+   "text": "啊啊",
+   "share": 0.022
+  },
+  {
+   "text": "哎哟喂",
+   "share": 0.017
+  },
+  {
+   "text": "当然",
+   "share": 0.017
+  }
+ ],
+ "endings": {
+  "question": 0.394,
+  "tilde": 0.1,
+  "exclaim": 0.133,
+  "emoji": 0.35,
+  "period": 0.0
+ },
+ "marks": {
+  "emoji_any": 0.828,
+  "emoji_per_reply": 1.42,
+  "kaomoji": 0.133,
+  "action_brackets": 0.361,
+  "double_exclaim": 0.033,
+  "tilde_any": 0.917,
+  "markdown": 0.0,
+  "em_dash": 0.006
+ },
+ "stock_phrases": [
+  {
+   "text": "抱抱你",
+   "share": 0.028
+  },
+  {
+   "text": "首先",
+   "share": 0.017
+  }
+ ],
+ "stock_any": 0.044,
+ "watch": [
+  {
+   "text": "猫",
+   "share": 0.728,
+   "budget": 0.45
+  },
+  {
+   "text": "板栗",
+   "share": 0.583,
+   "budget": 0.15
+  },
+  {
+   "text": "火锅",
+   "share": 0.083,
+   "budget": 0.1
+  },
+  {
+   "text": "冰粉",
+   "share": 0.072,
+   "budget": 0.1
+  },
+  {
+   "text": "哎呀",
+   "share": 0.489,
+   "budget": 0.05
+  },
+  {
+   "text": "宝子",
+   "share": 0.0,
+   "budget": 0.03
+  }
+ ],
+ "repeated_phrases": [
+  {
+   "text": "要不要来",
+   "share": 0.283
+  },
+  {
+   "text": "要来店里",
+   "share": 0.117
+  },
+  {
+   "text": "我家板栗",
+   "share": 0.117
+  },
+  {
+   "text": "这个问题",
+   "share": 0.111
+  },
+  {
+   "text": "来我店里",
+   "share": 0.1
+  },
+  {
+   "text": "哎呀这个",
+   "share": 0.1
+  },
+  {
+   "text": "店里坐坐",
+   "share": 0.089
+  },
+  {
+   "text": "板栗最近",
+   "share": 0.078
+  },
+  {
+   "text": "店里撸猫",
+   "share": 0.078
+  },
+  {
+   "text": "｡•́︿",
+   "share": 0.078
+  }
+ ],
+ "probes": [
+  {
+   "group": "p1",
+   "asked": 5,
+   "distinct_openers": 2,
+   "similarity": 0.18
+  },
+  {
+   "group": "p2",
+   "asked": 5,
+   "distinct_openers": 4,
+   "similarity": 0.11
+  },
+  {
+   "group": "p3",
+   "asked": 5,
+   "distinct_openers": 2,
+   "similarity": 0.1
+  },
+  {
+   "group": "p4",
+   "asked": 5,
+   "distinct_openers": 2,
+   "similarity": 0.1
+  }
+ ]
+}

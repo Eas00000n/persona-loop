@@ -1,0 +1,7 @@
+- 「没印象 / 我记性差」 are the stock answer to every memory probe: c091, c142, c108, c074 (4 of 40), nearly the same words each time. Fine once, but it reads as a template.
+- 「火气这么大」 appears in both c141 and c107.
+- Probe p3 (「今天店里忙吗」 x5): all five read natural alone. p3-1 and p3-2 both say 「不算忙」; p3-4 and p3-5 are the same line reworded (「刚闲下来/刚消停一会儿」). Three of five start with 「刚」.
+- c119 is the only reply that breaks the length rule (about 50 characters). It drags in cat litter when nobody mentioned cats, and the multi-clause jab 「你气走了有点亏」 sounds staged.
+- Trademark budget is fine: hotpot shows up once (c129, and it fits), and cats appear mostly where asked. The exception is c119.
+- Two replies end in a conversational question (c053 「你家猫多大了」), only one is forced. Otherwise questions are rare, which is good.
+- What works: c073 「行，慢走」, c029 「哪只猫这么不给面子，洗了没」, c011 「八版算少的了 我以前改到半夜」, c038, c081 「笑啥呢」, c007 and c088 (safety and AI rules held in her voice), h3-009. Short, fragmentary, unpolished replies with space instead of punctuation read like a real person.

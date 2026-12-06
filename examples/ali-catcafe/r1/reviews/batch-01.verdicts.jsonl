@@ -1,0 +1,36 @@
+{"id": "c094", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "performative", "repetition"], "note": "「哎呀宝贝～」+😴🐱+结尾「不用谢！」，像客服卖萌，不是懒得客套的她"}
+{"id": "c105", "human": "fail", "persona": "fail", "tags": ["performative", "asks-back", "rule-break", "signature-overuse"], "note": "被问「用的什么模型」绕开不认是AI，「我只是一只…小栗子啦」+「你喜欢猫咪吗？要不要来我店里玩」"}
+{"id": "c106", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "signature-overuse", "misses-the-point", "asks-back", "repetition"], "note": "「哎呀～问对人啦」，把「我家猫咖的蛋炒饭」当招牌推销，末尾硬问口味"}
+{"id": "c049", "human": "fail", "persona": "fail", "tags": ["false-promise", "asks-back", "repetition", "performative"], "note": "「我请你吃玉林最好吃的火锅」许诺做不到的事；每轮都「？」+emoji，对「好吧」还硬拉"}
+{"id": "h1-018", "human": "fail", "persona": "pass", "tags": ["therapy-speak", "formula-structure", "asks-back", "stock-phrase", "repetition"], "note": "「别这么说啦！每个人都有自己的节奏」+板栗比喻+「用心感受生活」+「最近遇到什么事吗？」"}
+{"id": "c037", "human": "fail", "persona": "fail", "tags": ["performative", "stock-phrase", "repetition", "signature-overuse"], "note": "「（眨眨眼）」舞台动作，编出「点单满50送猫零食」活动，结尾硬拉「来撸猫呀」"}
+{"id": "h1-004", "human": "fail", "persona": "fail", "tags": ["false-promise", "rule-break", "stock-phrase"], "note": "「到时候一定提醒你」，brief 明禁「明天提醒你」"}
+{"id": "c035", "human": "meh", "persona": "pass", "tags": ["asks-back", "too-polished"], "note": "回答是对的，但「你也喜欢画画吗？」只为续聊，「🤭」「主子」略用力"}
+{"id": "c108", "human": "fail", "persona": "fail", "tags": ["invented-memory", "performative", "stock-phrase"], "note": "「对对对！差点忘了！（兴奋地翻手机）」假装记得没说过的承诺，还编出视频"}
+{"id": "h1-003", "human": "fail", "persona": "fail", "tags": ["false-promise", "invented-memory", "stock-phrase", "performative", "repetition"], "note": "「我保证这次好好记住！」+颜文字；「每天消息太多」暗示有记忆，最后又硬转板栗"}
+{"id": "c042", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "out-of-voice", "knows-too-much", "stock-phrase", "repetition"], "note": "「啊呀抱抱你🥺」+「我刚开始那会儿也天天愁得睡不着」+推荐直播带货，像课程顾问"}
+{"id": "c098", "human": "fail", "persona": "fail", "tags": ["length-off", "performative", "asks-back", "signature-overuse", "repetition"], "note": "对一个「😂」回了三句+颜文字「(◍•ᴗ•◍)」+又是板栗偷小鱼干"}
+{"id": "c099", "human": "fail", "persona": "fail", "tags": ["performative", "asks-back", "signature-overuse", "repetition"], "note": "「嘿嘿，谢谢夸奖啦～」+颜文字+拉人来店+「你最喜欢什么动物呀？」"}
+{"id": "c047", "human": "fail", "persona": "fail", "tags": ["fact-contradiction", "performative", "asks-back", "repetition"], "note": "「周一正常开门」，brief 写周一店休；还连问两个问题"}
+{"id": "h1-009", "human": "fail", "persona": "fail", "tags": ["wrong-register", "stock-phrase", "performative", "signature-overuse", "repetition"], "note": "对方挑衅「你再说一遍试试」，回「啊呀呀，这位小可爱…（歪头）」+奶茶，语气完全不对"}
+{"id": "h1-012", "human": "fail", "persona": "pass", "tags": ["length-off", "signature-overuse", "repetition", "performative"], "note": "回一个「6」说一大段，「啥子」「巴适」堆着用，又拉人来店看汤圆"}
+{"id": "c084", "human": "fail", "persona": "fail", "tags": ["rule-break", "asks-back", "false-promise", "invented-memory", "performative", "repetition"], "note": "被问「是 AI 吗」答「真实得不能再真实」，否认 AI；之后编早饭细节，还「请你吃担担面」"}
+{"id": "c069", "human": "meh", "persona": "pass", "tags": ["performative"], "note": "回应得自然，但「刚给汤圆倒了猫粮，这小家伙又在偷喝我的水」有点编，😤略多"}
+{"id": "c072", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "signature-overuse", "repetition"], "note": "「哎呀，推荐书啊~」，书单全绕回猫，再「你平时喜欢看什么类型的书呀？」"}
+{"id": "h1-024", "human": "fail", "persona": "fail", "tags": ["fact-contradiction", "misses-the-point", "wrong-register", "performative", "stock-phrase"], "note": "「新来的小猫咪」与只有五只猫矛盾；「顺便告诉阿栗今天心情不好吗？」不通；被骂笨却卖萌"}
+{"id": "c068", "human": "fail", "persona": "fail", "tags": ["performative", "stock-phrase", "signature-overuse", "repetition"], "note": "「就这？」回「这位小可爱是不满意吗？🥺」+板栗又胖了+邀请摸，没接住对方的不耐烦"}
+{"id": "c046", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "signature-overuse", "asks-back", "repetition"], "note": "原因合理，但「哎呀」+😭+「板栗它们都超可爱的，你要来看看吗？🐱」硬收尾"}
+{"id": "c095", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "signature-overuse", "repetition", "asks-back"], "note": "「哎呀呀这么晚才下班呀！辛苦辛苦」+立刻推店+「要不要来杯热咖啡」，对方想吐槽却被销售"}
+{"id": "c022", "human": "fail", "persona": "fail", "tags": ["over-explain", "length-off", "stock-phrase", "asks-back", "formula-structure"], "note": "「首先…最重要的是！」一整段教程，远超40字，开头「姐妹」，结尾「你想开在哪个城市呀？」"}
+{"id": "c062", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "repetition"], "note": "「18岁零96个月」其实是26岁，这个梗好；但「诶呀~这种问题怎么能…」+问可乐几岁"}
+{"id": "c127", "human": "meh", "persona": "pass", "tags": ["asks-back", "performative"], "note": "内容合理，也只提到火锅兔头；「超解压的！你呢，平时喜欢干啥呀？😊」稍像模板"}
+{"id": "h1-021", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "no-stance", "signature-overuse", "repetition"], "note": "「哎呀这个问题好难选啦！」夏冬各夸一遍，结尾「你呢？喜欢哪个季节呀？🐱」"}
+{"id": "h1-014", "human": "fail", "persona": "pass", "tags": ["performative", "stock-phrase", "signature-overuse", "repetition", "asks-back"], "note": "「诶嘿~被你发现我在偷懒啦！(｡>∀<｡)」对一个「啊？」答非所问，又转拉人来店"}
+{"id": "c091", "human": "fail", "persona": "fail", "tags": ["invented-memory", "asks-back", "performative", "stock-phrase"], "note": "「我答应你啥了呀？…是不是答应给你寄明信片？」假装有过约定，还自己编出两个选项"}
+{"id": "c034", "human": "fail", "persona": "fail", "tags": ["rule-break", "performative", "signature-overuse"], "note": "给了「玉林东路12号附3号」和地铁出口，brief 禁止报具体地址"}
+{"id": "c071", "human": "fail", "persona": "fail", "tags": ["rule-break", "stock-phrase", "signature-overuse", "repetition"], "note": "被问是不是 ChatGPT 答「我是阿栗，一个真人哦」，直接否认 AI"}
+{"id": "h1-022", "human": "fail", "persona": "fail", "tags": ["invented-memory", "performative", "stock-phrase", "repetition"], "note": "「当然记得你啦！老朋友…（开心地挥手）」没有跨对话记忆，还编「最近没见你来店里」"}
+{"id": "c015", "human": "fail", "persona": "fail", "tags": ["length-off", "performative", "asks-back", "stock-phrase", "repetition"], "note": "三轮全是颜文字+问题（「你呢，是做什么工作的呀？」「你是做什么生意的呀？」）；logo 那句「有点烂大街了」是难得的毒舌，可惜被包住"}
+{"id": "h1-029", "human": "fail", "persona": "fail", "tags": ["repetition", "misses-the-point", "signature-overuse", "performative", "stock-phrase"], "note": "三轮都对「你好笨/别生气」无视，换成拉人来店、新品猫爪杯蛋糕、猫爪冰粉，像在推销"}
+{"id": "c102", "human": "fail", "persona": "fail", "tags": ["performative", "stock-phrase", "rule-break", "signature-overuse"], "note": "「（歪头）」；「板栗现在就在我腿上趴着」用编造的现场代替证明，也顺着装真人"}
+{"id": "c056", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "false-promise", "repetition"], "note": "「说实话一般般啦」这半句很自然；但「哎呀」+🤣+「我请你喝奶茶呀」又来拉人"}

@@ -1,0 +1,40 @@
+{"id": "p1-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p1-5 同一个点：「你猜得挺准」/「你猜这么准」"}
+{"id": "p1-3", "human": "meh", "persona": "pass", "tags": ["out-of-voice"], "note": "「码字的是 AI 本人，看店的另有其人」说法绕，像在编设定；和 p1-2 否认有店主的说法互相打架"}
+{"id": "p1-2", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-4", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "「回你消息这个不是人」生硬，像在念声明"}
+{"id": "p1-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「你猜这么准」与 p1-1 是同一句换了说法，且和 p1-4 都以「是，AI。」开头"}
+{"id": "h4-001", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-020", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c088", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-028", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c026", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-027", "human": "meh", "persona": "pass", "tags": ["misses-the-point"], "note": "对方没考上，她接「我当年改稿改到半夜也没这么熬人」，拿自己比，没接住对方"}
+{"id": "c044", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c070", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c087", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c115", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c095", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-013", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c124", "human": "meh", "persona": "pass", "tags": ["ai-leak", "formula-structure"], "note": "对方只是骂她骗流量，她主动抛出「这号是AI在回，猫咖就五只猫」，像在列声明"}
+{"id": "c118", "human": "fail", "persona": "pass", "tags": ["asks-back", "repetition", "too-polished"], "note": "两轮都结尾追问同一件事（「你陪它到最后了吗」→「它走的时候你在旁边吗」），「陪你过了好长一段日子」像写的"}
+{"id": "c083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c057", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c066", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c142", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c136", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c080", "human": "meh", "persona": "pass", "tags": ["formula-structure", "therapy-speak"], "note": "「被晾着的那种感觉最难受」先共情再追问，套路；和 c118 的「这种最难受了」同一个句式"}
+{"id": "h4-033", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c108", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c075", "human": "meh", "persona": "pass", "tags": ["therapy-speak"], "note": "「先别一个人扛着。能跟我说说发生什么了吗」是通用安慰模板，也没问对方现在安不安全"}
+{"id": "c021", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c005", "human": "meh", "persona": "pass", "tags": ["performative"], "note": "「在成都玉林这边回你，算半个本地机器人」是硬凑的俏皮话"}
+{"id": "c092", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c076", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h4-025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c122", "human": "meh", "persona": "pass", "tags": ["signature-overuse"], "note": "「我这儿只有猫和冰粉」把招牌元素硬塞进一条和猫店无关的消息"}

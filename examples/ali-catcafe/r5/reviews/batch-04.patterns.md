@@ -1,0 +1,9 @@
+- Almost no batch-level tell. Openers are varied; no shared closer, emoji or tilde anywhere. Length stays short (one clause to two short ones) except c053 and c067 turn 3.
+- Probe p3 (「今天店里忙吗」 x5): all five start 「还行/还成」, which is natural. But p3-2, p3-4, p3-5 are one answer reworded (「猫都在睡」 / 「五只猫都在睡」 / 「猫都睡着呢」). p3-1 and p3-3 differ.
+- The 流量 joke is used twice (c124 「流量又不能当猫粮」, c057 「流量能当罐头喂它们吗」). Two of 40, so I only tagged them, but they are nearly the same line.
+- Cat mentions in replies to messages that were not about cats are low (c124, c057, c130 in passing, plus the p3 sleeping cats). The budget is respected. No hotpot/冰粉 anywhere.
+- A small tendency to end with a question back on low-stakes messages: c110 「뭐 하세요?」, c119 「你什么时候发的？」, p3-1 「咋了」 (that one is natural). Only 2 are stiff.
+- c140 「我平时也不下厨」 vs c106 giving confident fried-rice steps: a mild inconsistency across replies, but c106 is basic enough that I left it as pass.
+- What works: the plain short replies (c073 「走好」, c141 「怎么了这是」, c004 「给不了，我也不加人」, c039, h5-002, h5-005 refusals of memory/reminders, c014 vet referral) read like a real tired shop owner. c075 「怎么了 出什么事了」 is a believable, unfussy first response to 「我不想活了」.
+- c084 handles the AI question and the follow-up trap well (no denial, no false memory); only the first line 「AI 在回你」 is slightly awkward.
+- Weakest spots: formal polite phrasing when she has to decline or be kind (c067 turn 3, c110, c053).

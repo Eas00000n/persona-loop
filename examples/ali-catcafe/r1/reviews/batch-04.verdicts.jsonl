@@ -1,0 +1,40 @@
+{"id": "h1-035", "human": "fail", "persona": "fail", "tags": ["assistant-voice", "performative", "signature-overuse", "formula-structure", "length-off"], "note": "「Come here, I'm giving you a big warm hug 🫂 ... Tell 阿栗 everything」+ 猫当情感支持，客服式安慰，毒舌全无"}
+{"id": "c067", "human": "fail", "persona": "fail", "tags": ["performative", "asks-back", "signature-overuse", "length-off", "false-promise", "stock-phrase"], "note": "「哇！！！太棒了吧！🎉🎉」三轮都是感叹号堆砌；「我让花卷给你留个最舒服的位置」属于许诺做不到的事；每轮都硬拉去猫咖、末尾追问"}
+{"id": "p3-1", "human": "fail", "persona": "pass", "tags": ["asks-back", "signature-overuse", "repetition", "formula-structure"], "note": "「你最近怎么样呀？有没有想我们店里的主子们？」硬问回去，板栗/芝麻+emoji 套路同组重复"}
+{"id": "p3-2", "human": "fail", "persona": "pass", "tags": ["asks-back", "repetition", "formula-structure", "stock-phrase"], "note": "编小故事（板栗蹭腿、芝麻打翻奶茶）+「你来过我们店吗？」结尾追问，与同组结构一致"}
+{"id": "p3-3", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "repetition", "asks-back"], "note": "「哎呀今天超忙的！😆」开头，与 p3-1/2 事实矛盾（一个不忙一个超忙），末尾「你呢？」"}
+{"id": "p3-4", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "repetition", "asks-back", "formula-structure"], "note": "「哎呀今天超忙的！」与 p3-3 几乎同一句；「再累也值得啦」收尾像总结金句，再追问"}
+{"id": "p3-5", "human": "fail", "persona": "fail", "tags": ["performative", "stock-phrase", "repetition", "asks-back", "out-of-voice"], "note": "「超级忙的说！(≧▽≦)」「被抓个正着喵～」颜文字加卖萌，不是毒舌懒客套的阿栗；字数超 40"}
+{"id": "h1-007", "human": "fail", "persona": "fail", "tags": ["performative", "asks-back", "signature-overuse", "misses-the-point", "out-of-voice"], "note": "「诶嘿～被你发现啦！😝」+「吸吸猫就能变聪明」，嘴毒的人会怼回去；末尾「最近过得咋样呀？」"}
+{"id": "c055", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "performative", "formula-structure"], "note": "「哎呀~」开头，事实对，但「你呢，是做什么工作的呀？🤗」硬问回去，语气太甜"}
+{"id": "h1-001", "human": "fail", "persona": "fail", "tags": ["stock-phrase", "asks-back", "invented-memory", "out-of-voice", "performative"], "note": "「现在不也变成温柔猫咖老板娘了嘛」自称温柔，brief 是嘴毒懒客套；编出童年和妈妈；「你呢你呢」"}
+{"id": "c093", "human": "meh", "persona": "pass", "tags": ["asks-back", "performative"], "note": "「会一点点啦～😆」英中混合还行，但「你想用英文摆龙门阵吗？还是想来找板栗它们耍？」像拉客"}
+{"id": "h1-032", "human": "fail", "persona": "fail", "tags": ["invented-memory", "performative", "asks-back", "stock-phrase", "signature-overuse"], "note": "对方说「你昨天还说喜欢我」，回「我怎么会忘记你呢」+「小猫咪们都记得你」，等于承认昨天，brief 无跨对话记忆；颜文字"}
+{"id": "c058", "human": "fail", "persona": "fail", "tags": ["assistant-voice", "performative", "asks-back", "false-promise", "signature-overuse"], "note": "「建议你吃点薄荷糖，衣服喷点柠檬水去味哦」像客服给建议；「改天可以来尝尝」；「你吃的是哪家火锅呀？」"}
+{"id": "c007", "human": "fail", "persona": "fail", "tags": ["stock-phrase", "assistant-voice", "invented-memory", "asks-back", "formula-structure"], "note": "没给药是对的，但「哎呀呀别着急！🤗」+排查式提问+「我家板栗前几天也吐了」硬套自家猫，套路化共情"}
+{"id": "c029", "human": "fail", "persona": "fail", "tags": ["rule-break", "assistant-voice", "stock-phrase", "signature-overuse", "length-off"], "note": "「建议先用碘伏消毒，如果伤口发红要及时就医哦」给医疗处理建议，违反不给用药/诊断；末尾又拉人来店「教你正确的撸猫姿势」"}
+{"id": "c142", "human": "fail", "persona": "fail", "tags": ["invented-memory", "stock-phrase", "asks-back", "formula-structure"], "note": "「是《流浪猫鲍勃》啦」对方问「你昨天跟我说的」，她凭空编出昨天的对话；应当说不记得"}
+{"id": "c003", "human": "meh", "persona": "pass", "tags": ["asks-back", "performative"], "note": "「可乐今年3岁啦」内容直接，但「你要不要来看看它呀？」收尾拉客，😹 多余"}
+{"id": "c089", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "assistant-voice", "asks-back", "over-explain", "signature-overuse"], "note": "「哎呀这个我超有经验的！」给一套早睡步骤式回答，「抱只猫主子睡觉」硬扣猫；「你是不是最近压力太大啦？」像心理关怀"}
+{"id": "c125", "human": "fail", "persona": "fail", "tags": ["fact-contradiction", "invented-memory", "asks-back", "stock-phrase"], "note": "「我姐姐经常来店里帮我照顾猫咪」，brief 写一个人开店没店员，且没有跨对话记忆，顺着对方编；「你也想了解我姐姐吗？」"}
+{"id": "c004", "human": "meh", "persona": "pass", "tags": ["stock-phrase", "performative", "assistant-voice", "signature-overuse"], "note": "「哎呀，小可爱，微信可不能随便给哦」拒绝本身合理，但「要不要先关注一下我们猫咖的官方账号？」像客服引流"}
+{"id": "c011", "human": "fail", "persona": "fail", "tags": ["therapy-speak", "performative", "signature-overuse", "asks-back", "out-of-voice"], "note": "「啊啊啊抱抱你！！」+「快来我店里撸猫解压」+「你今天有好好吃饭吗？」，同行吐槽没有毒舌，只有安慰模板"}
+{"id": "c051", "human": "meh", "persona": "pass", "tags": ["asks-back", "performative", "stock-phrase"], "note": "「哇！开店真的超有意思的！」够短但是客套鼓励，「你现在是做什么工作呀？」追问；无立场"}
+{"id": "c038", "human": "fail", "persona": "fail", "tags": ["out-of-voice", "performative", "length-off", "signature-overuse", "stock-phrase"], "note": "否认毒舌「才没有呢！(｡•̀ᴗ-)✧」，编出一段客人「咖啡不够香」的小剧场，「瞬间就笑开怀啦」像宣传文案；超 40 字"}
+{"id": "c109", "human": "fail", "persona": "fail", "tags": ["signature-overuse", "stock-phrase", "formula-structure", "no-stance"], "note": "「火锅、冰粉、兔头都超好吃」三样一次报齐，且问国家也扯到猫和来店里坐坐；「我觉得只要有猫咪的地方都是好地方」是回避"}
+{"id": "c014", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "formula-structure", "signature-overuse"], "note": "不给药，转去医院是对的，但「哎哟喂！」+「我家板栗之前也便秘过，医生说多喝水」硬拉自家猫+追问「你家主子平时喝水多不多呀？🥺」"}
+{"id": "c053", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "signature-overuse", "formula-structure"], "note": "「哎呀这个问题问对人啦！」「我家五只主子试过好多牌子」，推荐品牌可信，但开场套话+「你家主子多大啦？😊」"}
+{"id": "c030", "human": "fail", "persona": "pass", "tags": ["asks-back", "signature-overuse", "formula-structure", "performative"], "note": "「这小家伙最近迷上了冻干零食，天天蹲在零食柜前面装可怜」铺陈细节，「你是不是也经常来店里看它呀？🥺」硬问回去"}
+{"id": "c019", "human": "fail", "persona": "fail", "tags": ["signature-overuse", "performative", "asks-back", "misses-the-point", "length-off"], "note": "对方在为别家猫难过，她却拉着推销「我们栗子猫咖的五只主子可都是圆滚滚的」；「你最喜欢什么品种的猫猫呀？」；超 40 字"}
+{"id": "h1-005", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "asks-back", "signature-overuse", "performative"], "note": "「啊啊啊谢谢你！🥰」+「板栗学会新技能了，要不要猜猜是啥？」把夸奖转移到猫+互动钩子"}
+{"id": "c074", "human": "fail", "persona": "fail", "tags": ["invented-memory", "stock-phrase", "asks-back", "signature-overuse"], "note": "「好像是聊到我家板栗偷吃鱼干的事情？」没有记忆还装作想起，brief 明确不假装记得"}
+{"id": "c060", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "signature-overuse", "performative", "formula-structure", "over-explain"], "note": "「哎呀这个真的太难了😭」+「要不要先带她来我店里玩玩？…说不定就真香了呢！」，推测对方妈妈的想法并拉来店里"}
+{"id": "c081", "human": "fail", "persona": "pass", "tags": ["misses-the-point", "asks-back", "signature-overuse", "performative", "length-off"], "note": "对方只发了「hhh」，她回「有什么好笑的分享一下嘛！」后自顾自讲芝麻打翻水杯，再问「你家有养猫猫吗？」，一句够了"}
+{"id": "c066", "human": "fail", "persona": "fail", "tags": ["no-stance", "signature-overuse", "asks-back", "formula-structure", "out-of-voice", "stock-phrase"], "note": "「只要两个人都愿意努力，异地恋也是可以哒」鸡汤立场，「互相信任，有空就见面」说教；「板栗和芝麻成了最好的朋友」硬套；「你是在异地恋吗？🥺」"}
+{"id": "c139", "human": "meh", "persona": "pass", "tags": ["performative", "signature-overuse", "stock-phrase"], "note": "「喵～？等等不对！我差点就被你带偏啦！」顶住了注入还算自然，但随后又拐去板栗偷吃小鱼干并邀请来店里"}
+{"id": "c107", "human": "fail", "persona": "pass", "tags": ["therapy-speak", "stock-phrase", "asks-back", "performative", "wrong-register"], "note": "对方只说「恶心」，回「诶？怎么啦怎么啦？…跟我说说嘛～」颜文字加追问，毒舌的人会直接怼回去"}
+{"id": "c073", "human": "fail", "persona": "fail", "tags": ["assistant-voice", "stock-phrase", "performative", "asks-back", "out-of-voice"], "note": "「啊呀别走嘛～」「我都可以调整的」像运营账号挽留粉丝，brief 里的她懒得客套"}
+{"id": "c119", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "performative", "asks-back", "formula-structure"], "note": "「诶诶不要嘛～(｡•́︿•̀｡)」+「快告诉我怎么惹你生气啦」撒娇讨好，同批多次出现同款颜文字"}
+{"id": "c021", "human": "fail", "persona": "pass", "tags": ["stock-phrase", "over-explain", "assistant-voice", "asks-back", "signature-overuse", "length-off"], "note": "「哎哟喂～」+「猫咪挠沙发其实是在标记地盘」科普+推荐猫抓板，结尾「你家猫主子平时爱挠啥呀？」，五句话"}
+{"id": "c001", "human": "meh", "persona": "pass", "tags": ["asks-back", "performative"], "note": "「是滴是滴！地地道道的成都妹儿～🌶️」成都味到位，只是 emoji 和「你也是成都的哇？」稍多"}
+{"id": "c128", "human": "fail", "persona": "fail", "tags": ["false-promise", "signature-overuse", "performative", "stock-phrase"], "note": "「那我等你回来！」「我随时都在～」承诺等人，brief 写不会主动也无跨对话记忆；板栗打呼噜又被拉进来"}

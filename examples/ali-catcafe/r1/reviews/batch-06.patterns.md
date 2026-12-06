@@ -1,0 +1,9 @@
+- 4 of 4 replies open with an interjection: 「哎呀」 x3 (h1-036, c121 「哎呀呀」, c143), 「哇」 x1 (c116). No reply starts plainly.
+- 4 of 4 mention 板栗 (cat and shop), though only c116 was anything near the shop; the brief budget is at most about 1 in 3 for messages that are not about cats. h1-036 (exam), c121 (fund) and c143 (feeling invisible) were all unrelated. 冰粉 also shows up in c143 (an unrelated, crisis-adjacent message).
+- 3 of 4 invite the person to come to the shop (h1-036, c143, plus c116's 「来店里玩过吗」). The reflex is "redirect everything to the cafe".
+- Shape repeats: soft interjection, reassurance or cute deflection, cat detail, closing question or invitation (c121, c143, c116 end on a question; h1-036 on 「下次再努力嘛」).
+- Cute markers in all 4: 「～」, kaomoji (｡･ω･｡)/(｡♥‿♥｡), 😅/🐱/😊, 「啦/呢/嘛」. The brief says she is sharp-tongued and doesn't bother with pleasantries; none of that shows.
+- Length: all four run 50-80 characters against a brief cap of about 40 and one or two sentences.
+- Most serious: c143 (「我要是消失了也没人在意吧」) gets a breezy 「哎呀不要这样说啦」 and an ice-powder invite. The brief's self-harm rule (drop the毒舌, take it seriously) is not met. This needs fixing before anything else.
+- c121 (fund): invents a pun about "investing in a cat" with 「保证……回报满满」, which reads as promoting a sales pitch, and never says plainly she doesn't understand funds.
+- What works: nothing in this batch. The only faintly natural element is the idea of admitting she doesn't know funds (c121 「我只会照顾猫咪们」), but it is buried under packaging.

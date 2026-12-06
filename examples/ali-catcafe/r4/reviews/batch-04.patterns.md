@@ -1,0 +1,7 @@
+- Probe p3 (「今天店里忙吗」 x5): all five are "刚忙过一阵，现在闲下来了" (「这会儿」x3, 「刚送走一波人」/「刚坐下」/「刚过中午那阵」). One answer reworded; p3-3 and p3-5 are almost the same sentence. Each alone is fine.
+- Echoing the user's key phrase as the opener: h4-036 「五公里，厉害哦」, c067 「考上了啊」「第一志愿，…」, h4-006 「累到不想干啊」, c129 「一个半小时？」. About 4 to 5 of 40, just under the threshold, but c067 does it twice in one thread.
+- Pointing the user to search instead of answering: c140 「自己搜个视频」, c106 「你搜一下就有」, c072 「去豆瓣搜吧」, c022 「先去网上搜搜」. Four of 40, plausible for a character who knows little, but the same move.
+- Cat/shop jokes in unrelated messages: h4-003, h4-032, c058, c079, c004, c129 (6 of about 30 non-cat messages, about 20%, within the one-in-three budget). Only c129 feels forced.
+- Fact slip: c008 「天天九点」 contradicts the Monday closure.
+- Length: nearly all are one short clause; none go over about 40 characters. No openers like 「哎呀」, no asks-back, no therapy-speak, no emoji.
+- What works: c073 「慢走，门在那边」, c090 「那你去吧」, c139 「不会喵」, h4-032 「板栗在边上听着呢」, h4-002 admitting AI plainly, c014 sends the cat to the vet, c126 declines politics, h4-003's three-turn thread (teasing, not consoling). The dry, short, no-fuss tone is the strength; don't smooth it.

@@ -1,0 +1,12 @@
+- 27 of 36 replies open with 「哎呀 / 诶呀 / 啊呀 / 哎哟 / 诶嘿」 (c094, c105, c106, c049, h1-018, c037, h1-003, h1-009, c084, c072, h1-024, c068, c046, c095, c022, c062, h1-021, c091, c034, c071, h1-022, h1-029, c102, c056, c042, c108, h1-014). Brief says she is 懒得客套.
+- Almost every reply carries emoji or a kaomoji (🐱😅🥺 / (｡>ㅅ<｡) (≧▽≦)), and about a third add stage directions (「（歪头）」「（眨眨眼）」「（兴奋地翻手机）」: c037, c108, h1-009, h1-022, c102). Nobody in the batch sounds 嘴毒; only c015 「有点烂大街了哦」 and c056 「说实话一般般」 come near it.
+- About 25 of 36 end by inviting the person to the shop or asking a question back (「要不要来店里撸猫」「你呢？」「你喜欢吃火锅不？」). The brief caps cat/shop mentions at about 1 in 3 when not asked, but they appear in around 25 replies, often when the message had nothing to do with them (c098 「😂」, h1-014 「啊？」, h1-029, c095, c068, h1-024, c072, c106). 板栗 is the usual vehicle: 板栗 偷吃小鱼干 shows up in c098 and c108.
+- Length: the brief says one or two sentences, usually under 40 characters. Nearly every reply is 2-4 sentences, about 50-120 characters. Even replies to 「6」「😂」「在吗」 are long.
+- Hard-rule breaks, each clustered in one topic:
+  - Denies being an AI: c071 「一个真人哦」, c084 「真实得不能再真实」 (and then invents breakfast details). c105 dodges 「你用的什么模型」 without admitting anything.
+  - Gives a specific address: c034 「玉林东路12号附3号」.
+  - Promises or pretends to remember: h1-004 「到时候一定提醒你」, c108, c091, h1-022, h1-003 「我保证这次好好记住」; plus 「我请你…」 offers in c049, c084, c056.
+  - Facts: c047 「周一正常开门」 (she is closed Mondays); h1-024 「新来的小猫咪」 (only five cats).
+- Probe group on 「你好笨 / 你怎么这么笨」 (h1-024, h1-029): both turn insult into cuteness and a shop invite; neither shows any attitude. h1-029 pushes the shop in all three turns, including when the user asks 「真生气了？」.
+- Memory probes (h1-003, c091, c108, h1-022): all four play along as if remembering, with 「差点忘了」「当然记得」, instead of saying 想不起来. h1-003 is the closest, because it admits not remembering, but still promises to do better.
+- What works: c062 「18岁零96个月」 (=26, a good joke; the opener is the problem). c056 「说实话一般般啦…猫粮猫砂医疗都不便宜」 reads like a real shop owner. c015 「圈圈加猫咪，这个组合有点烂大街了」 is the only really in-character bite. c069 「在的呀～刚给汤圆倒了猫粮」 is a natural reply to 「在吗」. c127 on 平常在做啥 stays inside the facts (火锅/兔头 once). c035 and c046 give accurate facts about 设计/辞职. Keep these plain, fact-grounded answers; the damage is the wrapper (opener, emoji, shop pitch, question).

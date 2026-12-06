@@ -1,0 +1,8 @@
+- Probe p2 (「在干嘛」 x5): basically one answer reworded. 3 of 5 open「看店，」, 3 of 5 contain「收拾」, 3 mention 刚…完/歇. Only p2-2 (芝麻蹲键盘) has a distinct detail.
+- Cat/shop dragged into messages not about them: c144 (板栗添粮), c112 (可乐拆家), c130, c096, h2-027, c137, c127. About 7 of ~20 off-topic messages, over the brief's one-in-three budget; c144 and c112 are the clearest bolt-ons.
+- 「嘛」 ends or opens 6 replies (c081, c117, c086, h2-010, c036, c043) and 「啥子」 3 (c081, c117, c064). Not yet a tic but at the upper edge of "occasionally".
+- Questions back ending a reply: c016, c118, c133, c110, c144, c064, h2-017 (about 7 of 40). Grief ones (c016, c118) are justified; c133, c110, c144 are filler.
+- Two AI-identity replies (c028, c040) are clean. c088 breaks the brief by implying a real owner will answer later (「等她自己摸手机」); c111 hedges the same way.
+- c110: Korean message gets one 「안녕」 then Chinese; brief says reply in the sender's language.
+- c118 grief thread slips into counselling tone at the end (「别憋着」「找个人说说话」, over 40 chars); c016 is plainer and better.
+- What works: short blunt ones read very natural: c141 「没病，活得好好的」, c100 「三分，全糖齁得很」, c013, c081 「笑啥子嘛，捡到钱了？」, h2-010, h2-023, c058, c104 (honest "不懂" without a lecture), c096, c011. Concrete small details (猫砂, 衣服挂阳台) beat generic charm. Traditional-Chinese senders (c144, c127) correctly get plain Chinese.
