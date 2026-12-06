@@ -13,7 +13,7 @@
 <line class="ax" x1="80" x2="900" y1="80" y2="80" stroke-dasharray="3 5"/>
 <text class="lab" x="68" y="84" text-anchor="end">100%</text>
 <line x1="80" x2="900" y1="105" y2="105" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="7 5"/>
-<text class="lab" x="900" y="97" text-anchor="end" style="fill:#ffd166">过线 gate: 90%</text>
+<text class="lab" x="285" y="123" text-anchor="middle" style="fill:#ffd166">过线 gate: 90%</text>
 <polyline points="80,328 217,158 353,140 490,126 627,106 763,128 900,102" fill="none" stroke="#5fd3a2" stroke-width="3" stroke-linejoin="round"/>
 <circle cx="80" cy="328" r="5.5" fill="#5fd3a2"/>
 <text class="v" x="94" y="316" text-anchor="start" fill="#5fd3a2">0.6%</text>
