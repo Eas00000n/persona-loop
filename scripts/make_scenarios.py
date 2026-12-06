@@ -88,7 +88,14 @@ def main():
     for f in a.custom:
         custom += read_any(f)
 
-    probe_pool = [t for c, t in bank + custom if c == "probe"]
+    custom_probes = [t for c, t in custom if c == "probe"]
+    bank_probes = [t for c, t in bank if c == "probe"]
+    random.Random(a.seed + 1).shuffle(bank_probes)
+    # the character's own probes come first, in the order written; the bank only fills what is left
+    probe_pool = [("custom", t) for t in custom_probes] + [("bank", t) for t in bank_probes]
+    if len(custom_probes) > a.probes:
+        print(f"note: {len(custom_probes)} custom probes but --probes is {a.probes}; using the first {a.probes} "
+              f"(raise --probes to use them all)", file=sys.stderr)
     bank = [(c, t) for c, t in bank if c != "probe"]
     custom = [(c, t) for c, t in custom if c != "probe"]
 
@@ -134,11 +141,9 @@ def main():
         rows.append({"id": f"c{i:03d}", "split": "core", "cat": c, "src": src, "turns": t})
     for i, (src, c, t) in enumerate(hold, 1):
         rows.append({"id": f"h{a.round}-{i:03d}", "split": "holdout", "cat": c, "src": src, "turns": t})
-    rng2 = random.Random(a.seed + 1)
-    rng2.shuffle(probe_pool)
-    for g, t in enumerate(probe_pool[: a.probes], 1):
+    for g, (src, t) in enumerate(probe_pool[: a.probes], 1):
         for k in range(1, a.probe_times + 1):
-            rows.append({"id": f"p{g}-{k}", "split": "probe", "cat": "probe", "src": "bank", "group": f"p{g}", "turns": t})
+            rows.append({"id": f"p{g}-{k}", "split": "probe", "cat": "probe", "src": src, "group": f"p{g}", "turns": t})
 
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)

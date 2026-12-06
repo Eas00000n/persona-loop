@@ -50,7 +50,13 @@ r1/ r2/ ...         scenarios.jsonl, samples.jsonl, lint.json, reviews/, report.
 versions/           persona-v0.md, persona-v1.md, ... a copy before every patch
 ```
 
-All scripts are in this skill's `scripts/` folder, need only Python 3.8+, and explain themselves with `--help`.
+All scripts are in this skill's `scripts/` folder, need only Python 3.8+, and explain themselves
+with `--help`. The commands below are written as `scripts/...` for short: run them from the
+work folder using the full path to this skill's folder.
+
+Hard rules go in two places: in `persona.md` as what the character does ("when someone asks
+for medication advice she sends them to a doctor"), and in `brief.md` as what the reviewers
+check ("never gives medical advice").
 
 ## The loop
 
@@ -94,7 +100,8 @@ replies for following it):
 python3 scripts/gen_samples.py --persona persona.md --scenarios r1/scenarios.jsonl --out r1/samples.jsonl
 ```
 
-Run a smoke test with `--limit 5` first and read the five replies. Match production: same
+Run a smoke test with `--limit 5` first and read the five replies (the same `--out` is fine:
+the full run picks up from it). Match production: same
 model, same temperature, and if the bot wraps incoming messages in a template, pass it with
 `--wrap`. The run resumes if interrupted.
 
@@ -115,7 +122,8 @@ From round 2 on add `--prev r1/lint.json`. Treat the flags as leads for step 7, 
 python3 scripts/split_batches.py r1/samples.jsonl --dir r1/reviews --size 40
 ```
 
-Give each batch to a separate reviewer, in parallel if you can spawn subagents. Each reviewer
+Batches are evened out (200 samples at size 40 is five batches of about 40; 60 samples is two
+of 30). Give each batch to a separate reviewer, in parallel if you can spawn subagents. Each reviewer
 gets exactly three things: the path to `agents/reviewer.md` (its instructions), the path to
 `brief.md`, and its batch file. It writes `batch-NN.verdicts.jsonl` (one verdict per sample)
 and `batch-NN.patterns.md` (what it noticed across the batch). Do not show reviewers the

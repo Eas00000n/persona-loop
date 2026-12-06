@@ -53,6 +53,9 @@ python3 scripts/gen_samples.py --persona persona.md --scenarios r1/scenarios.jso
 python3 scripts/gen_samples.py ... --cmd 'ollama run qwen3'
 ```
 
+The command is run through the shell. If it contains quotes of its own, wrap the whole thing in
+the other kind (`--cmd "python3 -c 'print(1)'"`), or put it in a small script and pass that.
+
 Commands are slower (a process per reply) and multi-turn scenarios are flattened into one text
 prompt, so prefer the endpoint when the model has one.
 

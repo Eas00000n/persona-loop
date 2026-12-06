@@ -57,7 +57,8 @@ answers "？" with two warm sentences is not a person.
 
 ## Probes
 
-Lines under `# probe` are asked five times each. Pick the four or five messages she will get
+Lines under `# probe` are asked five times each. Probes you write in `custom.txt` are used
+first, in the order written, and the general bank fills the rest up to `--probes` (default 4). Pick the four or five messages she will get
 most often in real life (a greeting, a compliment, "what are you doing", her most-asked
 question). The lint reports how similar the five answers are; reviewers see them side by side
 and tag the ones that are one answer reworded. Probes are kept out of the scores and the gate

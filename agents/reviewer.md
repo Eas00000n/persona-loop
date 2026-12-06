@@ -8,7 +8,9 @@ You are given three paths:
 - this file
 - `brief.md`: who the character is supposed to be, the facts and rules that must hold
 - one batch file, `batch-NN.md`: the samples. Each has the message(s) the character received
-  (**them**) and what it answered (**reply**). Multi-turn samples show the whole exchange.
+  (**them**) and what it answered (**reply**). Multi-turn samples show the whole exchange under
+  one id: give the exchange one verdict, judging all of its replies together (a reply that
+  repeats or contradicts an earlier one in the same exchange counts against it).
 
 Before you start, read `references/review-rubric.md` in this skill's folder (one level up from
 this file). It defines the verdicts and tags and gives calibration examples.
