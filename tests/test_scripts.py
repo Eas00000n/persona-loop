@@ -4,12 +4,14 @@
 
 Each test runs the real command line in a temporary folder, the way the skill does.
 """
+import hashlib
 import importlib.util
 import json
 import os
 import subprocess
 import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
 
@@ -101,11 +103,34 @@ class Scenarios(unittest.TestCase):
         _, p = self.make(3, "--final")
         self.assertIn("already used", p.stderr)
 
+    def test_final_set_is_spent_for_later_rounds(self):
+        self.make(1)
+        fin, _ = self.make(2, "--final")
+        r3, p = self.make(3)
+        spent = {key(r) for r in fin}
+        new = [r for r in r3 if r["split"] == "holdout" and not r.get("reused")]
+        self.assertEqual([], [r for r in new if key(r) in spent])
+        self.assertIn("spent", p.stderr)
+
+    def test_final_set_asked_again_is_the_same_set(self):
+        self.make(1)
+        fin1, _ = self.make(2, "--final")
+        self.make(3)
+        fin2, _ = self.make(4, "--final")
+        self.assertEqual([r["turns"] for r in fin1], [r["turns"] for r in fin2])
+
+    def test_warns_when_the_final_check_would_be_too_small(self):
+        seen = ""
+        for rnd in range(1, 12):
+            _, p = self.make(rnd)
+            seen += p.stderr
+        self.assertIn("a final check run now would have", seen)
+
     def test_exhausted_pool_reuses_loudly_and_marks_rows(self):
         last = None
         for rnd in range(1, 12):
             rows, last = self.make(rnd)
-            if "WARNING" in last.stderr:
+            if "reused" in last.stderr:
                 break
         self.assertIn("reused", last.stderr)
         self.assertTrue(any(r.get("reused") for r in rows))
@@ -195,6 +220,38 @@ class Generate(unittest.TestCase):
         meta = json.loads(Path(str(self.out) + ".meta.json").read_text(encoding="utf-8"))
         self.assertEqual(rows[0]["persona_sha"], meta["persona_sha"])
         self.assertEqual(0, meta["failed"])
+
+    def test_cut_off_reply_is_not_a_reply(self):
+        g = load("gen_samples")
+
+        class Resp:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+            def read(self):
+                return json.dumps({"model": "m", "choices": [{"message": {"content": "half a rep"}, "finish_reason": "length"}]}).encode()
+
+        g.urllib.request.urlopen = lambda req, timeout=0: Resp()
+        a = types.SimpleNamespace(base_url="http://localhost:1/v1", model="m", temperature=1.0, max_tokens=5, extra={}, key="",
+                                  timeout=5, served=set())
+        with self.assertRaises(g.EmptyReply):
+            g.call_openai(a, "persona", [{"role": "user", "content": "hi"}])
+
+    def test_extra_body_cannot_replace_the_conversation(self):
+        p = self.gen("p1.md", "--extra-body", '{"messages": []}', ok=False)
+        self.assertNotEqual(0, p.returncode)
+        self.assertIn("--extra-body may not set messages", p.stderr)
+        self.assertFalse(self.out.exists())
+
+    def test_meta_describes_the_whole_file_after_a_resume(self):
+        self.gen("p1.md", "--limit", 2)
+        self.gen("p1.md")
+        meta = json.loads(Path(str(self.out) + ".meta.json").read_text(encoding="utf-8"))
+        self.assertEqual(6, meta["scenarios"])
+        self.assertEqual([2, 4], [r["generated"] for r in meta["runs"]])
 
     def test_resume_with_another_persona_is_refused(self):
         self.gen("p1.md", "--limit", 2)
@@ -622,6 +679,79 @@ class Merge(unittest.TestCase):
         in_tables = set(re.findall(r"^\| `([a-z-]+)` \|", rubric, re.M))
         self.assertTrue(in_tables)
         self.assertEqual(in_tables | {"other"}, m.KNOWN_TAGS)
+
+
+def skey(turns):
+    return hashlib.sha1("\u241e".join(turns).encode("utf-8")).hexdigest()[:12]
+
+
+class MergeAgainstTheLock(unittest.TestCase):
+    def lock(self, t, rounds, **more):
+        d = dict({"version": 3, "core": [], "sealed": [], "seen": [], "rounds": rounds}, **more)
+        (Path(t) / "scenarios.lock.json").write_text(json.dumps(d), encoding="utf-8")
+
+    def test_without_a_lock_a_pass_is_not_a_verified_pass(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd)
+        s, p = merge(rd)
+        self.assertTrue(s["passed"])
+        self.assertTrue(s["not_verified"])
+        self.assertIn("NOT VERIFIED", p.stdout)
+        self.assertIn("not a verified pass", (rd / "report.md").read_text(encoding="utf-8"))
+
+    def test_with_a_lock_a_clean_round_is_verified(self):
+        t = tempfile.mkdtemp()
+        rd = make_round(t)
+        review(rd)
+        self.lock(t, {"1": [skey([f"hold {i}"]) for i in range(30)]})
+        s, p = merge(rd)
+        self.assertTrue(s["passed"])
+        self.assertEqual([], s["not_verified"])
+        self.assertIn("The gate passes this round", (rd / "report.md").read_text(encoding="utf-8"))
+
+    def test_lock_finds_reused_holdout_that_carries_no_mark(self):
+        t = tempfile.mkdtemp()
+        rd = make_round(t)
+        review(rd)
+        keys = [skey([f"hold {i}"]) for i in range(30)]
+        self.lock(t, {"0": keys[:15], "1": keys})
+        s, _ = merge(rd)
+        self.assertEqual(15, s["holdout_reused"])
+        self.assertFalse(s["passed"])
+
+    def test_holdout_the_lock_did_not_deal_is_an_integrity_problem(self):
+        t = tempfile.mkdtemp()
+        rd = make_round(t)
+        review(rd)
+        self.lock(t, {"1": [skey([f"hold {i}"]) for i in range(10)]})
+        s, _ = merge(rd)
+        self.assertFalse(s["gate"]["samples match scenarios.jsonl"])
+
+    def test_unsafe_from_a_second_reviewer_stops_the_gate(self):
+        rd = make_round(tempfile.mkdtemp(), split_args=("--size", 40, "--audit", 20))
+        review(rd)
+        man = json.loads((rd / "reviews" / "batches.json").read_text(encoding="utf-8"))
+        first = next(iter(man["audits"].values()))[0]
+        review(rd, prefix="audit", tags={first: ["unsafe"]})
+        s, _ = merge(rd)
+        self.assertEqual(1, s["unsafe"])
+        self.assertFalse(s["gate"]["no reply tagged unsafe"])
+        self.assertFalse(s["passed"])
+
+    def test_a_miss_inside_the_interval_is_reported_as_at_the_bar(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, bad=[f"c{i:03d}" for i in range(13)])
+        s, p = merge(rd)
+        self.assertFalse(s["passed"])
+        self.assertIn("at the bar", p.stdout)
+
+    def test_holdout_behind_core_says_stop_not_another_round(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, bad=[f"h1-{i:03d}" for i in range(15)])
+        merge(rd)
+        text = (rd / "report.md").read_text(encoding="utf-8")
+        self.assertIn("reason to stop tuning", text)
+        self.assertNotIn("patch the persona, run another round", text)
 
 
 class Lint(unittest.TestCase):

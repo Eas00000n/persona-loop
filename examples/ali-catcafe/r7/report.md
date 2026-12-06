@@ -38,10 +38,11 @@ Holdout is 4.1 points ahead of core: no sign here that the persona only fits the
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model (NOT VERIFIED: these samples carry no stamp)
 - ok    enough samples to score (at least 100 scored, 20 never-used holdout)
+- NOT VERIFIED  no reviews/batches.json: which reviewer was given which sample cannot be checked
+- NOT VERIFIED  samples carry no persona and settings stamp
+- NOT VERIFIED  no scenarios.lock.json entry for this round: that the holdout scenarios were never used before cannot be checked
 
-**The gate passes this round.** One passing round is not the end: see "When to stop" in SKILL.md.
-
-The pass is on the point estimate. The 95% interval (86.0% to 94.5%) includes the 90% bar, so another set of replies or reviewers could land on the other side of it. Report this as "at the bar", with the interval, not as "above 90%".
+**The checks that could be made pass, but this is not a verified pass.** The lines marked NOT VERIFIED above are things this data cannot show. Do not report this round as having passed the gate.
 
 ## Problems, most common first
 

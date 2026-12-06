@@ -111,7 +111,7 @@ v0 那一列不只是腻：它编了一个不存在的门牌号、答应了做�
 git clone https://github.com/Eas00000n/persona-loop ~/.claude/skills/persona-loop
 ```
 
-把模型接上。key 只放环境变量；脚本只读你指定的那一个变量，不会把它写进任何文件，也不会拿别的 key 去试：
+把模型接上。key 只放环境变量；脚本只读你指定的那一个变量（唯一的例外：请求确实发往 api.openai.com 而那个变量是空的，才会用 `OPENAI_API_KEY`），不会把它写进任何文件，也不会把一家的 key 发给另一家的接口：
 
 ```bash
 export PERSONA_BASE_URL=https://api.deepseek.com
@@ -157,7 +157,7 @@ scripts/
   lint_samples.py         数人数不过来的东西：同款开头、问句结尾、表情、招牌词超没超预算、回复和消息是不是同一种文字
   split_batches.py        切成每批 40 条给 reviewer，另抽一批给第二个 reviewer 复审
   merge_reviews.py        先查这一轮的数据全不全、是不是同一份人设，再合并判词出报告：区间、配对检验、reviewer 一致率、过没过线
-tests/test_scripts.py     脚本的测试（55 个，只用标准库）
+tests/test_scripts.py     脚本的测试（68 个，只用标准库）
 agents/reviewer.md        reviewer 的工作说明
 references/
   persona-writing.md      人设怎么写才经得起模型折腾

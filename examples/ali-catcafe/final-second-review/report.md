@@ -27,7 +27,9 @@ Of the 16 replies below `pass`, 3 are there only because a reviewer saw the same
 - ok    all samples come from one persona and one model
 - ok    enough samples to score (at least 100 scored)
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+**The final check did not pass.** This is the result to report, with its interval.
+
+The reads-as-a-person rate is at the bar: its 95% interval (81.9% to 92.7%) includes 90%. Report it as "at the bar", not as clearly below.
 
 ## Checks a script made
 

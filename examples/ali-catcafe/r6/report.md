@@ -35,8 +35,13 @@ Holdout is 10.4 points behind core. A holdout this far behind (or further) happe
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model (NOT VERIFIED: these samples carry no stamp)
 - ok    enough samples to score (at least 100 scored, 20 never-used holdout)
+- NOT VERIFIED  no reviews/batches.json: which reviewer was given which sample cannot be checked
+- NOT VERIFIED  samples carry no persona and settings stamp
+- NOT VERIFIED  no scenarios.lock.json entry for this round: that the holdout scenarios were never used before cannot be checked
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+Holdout is 10.4 points behind core, more than the 6% limit, but with 36 holdout replies a gap this size is within chance (p = 0.12). The check passes because it cannot tell, which is not the same as the holdout keeping up. Watch this number over the next round before trusting the core score.
+
+**Not there yet.** Work through the problems below and patch the persona; before another round, check "When to stop" in SKILL.md.
 
 ## Problems, most common first
 

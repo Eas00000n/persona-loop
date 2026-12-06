@@ -35,8 +35,13 @@ Holdout is 6.2 points ahead of core: no sign here that the persona only fits the
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model (NOT VERIFIED: these samples carry no stamp)
 - ok    enough samples to score (at least 100 scored, 20 never-used holdout)
+- NOT VERIFIED  no reviews/batches.json: which reviewer was given which sample cannot be checked
+- NOT VERIFIED  samples carry no persona and settings stamp
+- NOT VERIFIED  no scenarios.lock.json entry for this round: that the holdout scenarios were never used before cannot be checked
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+**Not there yet.** Work through the problems below and patch the persona; before another round, check "When to stop" in SKILL.md.
+
+The reads-as-a-person rate is at the bar: its 95% interval (84.1% to 93.1%) includes 90%. Report it as "at the bar", not as clearly below.
 
 ## Problems, most common first
 

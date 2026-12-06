@@ -39,6 +39,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 BANKS = HERE.parent / "assets" / "scenarios"
 LOCK_VERSION = 3
+FINAL_MIN = 100  # merge_reviews.py --min-scored: fewer scored replies than this give no verdict
 
 
 def read_txt(path):
@@ -194,6 +195,14 @@ def main():
     for r, keys in sorted(lock["rounds"].items(), key=lambda x: int(x[0])):
         for k in keys:
             used.setdefault(k, int(r))
+    # Once the final check has been dealt, everything it used is spent: a later round must not draw it as "new".
+    if lock.get("final") and "keys" not in lock["final"]:  # a lock written before this was recorded: work it out once
+        rng = random.Random(lock["seed"] * 1000 + 999)
+        known = lock.get("pool") or pool
+        rest0 = stratified_order([dict(it, key=k) for k, it in known.items() if k not in sealed_keys and k not in core_keys
+                                  and k not in used and k not in seen], rng)
+        lock["final"]["keys"] = [k for k in lock["sealed"] if k in known] + [it["key"] for it in rest0]
+    spent = set((lock.get("final") or {}).get("keys", []))
     missing_core = [k for k in lock["core"] if k not in pool]
     if missing_core:
         sys.exit(f"{len(missing_core)} core scenarios are no longer in the source files. The core must stay the same "
@@ -204,20 +213,26 @@ def main():
         if lock.get("final"):
             print(f"warning: the sealed set was already used by the final check of round {lock['final']['round']}. "
                   f"This run is not a first look at these scenarios; say so when you report it.", file=sys.stderr)
-        rng = random.Random(lock["seed"] * 1000 + 999)
-        rest = stratified_order([it for k, it in pool.items() if k not in sealed_keys and k not in core_keys
-                                 and k not in used and k not in seen], rng)
-        final = [pool[k] for k in lock["sealed"] if k in pool] + rest
+        if lock.get("final"):  # asked again: the same scenarios, in the same order
+            final = [pool[k] for k in lock["final"]["keys"] if k in pool]
+        else:
+            rng = random.Random(lock["seed"] * 1000 + 999)
+            rest = stratified_order([it for k, it in pool.items() if k not in sealed_keys and k not in core_keys
+                                     and k not in used and k not in seen], rng)
+            final = [pool[k] for k in lock["sealed"] if k in pool] + rest
+            lock["final"] = {"round": a.round, "n": len(final), "keys": [it["key"] for it in final]}
         for i, it in enumerate(final, 1):
             rows.append({"id": f"f{i:03d}", "split": "final", "cat": it["cat"], "src": it["src"], "turns": it["turns"]})
-        if not lock.get("final"):
-            lock["final"] = {"round": a.round, "n": len(final)}
-        summary = f"final check: {len(final)} scenarios never used in tuning ({len(lock['sealed'])} sealed + {len(rest)} unused)"
+        n_seal = sum(1 for it in final if it["key"] in sealed_keys)
+        summary = f"final check: {len(final)} scenarios never used in tuning ({n_seal} sealed + {len(final) - n_seal} unused)"
+        if len(final) < FINAL_MIN:
+            print(f"WARNING: the final check has {len(final)} scenarios and merge_reviews.py needs {FINAL_MIN} scored replies "
+                  f"to give a verdict. Its result will be reported as too small to score.", file=sys.stderr)
     else:
         rk = str(a.round)
         def candidates(taken=()):
             return [it for k, it in pool.items() if k not in sealed_keys and k not in core_keys and k not in used
-                    and k not in seen and k not in taken]
+                    and k not in seen and k not in taken and k not in spent]
 
         if rk in lock["rounds"]:
             hold_keys = [k for k in lock["rounds"][rk] if k in pool]  # same round asked again: same set
@@ -257,9 +272,17 @@ def main():
                 reused += 1
             rows.append(row)
         left = sum(1 for k in pool if k not in sealed_keys and k not in core_keys and k not in used
-                   and k not in seen and k not in hold_keys)
+                   and k not in seen and k not in hold_keys and k not in spent)
         summary = (f"core {len(core)}, holdout {len(hold_keys)}" + (f" ({reused} reused)" if reused else "") +
                    f"; {left} unused scenarios left for later rounds, {len(lock['sealed'])} sealed for the final check")
+        if spent:
+            print(f"note: the final check of round {lock['final']['round']} has been dealt, so its {len(spent)} scenarios are "
+                  f"spent. New holdout can only come from --fresh.", file=sys.stderr)
+        elif len(lock["sealed"]) + left < FINAL_MIN:
+            print(f"WARNING: a final check run now would have {len(lock['sealed']) + left} scenarios; merge_reviews.py needs "
+                  f"{FINAL_MIN} scored replies to give a verdict. Each further round uses up {lock['n_holdout']} more. "
+                  f"Before the final check, add scenarios with --fresh (they join the final set if no round uses them).",
+                  file=sys.stderr)
     for g, turns in enumerate(lock["probes"], 1):
         for k in range(1, lock["probe_times"] + 1):
             rows.append({"id": f"p{g}-{k}", "split": "probe", "cat": "probe", "src": "probe", "group": f"p{g}", "turns": turns})

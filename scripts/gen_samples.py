@@ -46,6 +46,9 @@ THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 LOCK = threading.Lock()
 
 
+RESERVED = {"messages", "model", "temperature", "max_tokens", "stream", "n"}
+
+
 class EmptyReply(Exception):
     pass
 
@@ -91,8 +94,11 @@ def call_openai(a, system, messages):
     if j.get("model"):
         a.served.add(str(j["model"]))  # the exact model the endpoint says it used, which can differ from the alias asked for
     text = clean(j["choices"][0]["message"].get("content"))
+    finish = j["choices"][0].get("finish_reason")
     if not text:
-        raise EmptyReply(f"the model returned no text (finish_reason: {j['choices'][0].get('finish_reason')})")
+        raise EmptyReply(f"the model returned no text (finish_reason: {finish})")
+    if finish == "length":  # cut off by max_tokens: half a reply must not be scored as a reply
+        raise EmptyReply(f"the reply was cut off at --max-tokens {a.max_tokens} (finish_reason: length); raise --max-tokens")
     return text
 
 
@@ -111,7 +117,8 @@ def call_cmd(a, system, messages):
     else:
         user = system + "\n\n---\n\n" + user
     try:
-        p = subprocess.run(cmd, shell=True, input=user, capture_output=True, text=True, timeout=a.timeout)
+        p = subprocess.run(cmd, shell=True, input=user, capture_output=True, text=True, encoding="utf-8",
+                           errors="replace", timeout=a.timeout)
         if p.returncode != 0:
             raise RuntimeError(f"command exited {p.returncode}: {(p.stderr.strip() or p.stdout.strip())[:200]}")
         if not clean(p.stdout):
@@ -175,6 +182,9 @@ def main():
 
     a.backend = a.backend or ("cmd" if a.cmd else "openai")
     a.extra = json.loads(a.extra_body)
+    clash = sorted(set(a.extra) & RESERVED)
+    if clash:  # these would replace the persona, the scenario or the settings the samples are stamped with
+        sys.exit(f"--extra-body may not set {', '.join(clash)}: use --persona, --model, --temperature, --max-tokens instead")
     a.wrap = Path(a.wrap).read_text(encoding="utf-8") if a.wrap else ""
     a.key, key_from = pick_key(os.environ, a.api_key_env, a.base_url)
     a.served = set()
@@ -252,10 +262,27 @@ def main():
             if n % 20 == 0 or n == len(todo):
                 print(f"  {n}/{len(todo)}  ok {ok}  failed {fail}", flush=True)
     print(f"done: {ok} generated, {fail} failed -> {out}")
-    meta = dict(settings, served_models=sorted(a.served),
-                persona_file=str(a.persona), persona_chars=len(system), scenarios=len(scenarios),
-                failed=fail, finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
-    Path(str(out) + ".meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    # The meta file describes the whole samples file, not only this invocation: a resumed run adds to the
+    # earlier record (models the endpoint reported, one entry per invocation) instead of replacing it.
+    meta_path = Path(str(out) + ".meta.json")
+    old = {}
+    if meta_path.exists() and done:
+        try:
+            old = json.loads(meta_path.read_text(encoding="utf-8"))
+        except ValueError:
+            old = {}
+        if old.get("persona_sha") != settings["persona_sha"]:
+            old = {}
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rows = json_lines(out)
+    served = sorted(set(old.get("served_models") or []) | a.served)
+    runs = (old.get("runs") or []) + [{"finished": now, "generated": ok, "failed": fail, "served_models": sorted(a.served)}]
+    meta = dict(settings, served_models=served, persona_file=str(a.persona), persona_chars=len(system),
+                scenarios=len(rows), failed=sum(1 for r in rows if r.get("error")), finished=now, runs=runs)
+    meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
+    if len(served) > 1:
+        print(f"warning: the endpoint reported more than one model across this file ({', '.join(served)}). "
+              f"The alias may have been repointed between runs; these samples are not from one model.", file=sys.stderr)
     if fail:
         print(f"first error: {first_error}\n{fail} scenario(s) have no reply. Run the same command again to retry them; "
               f"merge_reviews.py will not pass the gate while any are missing.", file=sys.stderr)

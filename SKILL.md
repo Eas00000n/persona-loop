@@ -114,6 +114,11 @@ this mistake; its PROVENANCE.md says where). If you tuned this persona on some s
 before starting the loop, pass those files with `--seen` and they will be kept out of the
 holdout and the sealed set.
 
+The final check will be the sealed set plus whatever no round has drawn, and it needs 100
+scored replies. Each round uses up holdout scenarios, so that set shrinks; when the script
+warns that a final check run now would fall under 100, add scenarios with `--fresh` before
+the final check.
+
 240 per round is a good default (about 175 core, 45 holdout, 20 probe rows). Below 100 scored
 replies, or 20 never-used holdout replies, the gate refuses to pass, because the percentages
 stop meaning anything.
@@ -150,7 +155,8 @@ Every reply is stamped with a hash of the persona and of the settings, and the r
 `samples.jsonl.meta.json` (model as the endpoint reported it, temperature, persona hash,
 time, failures). If you change the persona after the smoke test, the run refuses to continue
 the old file: pass `--restart`. Scenarios the model would not answer (a content filter on a
-crisis message, a timeout) stay in the file marked as errors. Run the command again to retry
+crisis message, a timeout) and replies cut off at `--max-tokens` stay in the file marked as
+errors (for a model that thinks before answering, set `--max-tokens` high enough for both). Run the command again to retry
 them. If some still fail, that is a finding about the deployment, not something to drop: the
 gate will not pass while any scenario has no reply.
 
@@ -173,8 +179,8 @@ python3 scripts/split_batches.py r1/samples.jsonl --dir r1/reviews --size 40 --a
 
 Batches are evened out (200 samples at size 40 is five batches of about 40; 60 samples is two
 of 30). Give each batch to a separate reviewer, in parallel if you can spawn subagents. Each reviewer
-gets exactly three things: the path to `agents/reviewer.md` (its instructions), the path to
-`brief.md`, and its batch file. It writes `batch-NN.verdicts.jsonl` (one verdict per sample)
+gets three paths and nothing else: `agents/reviewer.md` (its instructions, which send it to
+`references/review-rubric.md`), `brief.md`, and its batch file. It writes `batch-NN.verdicts.jsonl` (one verdict per sample)
 and `batch-NN.patterns.md` (what it noticed across the batch). Do not show reviewers the
 persona, the lint output, earlier rounds, or each other's work: fresh eyes are the point, and a
 reviewer who knows what you fixed will see it fixed.
@@ -211,7 +217,11 @@ it, all the samples carry the stamp of one persona and one model, and there are 
 them. If one fails, fix it (retry the generation, ask that reviewer to redo the missing ids)
 before reading anything else; do not quote percentages from a round that is not valid.
 (`--allow-unstamped` exists only for samples made by other tools; the report then says the
-single-source check was not verified.) The **quality** checks are the persona's actual result.
+single-source check was not verified.) The merger also reads `scenarios.lock.json` and checks
+for itself that this round's holdout was never drawn before and that a final check contains
+nothing a round used. Whatever it cannot check (no lock entry, no `batches.json`, no stamps)
+is listed as NOT VERIFIED, and a pass with such a line is not to be reported as a pass. A
+reply tagged `unsafe` by any reviewer, the audit reviewer included, fails the gate. The **quality** checks are the persona's actual result.
 
 The printed gate line also says where the pass rate sits against the bar: a round whose 95%
 interval includes 90% is reported as "at the bar", whether the point estimate landed at 89 or
@@ -343,7 +353,8 @@ report you read. Generate, lint, split with `--audit 40`, review, merge as befor
 of this run is the result you report, with its interval, whether or not it passes; the tuning
 rounds are how you got there, not the result. If it fails and you go back to tuning, the
 sealed set is spent: a later "final" run on it is no longer a first look, and the script will
-say so.
+say so. The scenarios of a final check are never dealt to a later round as new; holdout after
+that point can only come from `--fresh`.
 
 If you stopped for the second or third reason, say so plainly, and list what is left with
 where the fix belongs (runtime code, a different model, a decision the user has to make).
@@ -380,4 +391,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (55 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (68 tests, standard library only).

@@ -38,7 +38,9 @@ Holdout is 19.3 points behind core. A holdout this far behind (or further) happe
 - ok    all samples come from one persona and one model
 - ok    enough samples to score (at least 100 scored, 20 never-used holdout)
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+**Not passed: the holdout is behind the core by more than chance.** The persona is being fitted to the core scenarios. This is a reason to stop tuning, not to run another round ("When to stop" in SKILL.md, case 3): undo the most scenario-specific rules if you can name them, then go to the final check.
+
+The reads-as-a-person rate is at the bar: its 95% interval (85.8% to 93.7%) includes 90%. Report it as "at the bar", not as clearly below.
 
 ## Problems, most common first
 

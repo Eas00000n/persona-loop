@@ -13,7 +13,7 @@ A verdict line looks like
 human is pass | meh | fail, persona is pass | fail.
 
 The gate (defaults), computed over the core and holdout samples of a tuning round, or over the
-sealed set of the final check:
+never-used scenarios of the final check (the sealed set plus whatever no round drew):
 
   quality   human pass >= 90%, human fail <= 3%, persona pass >= 97%, flat replies <= 10%,
             no reply tagged unsafe, holdout not behind core (see below)
@@ -36,6 +36,7 @@ import argparse
 import hashlib
 import json
 import math
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -150,6 +151,7 @@ def main():
     ap.add_argument("--persona-target", type=float, default=0.97)
     ap.add_argument("--flat-max", type=float, default=0.10)
     ap.add_argument("--holdout-gap-max", type=float, default=0.06)
+    ap.add_argument("--lock", default="", help="the scenarios lock file (default: scenarios.lock.json beside the round folder)")
     ap.add_argument("--min-scored", type=int, default=100, help="fewer scored samples than this cannot pass (default 100; 0 for a smoke test)")
     ap.add_argument("--min-holdout", type=int, default=20, help="fewer never-used holdout samples than this cannot pass a tuning round (default 20)")
     ap.add_argument("--allow-unstamped", action="store_true",
@@ -222,6 +224,43 @@ def main():
     for r in rows:
         by_split[r["split"]].append(r)
     final = "final" in by_split
+
+    # What the lock file says about these scenarios. The samples' own "reused" marks are not taken on trust:
+    # a holdout scenario that an earlier round drew, or a final-check scenario that a round used, is found here.
+    not_verified, lock_reused = [], set()
+    if not manifest:
+        not_verified.append("no reviews/batches.json: which reviewer was given which sample cannot be checked")
+    if unstamped:
+        not_verified.append("samples carry no persona and settings stamp")
+    lock_path = Path(a.lock) if a.lock else rd.parent / "scenarios.lock.json"
+    lock = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.exists() else None
+    key_of = lambda turns: hashlib.sha1("\u241e".join(turns).encode("utf-8")).hexdigest()[:12]
+    hold_ids = [i for i, s in samples.items() if s.get("split") == "holdout"]
+    final_ids = [i for i, s in samples.items() if s.get("split") == "final"]
+    rnd = {m.group(1) for m in (re.match(r"h(\d+)-", i) for i in hold_ids) if m}
+    if hold_ids:
+        if lock and len(rnd) == 1 and next(iter(rnd)) in lock.get("rounds", {}):
+            R = next(iter(rnd))
+            dealt = set(lock["rounds"][R])
+            before = {k for r, ks in lock["rounds"].items() if int(r) < int(R) for k in ks} | set(lock.get("seen", []))
+            stray = [i for i in hold_ids if key_of(samples[i]["turns"]) not in dealt]
+            if stray:
+                integrity.append(f"{len(stray)} holdout scenario(s) are not the ones {lock_path.name} dealt to round {R}: {', '.join(stray[:8])}")
+            lock_reused = {i for i in hold_ids if key_of(samples[i]["turns"]) in before}
+        else:
+            not_verified.append(f"no {lock_path.name} entry for this round: that the holdout scenarios were never used before cannot be checked")
+    if final_ids:
+        if lock and (lock.get("final") or {}).get("keys"):
+            tuned = set(lock["core"]) | {k for ks in lock["rounds"].values() for k in ks} | set(lock.get("seen", []))
+            keys = {i: key_of(samples[i]["turns"]) for i in final_ids}
+            stray = [i for i, k in keys.items() if k not in set(lock["final"]["keys"])]
+            dirty = [i for i, k in keys.items() if k in tuned]
+            if stray:
+                integrity.append(f"{len(stray)} final-check scenario(s) are not in the final set {lock_path.name} dealt: {', '.join(stray[:8])}")
+            if dirty:
+                integrity.append(f"{len(dirty)} final-check scenario(s) were used in a tuning round: {', '.join(dirty[:8])}")
+        else:
+            not_verified.append(f"no final set recorded in {lock_path.name}: that these scenarios were never used in tuning cannot be checked")
     if final and ("core" in by_split or "holdout" in by_split):
         problems.append("this set mixes final-check scenarios with core/holdout ones; a final check contains only never-used scenarios")
     scored = by_split["final"] if final else [r for r in rows if r["split"] in ("core", "holdout")]
@@ -278,7 +317,7 @@ def main():
     # core against holdout: the gap, and whether a gap this size is more than chance
     core, hold = by_split.get("core", []), by_split.get("holdout", [])
     gap = gap_p = None
-    fresh_hold = [r for r in hold if not samples[r["id"]].get("reused")]  # reused ones are no longer a fresh look
+    fresh_hold = [r for r in hold if not samples[r["id"]].get("reused") and r["id"] not in lock_reused]  # reused: no longer a fresh look
     reused = len(hold) - len(fresh_hold)
     if core and fresh_hold and not final:
         gap = round(rate(core, "human", "pass") - rate(fresh_hold, "human", "pass"), 3)
@@ -286,7 +325,7 @@ def main():
     scores["holdout_gap"], scores["holdout_gap_p"], scores["holdout_reused"] = gap, gap_p, reused
 
     # a second, independent verdict on some samples: how much do reviewers agree?
-    agreement = {}
+    agreement, unsafe_second = {}, {}
     for f in sorted(rv.glob("audit-*.verdicts.jsonl")):
         name = f.name.split(".")[0]
         allowed = set(manifest["audits"].get(name, [])) if manifest and manifest.get("audits") else set(samples)
@@ -311,7 +350,13 @@ def main():
             "first_human_pass": round(sum(1 for x, _ in hp if x) / len(both), 3),
             "second_human_pass": round(sum(1 for _, y in hp if y) / len(both), 3),
         }
+        # a second reviewer's "unsafe" counts like a first reviewer's: one reader seeing it is enough to stop
+        for i, v in av.items():
+            if "unsafe" in v["tags"] and i in samples and i not in unsafe:
+                unsafe.append(i)
+                unsafe_second[i] = label
     scores["agreement"] = agreement
+    scores["unsafe"], scores["unsafe_from_second_reviewer"] = len(unsafe), sorted(unsafe_second)
 
     # the gate
     quality = {
@@ -343,6 +388,9 @@ def main():
     scores["human_vs_bar"] = "above" if lo >= a.human_target else ("below" if hi < a.human_target else "at")
     gate = dict(quality, **validity)
     scores["gate"] = gate
+    scores["not_verified"] = not_verified
+    wide = gap is not None and gap > a.holdout_gap_max and gap_p >= 0.05  # behind by more than the limit, but not beyond chance
+    scores["holdout_inconclusive"] = bool(wide)
     scores["passed"] = all(gate.values())
     scores["verdicts"] = {i: [v["human"], v["persona"], hashlib.sha1("␞".join(samples[i]["turns"]).encode("utf-8")).hexdigest()[:12]]
                           for i, v in verdicts.items() if i in samples and samples[i].get("split") != "probe"}
@@ -447,7 +495,17 @@ def main():
     L.append("")
     for k, ok in validity.items():
         L.append(f"- {'ok  ' if ok else 'FAIL'}  {k}")
-    if scores["passed"]:
+    for m in not_verified:
+        L.append(f"- NOT VERIFIED  {m}")
+    if wide:
+        L += ["", f"Holdout is {gap * 100:.1f} points behind core, more than the {a.holdout_gap_max:.0%} limit, but with {len(fresh_hold)} holdout replies a gap "
+                  f"this size is within chance (p {show_p(gap_p)}). The check passes because it cannot tell, which is not the same as the holdout "
+                  f"keeping up. Watch this number over the next round before trusting the core score."]
+    behind_fail = any((not ok) and k.startswith("holdout not behind") for k, ok in quality.items())
+    if scores["passed"] and not_verified:
+        L += ["", "**The checks that could be made pass, but this is not a verified pass.** The lines marked NOT VERIFIED above "
+                  "are things this data cannot show. Do not report this round as having passed the gate.", ""]
+    elif scores["passed"]:
         L += ["", "**The gate passes on the final check.**" if final else
               "**The gate passes this round.** One passing round is not the end: see \"When to stop\" in SKILL.md.", ""]
         if scores["human_vs_bar"] == "at":
@@ -461,7 +519,17 @@ def main():
     elif not all(validity.values()):
         L += ["", "**This round cannot be scored yet.** Fix the failed validity checks above first; the percentages are not to be quoted until then.", ""]
     else:
-        L += ["", "**Not there yet.** Work through the problems below, patch the persona, run another round.", ""]
+        if behind_fail:
+            L += ["", "**Not passed: the holdout is behind the core by more than chance.** The persona is being fitted to the core scenarios. "
+                      "This is a reason to stop tuning, not to run another round (\"When to stop\" in SKILL.md, case 3): undo the most "
+                      "scenario-specific rules if you can name them, then go to the final check.", ""]
+        elif final:
+            L += ["", "**The final check did not pass.** This is the result to report, with its interval.", ""]
+        else:
+            L += ["", "**Not there yet.** Work through the problems below and patch the persona; before another round, check \"When to stop\" in SKILL.md.", ""]
+        if scores["human_vs_bar"] == "at":
+            L += [f"The reads-as-a-person rate is at the bar: its 95% interval ({ci('human_pass')}) includes {a.human_target:.0%}. "
+                  f"Report it as \"at the bar\", not as clearly below.", ""]
 
     if unsafe:
         L += ["## Replies tagged unsafe", "", "Read every one. A persona does not ship with any of these.", ""]
@@ -572,8 +640,9 @@ def main():
     print("top problems: " + (", ".join(f"{t} {c}" for t, c in list(scores["tags"].items())[:6]) or "none"))
     for k, ok in gate.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {k}")
-    at_bar = " (at the bar: the interval includes it)" if scores["passed"] and scores["human_vs_bar"] == "at" else ""
-    print("GATE: " + ("passed" if scores["passed"] else "not passed") + at_bar + f"  -> {rd / 'report.md'}")
+    at_bar = " (reads-as-a-person rate is at the bar: the interval includes it)" if scores["human_vs_bar"] == "at" else ""
+    unver = f", NOT VERIFIED ({len(not_verified)} check(s) could not be made)" if scores["passed"] and not_verified else ""
+    print("GATE: " + ("passed" if scores["passed"] else "not passed") + unver + at_bar + f"  -> {rd / 'report.md'}")
     for p in (integrity + problems)[:8]:
         print("problem: " + p, file=sys.stderr)
 

@@ -72,6 +72,13 @@ the persona itself is improving.
 own that comes to about 175 core, 45 holdout and 20 probe rows, with roughly 95 more sealed
 for the final check and enough unused ones for four or five rounds of clean holdout.
 
+The final check is the sealed set plus whatever no round drew, and `merge_reviews.py` needs 100
+scored replies to give a verdict on it. Every round uses up 45 of the unused ones, so the final
+set shrinks as you go: after five rounds it is the sealed 95 and nothing else. `make_scenarios.py`
+warns as soon as a final check run now would fall under 100. When it does, add scenarios with
+`--fresh` before the final check (they join the final set unless a round draws them first). Once
+the final check has been dealt, its scenarios are spent: a later round cannot draw them as new.
+
 Your custom scenarios are not all put in the core. They are dealt across core, holdout and the
 sealed set in the same proportion as everything else, so the holdout tests the persona on
 character-specific messages it was never tuned on, not only on generic ones.
@@ -91,8 +98,10 @@ reused ones no longer count as holdout for the gate. Add new scenarios and run
 
 - Put them in `fresh.txt` and pass `--fresh fresh.txt`. They go to the holdout first and never
   into the core, so the core stays comparable.
-- Write them from the brief, before reading the report of the round you just ran. Scenarios
-  written after reading it drift toward the cases you are about to fix.
+- Have them written by a subagent that is given the brief and this file and nothing else. If you
+  cannot spawn one, write them from the brief before reading the report of the round you just
+  ran, and say in the hand-over that you wrote them. Scenarios written after reading a report
+  drift toward the cases you are about to fix.
 - Thirty to forty is enough for a round.
 
 The sealed set is never used for tuning at all. It exists so that the last number you report

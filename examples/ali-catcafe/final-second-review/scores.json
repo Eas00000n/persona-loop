@@ -173,6 +173,7 @@
  "holdout_gap_p": null,
  "holdout_reused": 0,
  "agreement": {},
+ "unsafe_from_second_reviewer": [],
  "human_vs_bar": "at",
  "gate": {
   "reads as a person: pass >= 90%": false,
@@ -186,6 +187,8 @@
   "all samples come from one persona and one model": true,
   "enough samples to score (at least 100 scored)": true
  },
+ "not_verified": [],
+ "holdout_inconclusive": false,
  "passed": false,
  "verdicts": {
   "f112": [

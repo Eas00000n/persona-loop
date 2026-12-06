@@ -35,7 +35,7 @@ Holdout is 1.7 points behind core. A holdout this far behind (or further) happen
 - ok    all samples come from one persona and one model
 - ok    enough samples to score (at least 100 scored, 20 never-used holdout)
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+**Not there yet.** Work through the problems below and patch the persona; before another round, check "When to stop" in SKILL.md.
 
 ## Problems, most common first
 

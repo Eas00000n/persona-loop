@@ -29,7 +29,7 @@ Against final-second-review (a different persona file), on 137 shared scenarios:
 - ok    all samples come from one persona and one model
 - ok    enough samples to score (at least 100 scored)
 
-**Not there yet.** Work through the problems below, patch the persona, run another round.
+**The final check did not pass.** This is the result to report, with its interval.
 
 ## Checks a script made
 

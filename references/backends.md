@@ -41,7 +41,8 @@ Useful flags:
 - `--temperature 1.0`: match production. Low temperature hides the variety problem during
   testing and it comes back when the bot goes live.
 - `--max-tokens 400`: match production; a low cap can truncate replies mid-sentence.
-- `--extra-body '{"thinking":{"type":"disabled"}}'`: anything else the provider needs, merged
+- `--extra-body '{"thinking":{"type":"disabled"}}'`: anything else the provider needs (not
+  `messages`, `model`, `temperature`, `max_tokens`, `stream` or `n`, which are refused), merged
   into the request. Reasoning output wrapped in `<think>` tags is removed from replies automatically.
 - `--concurrency 6`: lower it if the provider rate-limits (HTTP 429 is retried with backoff).
 - `--wrap wrapper.txt`: a template for the user message with `{message}` where the scenario goes.

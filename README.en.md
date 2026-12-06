@@ -111,7 +111,7 @@ You need [Claude Code](https://claude.com/claude-code), Python 3.8+, and API acc
 git clone https://github.com/Eas00000n/persona-loop ~/.claude/skills/persona-loop
 ```
 
-Connect the model. The key stays in an environment variable. The scripts read only the one variable you name, never write it to a file, and never try a different key.
+Connect the model. The key stays in an environment variable. The scripts read only the one variable you name (one exception: when the requests really go to api.openai.com and that variable is empty, `OPENAI_API_KEY` is used), never write it to a file, and never send one provider's key to another provider's endpoint.
 
 ```bash
 export PERSONA_BASE_URL=https://api.openai.com/v1
@@ -161,7 +161,7 @@ scripts/
   split_batches.py        cuts the samples into batches of 40, plus a batch for a second reviewer
   merge_reviews.py        checks the round's data is complete and from one persona, then merges verdicts and writes
                           the report: intervals, paired tests, reviewer agreement, the gate
-tests/test_scripts.py     tests for the scripts (55, standard library only)
+tests/test_scripts.py     tests for the scripts (68, standard library only)
 agents/reviewer.md        the reviewer's instructions
 references/
   persona-writing.md      writing a persona that survives contact with a model

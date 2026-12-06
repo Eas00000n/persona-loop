@@ -5,6 +5,7 @@
 ## 可以自己重算的
 
 - 每一轮的 `report.md` 和 `scores.json`：在仓库根目录跑 `sh examples/ali-catcafe/remerge.sh`，它用 `scripts/merge_reviews.py` 从每一轮的 `samples.jsonl` 和 `reviews/*.verdicts.jsonl` 把十轮、第 8 轮的重审、两次验收和对照组全部重新合并一遍（每一轮用的参数都写在脚本里）。跑完 `git status` 应当没有任何变化。
+- 第 1–7 轮的报告现在在过线判定下面多了几行 NOT VERIFIED：那七轮没有锁文件、没有 `batches.json`、样本没有哈希，所以「holdout 没用过」「每条样本由指定的 reviewer 判」「同一份人设」都无从核对（而且第一项已知不成立，见上面的复用数）。第 7 轮的报告因此写的是「不是一次经过核实的过线」。
 - 每一轮的 `lint.json`：`scripts/lint_samples.py`。第 1–10 轮的 `lint.json` 是当时那一版脚本生成的，没有后来加的 `script_mismatch` 一项；`final/`、`final-second-review/`、`r8-rereview/`、`baseline-oneshot/` 是现在这一版生成的。
 - 第 8 轮起每一轮的场景集：`scenarios.lock.json` 里有场景池的全文，以及哪条是 core、哪条被封存、哪一轮抽了哪些 holdout。`python3 scripts/make_scenarios.py --lock examples/ali-catcafe/scenarios.lock.json --round 9 --out /tmp/x.jsonl` 这样重发一遍，得到的文件和仓库里的逐字节相同。
 - README 和 CHANGELOG 里引用的每一条回复，都能在对应轮次的 `samples.jsonl` 里按 id 找到。
