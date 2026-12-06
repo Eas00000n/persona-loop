@@ -15,9 +15,18 @@ Two backends:
   python3 gen_samples.py --persona work/persona.md --scenarios work/r1/scenarios.jsonl --out work/r1/samples.jsonl
 
 The run can be interrupted and started again: scenarios already in --out are skipped.
+Every row records what produced it (the model name the endpoint reported, the temperature, a
+hash of the persona file), and a run refuses to continue a file that was started with a
+different persona or model: mixing two versions in one round would make the round meaningless.
+Pass --restart to throw the old replies away instead. The settings of the run are also written
+to <out>.meta.json. Scenarios that could not be generated stay in the file with an "error";
+merge_reviews.py counts them and will not pass the gate while there are any.
+
 Standard library only.
 """
 import argparse
+import datetime
+import hashlib
 import json
 import os
 import re
@@ -28,6 +37,7 @@ import tempfile
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
@@ -36,8 +46,33 @@ THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 LOCK = threading.Lock()
 
 
+class EmptyReply(Exception):
+    pass
+
+
 def clean(text):
     return THINK_RE.sub("", text or "").strip()
+
+
+def sha(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
+def is_local(url):
+    host = urllib.parse.urlparse(url).hostname or ""
+    return host in ("localhost", "127.0.0.1", "::1") or host.endswith(".localhost")
+
+
+def pick_key(env, key_env, base_url):
+    """The key comes from the variable the user named and from nowhere else, with one exception:
+    OPENAI_API_KEY is used when the requests really go to api.openai.com. A key for one provider
+    must never be sent to another provider's endpoint just because it happened to be set."""
+    if env.get(key_env):
+        return env[key_env], key_env
+    host = urllib.parse.urlparse(base_url).hostname or ""
+    if host == "api.openai.com" and env.get("OPENAI_API_KEY"):
+        return env["OPENAI_API_KEY"], "OPENAI_API_KEY"
+    return "", ""
 
 
 def call_openai(a, system, messages):
@@ -53,7 +88,12 @@ def call_openai(a, system, messages):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=a.timeout) as r:
         j = json.loads(r.read())
-    return clean(j["choices"][0]["message"].get("content"))
+    if j.get("model"):
+        a.served.add(str(j["model"]))  # the exact model the endpoint says it used, which can differ from the alias asked for
+    text = clean(j["choices"][0]["message"].get("content"))
+    if not text:
+        raise EmptyReply(f"the model returned no text (finish_reason: {j['choices'][0].get('finish_reason')})")
+    return text
 
 
 def call_cmd(a, system, messages):
@@ -74,8 +114,8 @@ def call_cmd(a, system, messages):
         p = subprocess.run(cmd, shell=True, input=user, capture_output=True, text=True, timeout=a.timeout)
         if p.returncode != 0:
             raise RuntimeError(f"command exited {p.returncode}: {(p.stderr.strip() or p.stdout.strip())[:200]}")
-        if not p.stdout.strip():
-            raise RuntimeError("command printed nothing")
+        if not clean(p.stdout):
+            raise EmptyReply("the command printed nothing")
         return clean(p.stdout)
     finally:
         if tmp:
@@ -104,7 +144,7 @@ def run_one(a, system, sc):
             return dict(sc, replies=replies, error=last)
         replies.append(reply)
         messages.append({"role": "assistant", "content": reply})
-    return dict(sc, replies=replies, ms=int((time.time() - t0) * 1000))
+    return dict(sc, replies=replies, ms=int((time.time() - t0) * 1000), **a.stamp)
 
 
 def main():
@@ -126,34 +166,52 @@ def main():
     ap.add_argument("--retries", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=90)
     ap.add_argument("--limit", type=int, default=0, help="only the first N scenarios (for a smoke test)")
+    ap.add_argument("--restart", action="store_true", help="discard what is already in --out and start over")
     a = ap.parse_args()
 
     a.backend = a.backend or ("cmd" if a.cmd else "openai")
     a.extra = json.loads(a.extra_body)
     a.wrap = Path(a.wrap).read_text(encoding="utf-8") if a.wrap else ""
-    a.key = os.environ.get(a.api_key_env) or os.environ.get("OPENAI_API_KEY") or ""
+    a.key, key_from = pick_key(os.environ, a.api_key_env, a.base_url)
+    a.served = set()
     if a.backend == "openai" and not a.model:
         sys.exit("no model: pass --model or set PERSONA_MODEL")
     if a.backend == "cmd" and not a.cmd:
         sys.exit("no command: pass --cmd or set PERSONA_CMD")
-    if a.backend == "openai" and not a.key and "localhost" not in a.base_url and "127.0.0.1" not in a.base_url:
+    if a.backend == "openai" and not a.key and not is_local(a.base_url):
         print(f"warning: ${a.api_key_env} is empty; sending requests without a key", file=sys.stderr)
+    if a.backend == "openai" and key_from and key_from != a.api_key_env:
+        print(f"note: ${a.api_key_env} is empty, using ${key_from} for api.openai.com", file=sys.stderr)
 
     system = Path(a.persona).read_text(encoding="utf-8").strip()
+    settings = {"backend": a.backend, "model": a.model if a.backend == "openai" else a.cmd,
+                "temperature": a.temperature if a.backend == "openai" else None,
+                "max_tokens": a.max_tokens if a.backend == "openai" else None,
+                "extra_body": a.extra if a.backend == "openai" else {}, "wrap_sha": sha(a.wrap) if a.wrap else None,
+                "persona_sha": sha(system)}
+    a.stamp = {"persona_sha": settings["persona_sha"], "run": sha(json.dumps(settings, sort_keys=True, ensure_ascii=False))}
     scenarios = [json.loads(l) for l in Path(a.scenarios).read_text(encoding="utf-8").splitlines() if l.strip()]
     if a.limit:
         scenarios = scenarios[: a.limit]
     out = Path(a.out)
     out.parent.mkdir(parents=True, exist_ok=True)
     done = set()
+    if out.exists() and a.restart:
+        out.unlink()
     if out.exists():
-        kept = []
+        kept, other = [], 0
         for l in out.read_text(encoding="utf-8").splitlines():
             if l.strip():
                 d = json.loads(l)
-                if not d.get("error"):  # failed ones are tried again
-                    done.add(d["id"])
-                    kept.append(l)
+                if d.get("error"):  # failed ones are tried again
+                    continue
+                if d.get("run") != a.stamp["run"]:
+                    other += 1
+                done.add(d["id"])
+                kept.append(l)
+        if other:
+            sys.exit(f"{out} already holds {other} replies made with a different persona, model or settings.\n"
+                     f"Continuing would mix two versions in one round. Use a new --out, or --restart to discard the old replies.")
         out.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
     todo = [s for s in scenarios if s["id"] not in done]
     print(f"{len(scenarios)} scenarios, {len(done)} already done, generating {len(todo)} "
@@ -176,9 +234,14 @@ def main():
             if n % 20 == 0 or n == len(todo):
                 print(f"  {n}/{len(todo)}  ok {ok}  failed {fail}", flush=True)
     print(f"done: {ok} generated, {fail} failed -> {out}")
+    meta = dict(settings, base_url=a.base_url if a.backend == "openai" else None, served_models=sorted(a.served),
+                persona_file=str(a.persona), persona_chars=len(system), scenarios=len(scenarios),
+                failed=fail, finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    Path(str(out) + ".meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
     if fail:
-        print(f"first error: {first_error}\nrun the same command again to retry the failed ones", file=sys.stderr)
-        sys.exit(2 if not ok else 0)
+        print(f"first error: {first_error}\n{fail} scenario(s) have no reply. Run the same command again to retry them; "
+              f"merge_reviews.py will not pass the gate while any are missing.", file=sys.stderr)
+        sys.exit(2 if not ok else 1)
 
 
 if __name__ == "__main__":

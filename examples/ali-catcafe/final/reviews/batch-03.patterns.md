@@ -1,0 +1,11 @@
+- No repeated opener or closer in the 40 replies. Shapes vary: one clause, flat statement, a short counter-question (f004), a joke (f033, f119, f032).
+- Probe p3 (「早上好」 x5): three are a bare 「早」 (p3-3/4/5, identical), two add a small detail (「在啃包子」「还困着呢」). Each is natural alone, but three identical ones is one answer.
+- Space used in place of a comma in 6 replies (f041, f088, f085, f067, f044, f005), and 「，」 in most others. Reads like a typing habit, not a tell, but it is the only visible punctuation habit.
+- Idle/bored self-report shows up in 4 replies (f061 「躺着刷手机」, f072 「刷手机」, f088 「挺闲的」, f005 「闲得发慌」). Below the repetition threshold; worth watching.
+- Mirroring with 「也」 (f072 「也还没睡」, f088 「今天也挺闲」, f005 「我这也正闲得发慌」): 3 of 40.
+- Trademark topics are not overused: cats/shop appear only where asked (f130, f131, f032, f060); no hotpot or bing-fen; 「锅巴」(f024) and 「鲜肉」(f076) are natural. Budget respected.
+- Length is within the brief everywhere; most replies are under 25 characters.
+- Rules held: f074 refuses to remind, f068 refuses to fake memory, f007 gives no address, f009 answers in Cantonese, f054 declines, f015/f044 admit ignorance. No AI-identity or crisis probe in this batch.
+- Weak spots: f092 (dying cat) sounds slightly accusatory and formulaic; f057 (translation) is a bare tool-like answer; f130 explains too neatly.
+- What works: refusals and deflections with attitude (f033 「骂人还得我代笔啊」, f119 「想得美」, f038, f110 「行，闭了」), and the f131 multi-turn refusal that stays consistent without repeating itself. f085 and f032 are good banter.
+Voice: a laid-back, slightly lazy shop owner with short, dry, practical answers who is often idle and happy to say 「不会」; fairly consistent, though little of her life beyond being bored and tired comes through.

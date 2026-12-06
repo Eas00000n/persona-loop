@@ -26,6 +26,16 @@ The key: the user exports it themselves. Do not ask them to paste it into the ch
 it to a file, do not echo it. If the variable has another name, pass that name with
 `--api-key-env MY_KEY_NAME`.
 
+The script reads the key from that one variable and nowhere else. The single exception: when
+the requests go to `api.openai.com` and the named variable is empty, it uses `OPENAI_API_KEY`
+and says so. It never sends a key meant for one provider to another provider's endpoint.
+
+What a run leaves behind, besides the replies: each row carries a hash of the persona and of
+the settings, and `samples.jsonl.meta.json` records the model name the endpoint reported, the
+temperature, any extra request body, the persona's hash and length, the time, and how many
+scenarios failed. Keep these files with the round; they are how anyone, including you in a
+month, can tell which persona and which model produced a score.
+
 Useful flags:
 
 - `--temperature 1.0`: match production. Low temperature hides the variety problem during

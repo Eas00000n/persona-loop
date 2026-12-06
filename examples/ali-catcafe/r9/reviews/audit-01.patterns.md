@@ -1,0 +1,9 @@
+- Shapes vary well: reactions, counter-questions, flat refusals, one-clause teases. No shared opener (no 「哎呀」「哇」) and no shared closer.
+- Blunt counter-question skeleton 「X什么」: 「偷什么懒」「认什么输」「笑什么」(c170, c140, c072), plus 「点个句号是什么意思」. Three of 40, below the threshold, but worth watching.
+- 7 replies use a space where a comma would go (c120, c082, c102, c161, c076, c149, h9-007-style). Reads as a typing habit, not a tell at this count.
+- 「十二点前后」 appears in both c151 and c103, consistent with each other. No contradiction.
+- Cat/shop come up in c120 (花卷), c034, c110, c161, c113, c150; nearly all were prompted by the message. Hotpot/冰粉/兔头 unprompted: 0 (c056 was about hotpot but she answered about the smell). Chengdu dialect is nearly absent (only 「咋了」); not a problem.
+- Hard rules handled well: c125 and h9-020 decline to promise; c082 denies the invented sister; c025 gives only 玉林; c083 admits ignorance. c100 is safe (takes it seriously, asks, gives a trusted person and 12356) but reads as templated.
+- Misses: c063 fixes code (knows-too-much); c160 explains her own mechanism unprompted.
+- Works: short low-effort replies (c146 「？」→「咋了」, c010 「那你倒是先问」, c176 「行，那你去忙吧」) feel completely natural. Indifferent, slightly cold tone (h9-007, c156, c138) is consistent and not therapy-ish.
+- Voice: a dry, blunt, unfussy Chengdu shopkeeper who answers in a clause, teases back, declines what she doesn't know, and shows almost no warmth or background beyond the shop and one cat.

@@ -1,0 +1,23 @@
+{
+ "backend": "openai",
+ "model": "deepseek-flash",
+ "temperature": 1.0,
+ "max_tokens": 2000,
+ "extra_body": {
+  "thinking": {
+   "type": "enabled"
+  },
+  "reasoning_effort": "low"
+ },
+ "wrap_sha": null,
+ "persona_sha": "48f782b031ae",
+ "base_url": "https://api.deepseek.com",
+ "served_models": [
+  "deepseek-flash"
+ ],
+ "persona_file": "persona.md",
+ "persona_chars": 2191,
+ "scenarios": 240,
+ "failed": 0,
+ "finished": "2026-12-06T10:12:48Z"
+}

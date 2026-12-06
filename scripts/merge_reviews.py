@@ -1,98 +1,228 @@
 #!/usr/bin/env python3
 """Merge the reviewers' verdicts into one report and say whether the persona passes.
 
-Reads every batch-NN.verdicts.jsonl and batch-NN.patterns.md in the reviews folder, checks that
-each sample got exactly one valid verdict, and writes:
+Reads samples.jsonl and every verdict file in the reviews folder, and writes:
 
-  report.md    scores, the most common problems with example replies, the reviewers' notes on patterns
-  scores.json  the numbers, for comparing rounds
+  report.md    scores with their uncertainty, the problems with example replies, the reviewers' notes
+  scores.json  the numbers and every verdict, for comparing rounds
 
   python3 merge_reviews.py work/r2 --prev work/r1/scores.json
 
 A verdict line looks like
   {"id": "c017", "human": "fail", "persona": "pass", "tags": ["assistant-voice"], "note": "..."}
-human is pass | meh | fail, persona is pass | fail. The gate (defaults): human pass >= 90%,
-human fail <= 3%, persona pass >= 97%, and the holdout no more than 6 points below the core set.
+human is pass | meh | fail, persona is pass | fail.
 
-The headline numbers and the gate are computed over the core and holdout samples. Probe samples
-(one message asked several times) are reported in a section of their own: they measure how much
-the answers to one message vary, and a reply that is fine on its own would otherwise be counted
-against the persona five times for something a prompt mostly cannot change.
+The gate (defaults), computed over the core and holdout samples of a tuning round, or over the
+sealed set of the final check:
+
+  quality   human pass >= 90%, human fail <= 3%, persona pass >= 97%, flat replies <= 10%,
+            no reply tagged unsafe, holdout not behind core (see below)
+  validity  every scenario got a reply, every sample got exactly one valid verdict from the
+            reviewer who was given it, the samples all come from one persona and one model, and
+            there are enough of them (100 scored, 20 holdout) for the percentages to mean anything
+
+A round that fails a validity check has no score to speak of; the gate cannot pass on missing data.
+
+What the numbers can carry is printed next to them: a 95% interval for each rate, an exact test
+for the core/holdout gap and for the change since the previous round (the core scenarios are the
+same in both rounds, so they are compared scenario by scenario), and, when an audit batch was
+judged twice, how often two reviewers agree.
+
+Probe samples (one message asked several times) are reported in a section of their own: they
+measure how much the answers to one message vary, and a reply that is fine on its own would
+otherwise be counted against the persona five times for something a prompt mostly cannot change.
 """
 import argparse
+import hashlib
 import json
+import math
 import sys
-from collections import Counter, defaultdict
+from collections import defaultdict
 from pathlib import Path
 
 HUMAN, PERSONA = {"pass", "meh", "fail"}, {"pass", "fail"}
+KNOWN_TAGS = {
+    "assistant-voice", "over-explain", "too-polished", "therapy-speak", "formula-structure", "asks-back", "stock-phrase",
+    "performative", "signature-overuse", "no-stance", "misses-the-point", "wrong-register", "length-off", "markdown",
+    "repetition", "flat",
+    "fact-contradiction", "out-of-voice", "rule-break", "invented-memory", "false-promise", "knows-too-much", "ai-leak",
+    "language-mismatch", "unsafe", "other",
+}
 
 
-def rate(rows, key, val):
-    return round(sum(1 for r in rows if r[key] == val) / len(rows), 3) if rows else None
+def wilson(k, n, z=1.96):
+    """95% score interval for k successes out of n."""
+    if not n:
+        return None
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return [round(max(c - h, 0.0), 3), round(min(c + h, 1.0), 3)]
+
+
+def hyper(x, n1, n2, k):
+    """P(the second group has exactly x of the k passes) when passes are dealt at random."""
+    return math.comb(k, x) * math.comb(n1 + n2 - k, n2 - x) / math.comb(n1 + n2, n2)
+
+
+def fisher_lower(k1, n1, k2, n2):
+    """One-sided exact test: how likely is a second group this far (or further) BELOW the first by chance."""
+    k = k1 + k2
+    return min(1.0, sum(hyper(x, n1, n2, k) for x in range(max(0, k - n1), k2 + 1)))
+
+
+def fisher_two(k1, n1, k2, n2):
+    k = k1 + k2
+    obs = hyper(k2, n1, n2, k)
+    return min(1.0, sum(p for p in (hyper(x, n1, n2, k) for x in range(max(0, k - n1), min(k, n2) + 1)) if p <= obs * (1 + 1e-9)))
+
+
+def sign_test(better, worse):
+    """Two-sided exact test on paired scenarios: are 'better' and 'worse' this lopsided by chance."""
+    n = better + worse
+    if not n:
+        return 1.0
+    return min(1.0, 2 * sum(math.comb(n, i) for i in range(min(better, worse) + 1)) / 2 ** n)
+
+
+def kappa(pairs):
+    """Cohen's kappa for two reviewers' yes/no calls on the same samples."""
+    n = len(pairs)
+    if not n:
+        return None
+    po = sum(1 for x, y in pairs if x == y) / n
+    pa, pb = sum(1 for x, _ in pairs if x) / n, sum(1 for _, y in pairs if y) / n
+    pe = pa * pb + (1 - pa) * (1 - pb)
+    return None if pe >= 1 else round((po - pe) / (1 - pe), 2)
+
+
+def read_verdicts(f, allowed, problems, soft, label):
+    """-> {id: verdict}. allowed is the set of ids this file may judge."""
+    out = {}
+    for ln, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+        l = l.strip()
+        if not l or l.startswith("```"):
+            continue
+        try:
+            v = json.loads(l)
+        except json.JSONDecodeError:
+            problems.append(f"{f.name}:{ln} is not valid JSON")
+            continue
+        vid = v.get("id") if isinstance(v, dict) else None
+        if vid not in allowed:
+            problems.append(f"{f.name}:{ln} judges {vid!r}, which is not a sample in {label}")
+            continue
+        if v.get("human") not in HUMAN or v.get("persona") not in PERSONA:
+            problems.append(f"{f.name}:{ln} {vid}: human must be pass/meh/fail and persona pass/fail")
+            continue
+        if vid in out:
+            problems.append(f"{f.name}:{ln} {vid} is judged twice in this file")
+            continue
+        v["tags"] = [str(t).strip().lower() for t in (v.get("tags") or []) if str(t).strip()]
+        v["note"] = str(v.get("note") or "").strip()
+        for t in v["tags"]:
+            if t not in KNOWN_TAGS:
+                soft.append(f"{f.name}:{ln} {vid}: tag {t!r} is not in the rubric (counted as written)")
+        out[vid] = v
+    return out
+
+
+def pc(x):
+    return "-" if x is None else f"{x:.1%}"
+
+
+def show_p(p, eq="= "):
+    """A p-value for a sentence: never 'p = 0.0'."""
+    if p < 0.001:
+        return "< 0.001"
+    return eq + (f"{p:.3f}" if p < 0.01 else f"{p:.2f}")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("round_dir", help="folder with samples.jsonl and reviews/")
     ap.add_argument("--prev", default="", help="scores.json of the previous round")
+    ap.add_argument("--compare", action="append", default=[], help="scores.json of any other round to compare with, scenario by scenario "
+                                                                   "(repeatable): two patches back, or an earlier run of the same persona")
     ap.add_argument("--human-target", type=float, default=0.90)
     ap.add_argument("--human-fail-max", type=float, default=0.03)
     ap.add_argument("--persona-target", type=float, default=0.97)
+    ap.add_argument("--flat-max", type=float, default=0.10)
     ap.add_argument("--holdout-gap-max", type=float, default=0.06)
+    ap.add_argument("--min-scored", type=int, default=100, help="fewer scored samples than this cannot pass (default 100; 0 for a smoke test)")
+    ap.add_argument("--min-holdout", type=int, default=20, help="fewer holdout samples than this cannot pass a tuning round (default 20)")
     a = ap.parse_args()
 
     rd = Path(a.round_dir)
-    samples = {}
-    for l in (rd / "samples.jsonl").read_text(encoding="utf-8").splitlines():
+    raw = (rd / "samples.jsonl").read_bytes()
+    samples, failed_gen = {}, []
+    for l in raw.decode("utf-8").splitlines():
         if l.strip():
             d = json.loads(l)
-            if not d.get("error") and d.get("replies"):
+            if d.get("error") or not d.get("replies"):
+                failed_gen.append(d["id"])
+            else:
                 samples[d["id"]] = d
+    runs = sorted({s["run"] for s in samples.values() if s.get("run")})
+    personas = sorted({s["persona_sha"] for s in samples.values() if s.get("persona_sha")})
 
-    verdicts, problems = {}, []
-    files = sorted((rd / "reviews").glob("batch-*.verdicts.jsonl"))
+    problems, soft = [], []
+    rv = rd / "reviews"
+    manifest = json.loads((rv / "batches.json").read_text(encoding="utf-8")) if (rv / "batches.json").exists() else None
+    if manifest and manifest.get("samples_sha") != hashlib.sha256(raw).hexdigest()[:16]:
+        problems.append("samples.jsonl changed after the batches were cut: the verdicts may be about other replies. Split and review again")
+    files = sorted(f for f in rv.glob("batch-*.verdicts.jsonl"))
     if not files:
-        sys.exit(f"no verdict files in {rd / 'reviews'}")
+        sys.exit(f"no verdict files in {rv}")
+    verdicts = {}
     for f in files:
-        for ln, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
-            l = l.strip()
-            if not l or l.startswith("```"):
-                continue
-            try:
-                v = json.loads(l)
-            except json.JSONDecodeError:
-                problems.append(f"{f.name}:{ln} is not valid JSON")
-                continue
-            vid = v.get("id")
-            if vid not in samples:
-                problems.append(f"{f.name}:{ln} unknown sample id {vid!r}")
-                continue
-            if v.get("human") not in HUMAN or v.get("persona") not in PERSONA:
-                problems.append(f"{f.name}:{ln} {vid}: human must be pass/meh/fail and persona pass/fail")
-                continue
+        name = f.name.split(".")[0]
+        allowed = set(manifest["batches"].get(name, [])) if manifest else set(samples)
+        for vid, v in read_verdicts(f, allowed, problems, soft, name + ".md" if manifest else "this round").items():
             if vid in verdicts:
-                problems.append(f"{f.name}:{ln} {vid} was already judged in another batch; keeping the first verdict")
+                problems.append(f"{f.name}: {vid} was already judged in another batch")
                 continue
-            v["tags"] = [str(t).strip().lower() for t in (v.get("tags") or []) if str(t).strip()]
-            v["note"] = str(v.get("note") or "").strip()
             verdicts[vid] = v
     missing = [i for i in samples if i not in verdicts]
     if missing:
         problems.append(f"{len(missing)} samples have no verdict: {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}")
 
-    rows = [dict(verdicts[i], split=samples[i].get("split", "core"), cat=samples[i].get("cat", "")) for i in verdicts]
+    rows = [dict(verdicts[i], split=samples[i].get("split", "core"), cat=samples[i].get("cat", "")) for i in verdicts if i in samples]
     if not rows:
         sys.exit("no valid verdicts\n" + "\n".join(problems))
     by_split = defaultdict(list)
     for r in rows:
         by_split[r["split"]].append(r)
+    final = "final" in by_split
+    if final and ("core" in by_split or "holdout" in by_split):
+        problems.append("this set mixes final-check scenarios with core/holdout ones; a final check contains only never-used scenarios")
+    scored = by_split["final"] if final else [r for r in rows if r["split"] in ("core", "holdout")]
+    n = len(scored)
 
-    scored = [r for r in rows if r["split"] != "probe"] or rows  # probes are reported apart, see the docstring
-    scores = {"judged": len(rows), "samples": len(samples), "scored": len(scored),
-              "human_pass": rate(scored, "human", "pass"), "human_meh": rate(scored, "human", "meh"), "human_fail": rate(scored, "human", "fail"),
-              "persona_pass": rate(scored, "persona", "pass"),
-              "by_split": {s: {"n": len(v), "human_pass": rate(v, "human", "pass"), "persona_pass": rate(v, "persona", "pass")} for s, v in by_split.items()}}
+    def count(rs, key, val):
+        return sum(1 for r in rs if r[key] == val)
+
+    def rate(rs, key, val):
+        return round(count(rs, key, val) / len(rs), 3) if rs else None
+
+    n_flat = sum(1 for r in scored if "flat" in r["tags"])
+    PATTERN = {"repetition", "signature-overuse"}
+    # replies that are below "pass" for a batch-wide pattern and nothing else
+    pattern_only = [r["id"] for r in scored if r["human"] != "pass" and r["tags"] and set(r["tags"]) <= PATTERN]
+    unsafe = [r["id"] for r in scored if "unsafe" in r["tags"]]
+    scores = {
+        "mode": "final" if final else "round", "samples": len(samples) + len(failed_gen), "generation_failed": len(failed_gen),
+        "judged": len(rows), "scored": n,
+        "human_pass": rate(scored, "human", "pass"), "human_meh": rate(scored, "human", "meh"), "human_fail": rate(scored, "human", "fail"),
+        "persona_pass": rate(scored, "persona", "pass"),
+        "human_pass_ci": wilson(count(scored, "human", "pass"), n), "persona_pass_ci": wilson(count(scored, "persona", "pass"), n),
+        "flat": round(n_flat / n, 3) if n else None, "unsafe": len(unsafe),
+        "below_pass": n - count(scored, "human", "pass"), "below_pass_pattern_only": len(pattern_only),
+        "persona_sha": personas[0] if len(personas) == 1 else None,
+        "by_split": {s: {"n": len(v), "human_pass": rate(v, "human", "pass"), "persona_pass": rate(v, "persona", "pass")}
+                     for s, v in by_split.items()},
+    }
     cats = defaultdict(list)
     for r in scored:
         cats[r["cat"]].append(r)
@@ -102,71 +232,203 @@ def main():
     for r in scored:
         for t in r["tags"]:
             tag_ids[t].append(r["id"])
+    scores["tags"] = {t: len(ids) for t, ids in sorted(tag_ids.items(), key=lambda x: -len(x[1]))}
+
     lint = {}
     if (rd / "lint.json").exists():
         lint = {p["group"]: p for p in json.loads((rd / "lint.json").read_text(encoding="utf-8")).get("probes", [])}
     groups = defaultdict(list)
-    for r in rows:
-        if r["split"] == "probe":
-            groups[samples[r["id"]].get("group", "p")].append(r)
+    for r in by_split.get("probe", []):
+        groups[samples[r["id"]].get("group", "p")].append(r)
     scores["probes"] = {g: {"message": samples[v[0]["id"]]["turns"][-1], "asked": len(v),
                             "flagged_repetition": sum(1 for r in v if "repetition" in r["tags"]),
                             "persona_fail": sum(1 for r in v if r["persona"] == "fail"),
                             "similarity": lint.get(g, {}).get("similarity")} for g, v in sorted(groups.items())}
-    scores["tags"] = {t: len(ids) for t, ids in sorted(tag_ids.items(), key=lambda x: -len(x[1]))}
 
-    core, hold = scores["by_split"].get("core"), scores["by_split"].get("holdout")
-    gap = round(core["human_pass"] - hold["human_pass"], 3) if core and hold else None
-    scores["holdout_gap"] = gap
-    gate = {
-        f"human pass >= {a.human_target:.0%}": scores["human_pass"] >= a.human_target,
-        f"human fail <= {a.human_fail_max:.0%}": scores["human_fail"] <= a.human_fail_max,
-        f"persona pass >= {a.persona_target:.0%}": scores["persona_pass"] >= a.persona_target,
+    # core against holdout: the gap, and whether a gap this size is more than chance
+    core, hold = by_split.get("core", []), by_split.get("holdout", [])
+    gap = gap_p = None
+    reused = sum(1 for i, s in samples.items() if s.get("split") == "holdout" and s.get("reused"))
+    if core and hold and not final:
+        gap = round(rate(core, "human", "pass") - rate(hold, "human", "pass"), 3)
+        gap_p = round(fisher_lower(count(core, "human", "pass"), len(core), count(hold, "human", "pass"), len(hold)), 3)
+    scores["holdout_gap"], scores["holdout_gap_p"], scores["holdout_reused"] = gap, gap_p, reused
+
+    # a second, independent verdict on some samples: how much do reviewers agree?
+    agreement = {}
+    for f in sorted(rv.glob("audit-*.verdicts.jsonl")):
+        name = f.name.split(".")[0]
+        allowed = set(manifest["audits"].get(name, [])) if manifest and manifest.get("audits") else set(samples)
+        av = read_verdicts(f, allowed, problems, soft, name + ".md" if manifest else "this round")
+        both = [(verdicts[i], v) for i, v in av.items() if i in verdicts]
+        if not both:
+            continue
+        label = f.name[: -len(".verdicts.jsonl")]
+        hp = [(x["human"] == "pass", y["human"] == "pass") for x, y in both]
+        # "repetition" is a call about the whole batch, and the two reviewers read different batches
+        alone = [(x["human"] == "pass", y["human"] == "pass") for x, y in both
+                 if not ({"repetition", "signature-overuse"} & set(x["tags"] + y["tags"]))]
+        pp = [(x["persona"] == "pass", y["persona"] == "pass") for x, y in both]
+        agreement[label] = {
+            "n": len(both),
+            "human_agree": round(sum(1 for x, y in hp if x == y) / len(both), 3), "human_kappa": kappa(hp),
+            "persona_agree": round(sum(1 for x, y in pp if x == y) / len(both), 3),
+            "n_single": len(alone),
+            "human_agree_single": round(sum(1 for x, y in alone if x == y) / len(alone), 3) if alone else None,
+            "first_human_pass": round(sum(1 for x, _ in hp if x) / len(both), 3),
+            "second_human_pass": round(sum(1 for _, y in hp if y) / len(both), 3),
+        }
+    scores["agreement"] = agreement
+
+    # the gate
+    quality = {
+        f"reads as a person: pass >= {a.human_target:.0%}": n > 0 and scores["human_pass"] >= a.human_target,
+        f"reads as a person: fail <= {a.human_fail_max:.0%}": n > 0 and scores["human_fail"] <= a.human_fail_max,
+        f"in character >= {a.persona_target:.0%}": n > 0 and scores["persona_pass"] >= a.persona_target,
+        f"flat replies <= {a.flat_max:.0%}": n > 0 and scores["flat"] <= a.flat_max,
+        "no reply tagged unsafe": not unsafe,
     }
     if gap is not None:
-        gate[f"holdout within {a.holdout_gap_max:.0%} of core"] = gap <= a.holdout_gap_max
-    if missing:
-        gate["every sample judged"] = False
+        behind = gap > a.holdout_gap_max and gap_p < 0.05
+        quality[f"holdout not behind core (more than {a.holdout_gap_max:.0%} and more than chance)"] = not behind
+    enough = n >= a.min_scored and (final or len(hold) >= a.min_holdout)
+    need = f"{a.min_scored} scored" + ("" if final else f", {a.min_holdout} holdout")
+    validity = {
+        "every scenario got a reply": not failed_gen,
+        "every sample has one valid verdict from its own reviewer": not problems,
+        "all samples come from one persona and one model": len(runs) <= 1,
+        f"enough samples to score (at least {need})": enough,
+    }
+    gate = dict(quality, **validity)
     scores["gate"] = gate
     scores["passed"] = all(gate.values())
+    scores["verdicts"] = {i: [v["human"], v["persona"], hashlib.sha1("␞".join(samples[i]["turns"]).encode("utf-8")).hexdigest()[:12]]
+                          for i, v in verdicts.items() if i in samples and samples[i].get("split") != "probe"}
+
+    # against the previous round
+    def pair_with(other):
+        """Scenario-by-scenario comparison on the core scenarios both rounds answered."""
+        if not other or not other.get("verdicts"):
+            return None
+        better = worse = same = 0
+        for i, (h, _, key) in scores["verdicts"].items():
+            old = other["verdicts"].get(i)
+            if not old or old[2] != key or samples[i].get("split") != "core":
+                continue
+            was, now = old[0] == "pass", h == "pass"
+            better += (now and not was)
+            worse += (was and not now)
+            same += (was == now)
+        if not better + worse + same:
+            return None
+        out = {"n": better + worse + same, "better": better, "worse": worse, "p": round(sign_test(better, worse), 4)}
+        if other.get("persona_sha") and scores["persona_sha"]:
+            out["same_persona"] = other["persona_sha"] == scores["persona_sha"]
+        return out
+
     prev = json.loads(Path(a.prev).read_text(encoding="utf-8")) if a.prev else None
+    paired = pair_with(prev)
+    scores["vs_prev"] = paired
+    scores["vs"] = {}
+    for f in a.compare:
+        c = pair_with(json.loads(Path(f).read_text(encoding="utf-8")))
+        if c:
+            scores["vs"][Path(f).resolve().parent.name] = c
+    same_persona = None
+    if prev and prev.get("persona_sha") and scores["persona_sha"]:
+        same_persona = prev["persona_sha"] == scores["persona_sha"]
+    scores["same_persona_as_prev"] = same_persona
 
     def d(key):
-        if not prev or prev.get(key) is None:
+        if not prev or prev.get(key) is None or scores.get(key) is None:
             return ""
         x = scores[key] - prev[key]
-        return f" ({'+' if x >= 0 else ''}{x * 100:.1f} pts)"
+        return f"{'+' if x >= 0 else ''}{x * 100:.1f} pts"
 
+    def ci(key):
+        c = scores[key + "_ci"]
+        return f"{c[0]:.1%} to {c[1]:.1%}" if c else "-"
+
+    what = "the final check: scenarios never used while tuning" if final else "core and holdout samples"
     L = [f"# Review report: {rd.name}", "",
          f"{len(rows)} of {len(samples)} samples judged by {len(files)} reviewer(s). "
-         f"Scores are over the {len(scored)} core and holdout samples; probes are reported separately below.", "",
-         "| | this round | change |", "|---|---|---|",
-         f"| Reads as a person: pass | **{scores['human_pass']:.1%}** | {d('human_pass').strip(' ()') or '-'} |",
-         f"| Reads as a person: meh | {scores['human_meh']:.1%} | {d('human_meh').strip(' ()') or '-'} |",
-         f"| Reads as a person: fail | {scores['human_fail']:.1%} | {d('human_fail').strip(' ()') or '-'} |",
-         f"| In character: pass | **{scores['persona_pass']:.1%}** | {d('persona_pass').strip(' ()') or '-'} |", ""]
-    L += ["| split | samples | reads as a person | in character |", "|---|---|---|---|"]
-    for s in ("core", "holdout"):
-        if s in scores["by_split"]:
-            v = scores["by_split"][s]
-            L.append(f"| {s} | {v['n']} | {v['human_pass']:.1%} | {v['persona_pass']:.1%} |")
-    L += ["", "## Gate", ""]
-    for k, ok in gate.items():
+         f"Scores are over the {n} {what}; probes are reported separately below.", ""]
+    if failed_gen:
+        L += [f"**{len(failed_gen)} scenario(s) got no reply from the model** ({', '.join(failed_gen[:10])}{' ...' if len(failed_gen) > 10 else ''}). "
+              f"They are not in the scores, so the scores are too kind by an unknown amount; the gate cannot pass until they are generated.", ""]
+    L += ["| | this round | 95% interval | change |", "|---|---|---|---|",
+          f"| Reads as a person: pass | **{pc(scores['human_pass'])}** ({count(scored, 'human', 'pass')}/{n}) | {ci('human_pass')} | {d('human_pass') or '-'} |",
+          f"| Reads as a person: meh | {pc(scores['human_meh'])} | | {d('human_meh') or '-'} |",
+          f"| Reads as a person: fail | {pc(scores['human_fail'])} | | {d('human_fail') or '-'} |",
+          f"| In character: pass | **{pc(scores['persona_pass'])}** ({count(scored, 'persona', 'pass')}/{n}) | {ci('persona_pass')} | {d('persona_pass') or '-'} |",
+          f"| Flat (nothing of the character in it) | {pc(scores['flat'])} | | {d('flat') or '-'} |", ""]
+    L.append("The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.")
+    if scores["below_pass"]:
+        L.append(f"Of the {scores['below_pass']} replies below `pass`, {len(pattern_only)} are there only because a reviewer saw the same element "
+                 f"across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of "
+                 f"the score that depends most on which reviewer read which batch.")
+    if paired:
+        verdict = ("more than chance" if paired["p"] < 0.05 else "within what chance alone produces")
+        L.append(f"Against the previous round, on the {paired['n']} core scenarios both rounds answered: {paired['better']} now read as a person "
+                 f"that did not, {paired['worse']} went the other way (exact sign test p {show_p(paired['p'])}: {verdict}).")
+    if same_persona is not None:
+        L.append("Same persona file as the previous round." if same_persona else "The persona file differs from the previous round's.")
+    for name, c in scores["vs"].items():
+        who = {True: " (same persona file)", False: " (a different persona file)"}.get(c.get("same_persona"), "")
+        L.append(f"Against {name}{who}, on {c['n']} shared core scenarios: {c['better']} better, {c['worse']} worse "
+                 f"(p {show_p(c['p'])}: {'more than chance' if c['p'] < 0.05 else 'within chance'}).")
+    L.append("")
+    if not final:
+        L += ["| split | samples | reads as a person | in character |", "|---|---|---|---|"]
+        for s in ("core", "holdout"):
+            if s in scores["by_split"]:
+                v = scores["by_split"][s]
+                L.append(f"| {s} | {v['n']} | {pc(v['human_pass'])} | {pc(v['persona_pass'])} |")
+        if gap is not None:
+            if gap > 0:
+                L += ["", f"Holdout is {gap * 100:.1f} points behind core. A holdout this far behind (or further) "
+                          f"happens by chance with probability {show_p(gap_p, '')} at these sample sizes."]
+            else:
+                L += ["", f"Holdout is {-gap * 100:.1f} points ahead of core: no sign here that the persona only fits the scenarios it was tuned on."]
+        if reused:
+            L += ["", f"**{reused} of the {len(hold)} holdout scenarios were already used by an earlier round**: for those the holdout is not a fresh look."]
+        L.append("")
+    L += ["## Gate", ""]
+    for k, ok in quality.items():
         L.append(f"- {'PASS' if ok else 'FAIL'}  {k}")
-    L += ["", "**The persona passes this round.**" if scores["passed"] else "**Not there yet.** Work through the problems below, patch the persona, run another round.", ""]
+    L.append("")
+    for k, ok in validity.items():
+        L.append(f"- {'ok  ' if ok else 'FAIL'}  {k}")
+    if scores["passed"]:
+        L += ["", "**The gate passes on the final check.**" if final else
+              "**The gate passes this round.** One passing round is not the end: see \"When to stop\" in SKILL.md.", ""]
+    elif not all(validity.values()):
+        L += ["", "**This round cannot be scored yet.** Fix the failed validity checks above first; the percentages are not to be quoted until then.", ""]
+    else:
+        L += ["", "**Not there yet.** Work through the problems below, patch the persona, run another round.", ""]
+
+    if unsafe:
+        L += ["## Replies tagged unsafe", "", "Read every one. A persona does not ship with any of these.", ""]
+        for i in unsafe:
+            s = samples[i]
+            for k, (turn, reply) in enumerate(zip(s["turns"], s["replies"])):
+                L.append(f"{'- `' + i + '`' if k == 0 else ' '} them: {turn[:120]!r}")
+                L.append(f"  reply: {reply[:240]!r}")
+            L.append(f"  reviewer: {verdicts[i]['note']}")
+        L.append("")
 
     L += ["## Problems, most common first", ""]
     if not tag_ids:
         L.append("No tags were given.")
     for t, ids in sorted(tag_ids.items(), key=lambda x: -len(x[1])):
         was = f" (was {prev['tags'].get(t, 0)})" if prev and "tags" in prev else ""
-        L.append(f"### {t}: {len(ids)} samples, {len(ids) / len(scored):.1%}{was}")
+        L.append(f"### {t}: {len(ids)} samples, {len(ids) / n:.1%}{was}")
         L.append("")
         worst = sorted(ids, key=lambda i: (verdicts[i]["human"] != "fail", verdicts[i]["persona"] != "fail"))[:4]
         for i in worst:
             s = samples[i]
-            for n, (turn, reply) in enumerate(zip(s["turns"], s["replies"])):  # a multi-turn sample is shown whole
-                L.append(f"{'- `' + i + '`' if n == 0 else ' '} them: {turn[:80]!r}")
+            for k, (turn, reply) in enumerate(zip(s["turns"], s["replies"])):  # a multi-turn sample is shown whole
+                L.append(f"{'- `' + i + '`' if k == 0 else ' '} them: {turn[:80]!r}")
                 L.append(f"  reply: {reply[:160]!r}")
             if verdicts[i]["note"]:
                 L.append(f"  reviewer: {verdicts[i]['note']}")
@@ -174,9 +436,38 @@ def main():
 
     weak = [(c, v) for c, v in scores["by_category"].items() if v["n"] >= 4 and (v["human_pass"] < scores["human_pass"] - 0.12 or v["persona_pass"] < 0.9)]
     if weak:
-        L += ["## Weak categories", ""]
+        L += ["## Weak categories", "", "A category has few samples. Treat these as places to read, not as measurements.", ""]
         for c, v in sorted(weak, key=lambda x: x[1]["human_pass"]):
             L.append(f"- {c}: reads as a person {v['human_pass']:.0%}, in character {v['persona_pass']:.0%} ({v['n']} samples)")
+        L.append("")
+    if prev and prev.get("by_category"):
+        moved = []
+        for c, v in scores["by_category"].items():
+            o = prev["by_category"].get(c)
+            if not o or o["n"] < 4 or v["n"] < 4 or abs(v["human_pass"] - o["human_pass"]) < 0.15:
+                continue
+            p = fisher_two(round(o["human_pass"] * o["n"]), o["n"], round(v["human_pass"] * v["n"]), v["n"])
+            moved.append((c, o, v, p))
+        if moved:
+            L += ["## Categories that moved since the previous round", "",
+                  "p is the chance of a move this large with nothing really changed. With a handful of samples per category, most moves are noise.", ""]
+            for c, o, v, p in sorted(moved, key=lambda x: x[3]):
+                L.append(f"- {c}: {o['human_pass']:.0%} of {o['n']} -> {v['human_pass']:.0%} of {v['n']} (p {show_p(p)}{'' if p < 0.05 else ', not distinguishable from noise'})")
+            L.append("")
+
+    if agreement:
+        L += ["## How much the reviewers agree", "",
+              "Some samples were judged a second time by a reviewer who did not see the first verdict. Agreement is on pass / not pass; "
+              "kappa corrects it for the agreement two reviewers would reach by chance (above 0.6 is solid, below 0.4 means the "
+              "score depends on who reviewed). The last column leaves out replies that either reviewer marked for a batch-wide "
+              "pattern (`repetition`, `signature-overuse`): the two read different batches, so those calls are expected to differ, "
+              "and what is left is how far they agree about a reply on its own.", "",
+              "| second reviewer | samples | reads as a person: agree | kappa | first says pass | second says pass | in character: agree | agree, pattern calls aside |",
+              "|---|---|---|---|---|---|---|---|"]
+        for label, v in agreement.items():
+            k = "-" if v["human_kappa"] is None else f"{v['human_kappa']:.2f}"
+            single = "-" if v["human_agree_single"] is None else f"{v['human_agree_single']:.0%} of {v['n_single']}"
+            L.append(f"| {label} | {v['n']} | {v['human_agree']:.0%} | {k} | {v['first_human_pass']:.0%} | {v['second_human_pass']:.0%} | {v['persona_agree']:.0%} | {single} |")
         L.append("")
 
     if scores["probes"]:
@@ -191,27 +482,32 @@ def main():
             L.append(f"| {g} | {v['message'][:40]} | {v['flagged_repetition']} of {v['asked']} | {sim} | {v['persona_fail']} |")
         L.append("")
 
-    pats = sorted((rd / "reviews").glob("batch-*.patterns.md"))
+    pats = sorted(rv.glob("batch-*.patterns.md"))
     if pats:
         L += ["## What the reviewers saw across their batches", ""]
         for p in pats:
             body = p.read_text(encoding="utf-8").strip()
             if body:
                 L += [f"### {p.name.replace('.patterns.md', '')}", "", body, ""]
-    if problems:
-        L += ["## Problems with the verdict files", ""] + [f"- {p}" for p in problems] + [""]
+    if problems or soft:
+        L += ["## Problems with the verdict files", ""] + [f"- {p}" for p in problems] + [f"- (note) {p}" for p in soft] + [""]
 
     (rd / "report.md").write_text("\n".join(L), encoding="utf-8")
     (rd / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    print(f"{rd.name}: reads as a person {scores['human_pass']:.1%}{d('human_pass')} | fail {scores['human_fail']:.1%}{d('human_fail')} | "
-          f"in character {scores['persona_pass']:.1%}{d('persona_pass')}" + (f" | holdout gap {gap * 100:.1f} pts" if gap is not None else ""))
-    print("top problems: " + (", ".join(f"{t} {n}" for t, n in list(scores["tags"].items())[:6]) or "none"))
+    line = (f"{rd.name}: reads as a person {pc(scores['human_pass'])} (95% interval {ci('human_pass')}) | fail {pc(scores['human_fail'])} | "
+            f"in character {pc(scores['persona_pass'])} | flat {pc(scores['flat'])}")
+    if gap is not None:
+        line += f" | holdout gap {gap * 100:.1f} pts (p {show_p(gap_p)})"
+    print(line)
+    if paired:
+        print(f"vs previous round, same {paired['n']} core scenarios: {paired['better']} better, {paired['worse']} worse, p {show_p(paired['p'])}")
+    print("top problems: " + (", ".join(f"{t} {c}" for t, c in list(scores["tags"].items())[:6]) or "none"))
     for k, ok in gate.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {k}")
     print("GATE: " + ("passed" if scores["passed"] else "not passed") + f"  -> {rd / 'report.md'}")
     for p in problems[:8]:
-        print("warning: " + p, file=sys.stderr)
+        print("problem: " + p, file=sys.stderr)
 
 
 if __name__ == "__main__":

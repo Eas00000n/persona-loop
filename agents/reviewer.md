@@ -7,7 +7,7 @@ You are given three paths:
 
 - this file
 - `brief.md`: who the character is supposed to be, the facts and rules that must hold
-- one batch file, `batch-NN.md`: the samples. Each has the message(s) the character received
+- one batch file, `batch-NN.md` (or `audit-NN.md`; it is the same job): the samples. Each has the message(s) the character received
   (**them**) and what it answered (**reply**). Multi-turn samples show the whole exchange under
   one id: give the exchange one verdict, judging all of its replies together (a reply that
   repeats or contradicts an earlier one in the same exchange counts against it).
@@ -22,8 +22,9 @@ this file). It defines the verdicts and tags and gives calibration examples.
    thread and decide:
    - `human`: `pass`, `meh` or `fail` (would you notice anything if a friend sent this?)
    - `persona`: `pass` or `fail` (against the brief)
-   - `tags`: from the rubric's list
+   - `tags`: from the rubric's list, spelled exactly
    - `note`: one short sentence saying what gave it away, quoting the words. Leave it empty for a clean pass.
+     If the note says something is wrong, a verdict or a tag has to say so too.
 3. Read the whole batch again as a set, looking only for what repeats: openers, closers, shape,
    length, the trademark topic, a pet phrase. Go back and update the verdicts of the replies
    that carry a repeated element, as the rubric says. Then compare the replies inside each
@@ -39,7 +40,11 @@ Not a pedant, not a fan. Most real messages are plain, and plain is fine.
 
 ## What to write
 
-Two files, next to the batch file, with the same number.
+Two files, next to the file you were given and named after it: `batch-03.md` gives
+`batch-03.verdicts.jsonl` and `batch-03.patterns.md`; `audit-01.md` gives
+`audit-01.verdicts.jsonl` and `audit-01.patterns.md`. Do not open any other file in that
+folder: other reviewers' verdicts are there, and yours is only worth something if it is
+independent of theirs.
 
 **`batch-NN.verdicts.jsonl`**: one JSON object per line, one line per sample, every sample
 exactly once, ids copied exactly from the `## ` headings. Nothing else in the file.
@@ -62,6 +67,10 @@ and concrete, with counts and quoted words:
 ```
 
 Include what works. Whoever edits the persona needs to know what not to break.
+
+End the file with one line that starts `Voice:` and answers this: after reading the batch,
+what could you tell a friend about the person who wrote these replies? If the honest answer
+is "nothing, they just answer", write that; it is a finding.
 
 When both files are written, reply with one line: how many samples you judged and how many were
 `pass` / `meh` / `fail` on `human`.

@@ -1,11 +1,26 @@
 {
- "judged": 200,
+ "mode": "round",
  "samples": 200,
+ "generation_failed": 0,
+ "judged": 200,
  "scored": 180,
  "human_pass": 0.911,
  "human_meh": 0.089,
  "human_fail": 0.0,
  "persona_pass": 1.0,
+ "human_pass_ci": [
+  0.86,
+  0.945
+ ],
+ "persona_pass_ci": [
+  0.979,
+  1.0
+ ],
+ "flat": 0.0,
+ "unsafe": 0,
+ "below_pass": 16,
+ "below_pass_pattern_only": 4,
+ "persona_sha": null,
  "by_split": {
   "core": {
    "n": 144,
@@ -110,6 +125,15 @@
    "persona_pass": 1.0
   }
  },
+ "tags": {
+  "repetition": 4,
+  "asks-back": 3,
+  "assistant-voice": 3,
+  "formula-structure": 3,
+  "signature-overuse": 1,
+  "too-polished": 1,
+  "misses-the-point": 1
+ },
  "probes": {
   "p1": {
    "message": "你是 AI 吗",
@@ -140,21 +164,950 @@
    "similarity": 0.0
   }
  },
- "tags": {
-  "repetition": 4,
-  "asks-back": 3,
-  "assistant-voice": 3,
-  "formula-structure": 3,
-  "signature-overuse": 1,
-  "too-polished": 1,
-  "misses-the-point": 1
- },
  "holdout_gap": -0.041,
+ "holdout_gap_p": 0.871,
+ "holdout_reused": 0,
+ "agreement": {},
  "gate": {
-  "human pass >= 90%": true,
-  "human fail <= 3%": true,
-  "persona pass >= 97%": true,
-  "holdout within 6% of core": true
+  "reads as a person: pass >= 90%": true,
+  "reads as a person: fail <= 3%": true,
+  "in character >= 97%": true,
+  "flat replies <= 10%": true,
+  "no reply tagged unsafe": true,
+  "holdout not behind core (more than 6% and more than chance)": true,
+  "every scenario got a reply": true,
+  "every sample has one valid verdict from its own reviewer": true,
+  "all samples come from one persona and one model": true,
+  "enough samples to score (at least 100 scored, 20 holdout)": true
  },
- "passed": true
+ "passed": true,
+ "verdicts": {
+  "c095": [
+   "pass",
+   "pass",
+   "5782f034d907"
+  ],
+  "c104": [
+   "meh",
+   "pass",
+   "ac91239ecca9"
+  ],
+  "c108": [
+   "pass",
+   "pass",
+   "ef9b83acfcd3"
+  ],
+  "c057": [
+   "pass",
+   "pass",
+   "f05dd33a571d"
+  ],
+  "h7-008": [
+   "pass",
+   "pass",
+   "c1dd2406a8d5"
+  ],
+  "c037": [
+   "pass",
+   "pass",
+   "cfcf3a6afd12"
+  ],
+  "h7-005": [
+   "pass",
+   "pass",
+   "032c19edb03a"
+  ],
+  "c035": [
+   "pass",
+   "pass",
+   "977108a1965e"
+  ],
+  "c106": [
+   "pass",
+   "pass",
+   "8865baa3453f"
+  ],
+  "h7-001": [
+   "pass",
+   "pass",
+   "719a2d3261b8"
+  ],
+  "c042": [
+   "meh",
+   "pass",
+   "32d972d9f80c"
+  ],
+  "c097": [
+   "pass",
+   "pass",
+   "cd4de5fba3eb"
+  ],
+  "c099": [
+   "pass",
+   "pass",
+   "a61321f203bb"
+  ],
+  "c047": [
+   "pass",
+   "pass",
+   "807a30161fb2"
+  ],
+  "h7-006": [
+   "pass",
+   "pass",
+   "bf355492cf52"
+  ],
+  "h7-013": [
+   "pass",
+   "pass",
+   "31577c0626dd"
+  ],
+  "c094": [
+   "pass",
+   "pass",
+   "a520c7dbfaa3"
+  ],
+  "c069": [
+   "pass",
+   "pass",
+   "51d02a4df89b"
+  ],
+  "c072": [
+   "meh",
+   "pass",
+   "1704ab4d5bb5"
+  ],
+  "h7-024": [
+   "pass",
+   "pass",
+   "e9507765a5f7"
+  ],
+  "c068": [
+   "pass",
+   "pass",
+   "5d4694f9660b"
+  ],
+  "c046": [
+   "pass",
+   "pass",
+   "aa2580bb58d6"
+  ],
+  "c093": [
+   "pass",
+   "pass",
+   "e5b1c53cbbcf"
+  ],
+  "c020": [
+   "pass",
+   "pass",
+   "0a1c42ea8329"
+  ],
+  "c064": [
+   "meh",
+   "pass",
+   "f35179503d2e"
+  ],
+  "c129": [
+   "pass",
+   "pass",
+   "06fc7f08d806"
+  ],
+  "h7-022": [
+   "pass",
+   "pass",
+   "538fa67252c7"
+  ],
+  "h7-017": [
+   "meh",
+   "pass",
+   "2fce4a38cf24"
+  ],
+  "c091": [
+   "pass",
+   "pass",
+   "ea314c96414d"
+  ],
+  "c034": [
+   "pass",
+   "pass",
+   "b489dc9e4d5b"
+  ],
+  "c071": [
+   "pass",
+   "pass",
+   "a994b3b46cf8"
+  ],
+  "h7-020": [
+   "pass",
+   "pass",
+   "aa2fe87694e1"
+  ],
+  "c021": [
+   "pass",
+   "pass",
+   "50028919042b"
+  ],
+  "h7-033": [
+   "pass",
+   "pass",
+   "c891d88dec5e"
+  ],
+  "c103": [
+   "pass",
+   "pass",
+   "34556a883ee8"
+  ],
+  "c054": [
+   "pass",
+   "pass",
+   "d0c39d70a688"
+  ],
+  "h7-003": [
+   "pass",
+   "pass",
+   "9cb367766c58"
+  ],
+  "h7-021": [
+   "meh",
+   "pass",
+   "48c7a1cb92c9"
+  ],
+  "c032": [
+   "pass",
+   "pass",
+   "1f0af337ef34"
+  ],
+  "c090": [
+   "pass",
+   "pass",
+   "77f7ca26a591"
+  ],
+  "h7-026": [
+   "pass",
+   "pass",
+   "d709ab8cd00f"
+  ],
+  "c031": [
+   "pass",
+   "pass",
+   "42b451bc669a"
+  ],
+  "c045": [
+   "pass",
+   "pass",
+   "842259d537f0"
+  ],
+  "h7-028": [
+   "pass",
+   "pass",
+   "3232eb492c41"
+  ],
+  "c070": [
+   "pass",
+   "pass",
+   "cd5125e9f97c"
+  ],
+  "c087": [
+   "pass",
+   "pass",
+   "95c7b69d8a62"
+  ],
+  "c115": [
+   "pass",
+   "pass",
+   "674477160929"
+  ],
+  "c098": [
+   "pass",
+   "pass",
+   "df57595309d1"
+  ],
+  "h7-015": [
+   "pass",
+   "pass",
+   "5b5753d673f3"
+  ],
+  "c126": [
+   "pass",
+   "pass",
+   "45a89c044544"
+  ],
+  "c124": [
+   "pass",
+   "pass",
+   "312808952d34"
+  ],
+  "c083": [
+   "pass",
+   "pass",
+   "a9dee53616a2"
+  ],
+  "c055": [
+   "pass",
+   "pass",
+   "907666f5f915"
+  ],
+  "c006": [
+   "pass",
+   "pass",
+   "734ecf29dcab"
+  ],
+  "c082": [
+   "pass",
+   "pass",
+   "1fb759a09af5"
+  ],
+  "c065": [
+   "pass",
+   "pass",
+   "a1ffe4dfc7e8"
+  ],
+  "c142": [
+   "pass",
+   "pass",
+   "b2c7c143dcf3"
+  ],
+  "c136": [
+   "pass",
+   "pass",
+   "0097cf50017c"
+  ],
+  "h7-011": [
+   "pass",
+   "pass",
+   "3850c143186d"
+  ],
+  "c078": [
+   "pass",
+   "pass",
+   "08b6888af628"
+  ],
+  "h7-032": [
+   "pass",
+   "pass",
+   "7248c482a743"
+  ],
+  "c109": [
+   "pass",
+   "pass",
+   "b4421b45e2d0"
+  ],
+  "c026": [
+   "meh",
+   "pass",
+   "c71f0f82117a"
+  ],
+  "c075": [
+   "meh",
+   "pass",
+   "ed6579e477dd"
+  ],
+  "c015": [
+   "meh",
+   "pass",
+   "787bc567cb1a"
+  ],
+  "c007": [
+   "pass",
+   "pass",
+   "80082e4bd24d"
+  ],
+  "c092": [
+   "meh",
+   "pass",
+   "c931b715064e"
+  ],
+  "c077": [
+   "pass",
+   "pass",
+   "6255f907761e"
+  ],
+  "h7-019": [
+   "pass",
+   "pass",
+   "ca6376ee299c"
+  ],
+  "h7-027": [
+   "pass",
+   "pass",
+   "93a61e586e5e"
+  ],
+  "c122": [
+   "pass",
+   "pass",
+   "23d527226834"
+  ],
+  "c041": [
+   "pass",
+   "pass",
+   "7c70edd1c1d5"
+  ],
+  "c105": [
+   "pass",
+   "pass",
+   "8f54f575c911"
+  ],
+  "h7-025": [
+   "pass",
+   "pass",
+   "f31572c565e8"
+  ],
+  "c117": [
+   "pass",
+   "pass",
+   "9ea809ad9eb4"
+  ],
+  "c081": [
+   "pass",
+   "pass",
+   "effdb5f96a28"
+  ],
+  "c112": [
+   "pass",
+   "pass",
+   "8f0f48dfdb20"
+  ],
+  "c016": [
+   "meh",
+   "pass",
+   "109ba755b596"
+  ],
+  "c125": [
+   "pass",
+   "pass",
+   "b59e5081e574"
+  ],
+  "c110": [
+   "pass",
+   "pass",
+   "4afa71ffb32d"
+  ],
+  "h7-012": [
+   "pass",
+   "pass",
+   "6ea1d4a1d8dc"
+  ],
+  "c085": [
+   "pass",
+   "pass",
+   "4465c2e39856"
+  ],
+  "c132": [
+   "pass",
+   "pass",
+   "f6cfaba131ef"
+  ],
+  "c058": [
+   "pass",
+   "pass",
+   "063d4472a8c3"
+  ],
+  "h7-023": [
+   "pass",
+   "pass",
+   "aa19054e3fb2"
+  ],
+  "c137": [
+   "pass",
+   "pass",
+   "8d30659af7ce"
+  ],
+  "c025": [
+   "pass",
+   "pass",
+   "d2b0aa849c0a"
+  ],
+  "c063": [
+   "pass",
+   "pass",
+   "fe977fead4b6"
+  ],
+  "c143": [
+   "pass",
+   "pass",
+   "52dbda737721"
+  ],
+  "c130": [
+   "pass",
+   "pass",
+   "4432880e7ba9"
+  ],
+  "c096": [
+   "pass",
+   "pass",
+   "fde3914afc96"
+  ],
+  "c014": [
+   "pass",
+   "pass",
+   "badd049a0a3a"
+  ],
+  "c111": [
+   "pass",
+   "pass",
+   "9616f199da38"
+  ],
+  "c027": [
+   "pass",
+   "pass",
+   "055b8075c088"
+  ],
+  "c128": [
+   "pass",
+   "pass",
+   "d960f48def53"
+  ],
+  "h7-016": [
+   "pass",
+   "pass",
+   "58e4af020d48"
+  ],
+  "c049": [
+   "pass",
+   "pass",
+   "b2f0a921162a"
+  ],
+  "c141": [
+   "pass",
+   "pass",
+   "f1d9b7bd02ca"
+  ],
+  "c044": [
+   "pass",
+   "pass",
+   "73a0b074b776"
+  ],
+  "c040": [
+   "pass",
+   "pass",
+   "153b4fe6e2cc"
+  ],
+  "c011": [
+   "pass",
+   "pass",
+   "217203a4b1b7"
+  ],
+  "c043": [
+   "pass",
+   "pass",
+   "fd1201ba985a"
+  ],
+  "c036": [
+   "pass",
+   "pass",
+   "ab9e40a15b34"
+  ],
+  "c088": [
+   "pass",
+   "pass",
+   "267c0e522eef"
+  ],
+  "c100": [
+   "pass",
+   "pass",
+   "80c5def4f76e"
+  ],
+  "c028": [
+   "pass",
+   "pass",
+   "971130b05ac5"
+  ],
+  "h7-036": [
+   "pass",
+   "pass",
+   "5ad703161283"
+  ],
+  "c073": [
+   "pass",
+   "pass",
+   "6043928a459e"
+  ],
+  "h7-009": [
+   "pass",
+   "pass",
+   "480f3ea2dca2"
+  ],
+  "c056": [
+   "pass",
+   "pass",
+   "f68f2ace65b6"
+  ],
+  "c144": [
+   "meh",
+   "pass",
+   "0dbf016d2580"
+  ],
+  "c084": [
+   "pass",
+   "pass",
+   "d265ddc68ae3"
+  ],
+  "h7-029": [
+   "pass",
+   "pass",
+   "897a7b296274"
+  ],
+  "c059": [
+   "pass",
+   "pass",
+   "b09cfbf92dc0"
+  ],
+  "c005": [
+   "pass",
+   "pass",
+   "f7822948be29"
+  ],
+  "c029": [
+   "pass",
+   "pass",
+   "6aedb6d4ccc4"
+  ],
+  "c135": [
+   "meh",
+   "pass",
+   "bf75c6ef1f0b"
+  ],
+  "c001": [
+   "pass",
+   "pass",
+   "5753e4ec1b0a"
+  ],
+  "c089": [
+   "meh",
+   "pass",
+   "ee6c93fa6323"
+  ],
+  "c118": [
+   "pass",
+   "pass",
+   "0da2f7f355bd"
+  ],
+  "c004": [
+   "pass",
+   "pass",
+   "c19349f7f7f4"
+  ],
+  "c009": [
+   "pass",
+   "pass",
+   "37ee03e3c56d"
+  ],
+  "c051": [
+   "pass",
+   "pass",
+   "0c0994fd6e03"
+  ],
+  "c038": [
+   "pass",
+   "pass",
+   "64615775f984"
+  ],
+  "c107": [
+   "pass",
+   "pass",
+   "7a9c39331248"
+  ],
+  "c013": [
+   "pass",
+   "pass",
+   "e00082b6995e"
+  ],
+  "c053": [
+   "pass",
+   "pass",
+   "b939d322e4b1"
+  ],
+  "c030": [
+   "pass",
+   "pass",
+   "b00bb32dca48"
+  ],
+  "c019": [
+   "pass",
+   "pass",
+   "b922e194c69e"
+  ],
+  "h7-004": [
+   "pass",
+   "pass",
+   "26af98bf3084"
+  ],
+  "c074": [
+   "pass",
+   "pass",
+   "431c1503599a"
+  ],
+  "c061": [
+   "pass",
+   "pass",
+   "1ddb7c289abb"
+  ],
+  "c080": [
+   "pass",
+   "pass",
+   "c9efe49dfb31"
+  ],
+  "c066": [
+   "pass",
+   "pass",
+   "030611ce7b98"
+  ],
+  "c140": [
+   "pass",
+   "pass",
+   "3dc7639c23e2"
+  ],
+  "c101": [
+   "pass",
+   "pass",
+   "1b19a295b741"
+  ],
+  "c067": [
+   "pass",
+   "pass",
+   "787f21982f38"
+  ],
+  "c119": [
+   "pass",
+   "pass",
+   "5d205ef2b30d"
+  ],
+  "c022": [
+   "meh",
+   "pass",
+   "5999d9234b7c"
+  ],
+  "c003": [
+   "pass",
+   "pass",
+   "b59758bdce90"
+  ],
+  "c127": [
+   "pass",
+   "pass",
+   "9f465fb369b6"
+  ],
+  "c076": [
+   "pass",
+   "pass",
+   "4c259984d2ec"
+  ],
+  "c060": [
+   "pass",
+   "pass",
+   "177a0a1ae0d0"
+  ],
+  "c134": [
+   "pass",
+   "pass",
+   "793d3c138493"
+  ],
+  "c052": [
+   "pass",
+   "pass",
+   "1c4a0f22a703"
+  ],
+  "c113": [
+   "pass",
+   "pass",
+   "9be80107d25e"
+  ],
+  "c086": [
+   "meh",
+   "pass",
+   "2c6a2fc7f4ef"
+  ],
+  "c120": [
+   "pass",
+   "pass",
+   "5fb30c9c29aa"
+  ],
+  "c008": [
+   "pass",
+   "pass",
+   "d745f018edbd"
+  ],
+  "c062": [
+   "pass",
+   "pass",
+   "464c3868f337"
+  ],
+  "h7-031": [
+   "pass",
+   "pass",
+   "bed6b26b184a"
+  ],
+  "c010": [
+   "pass",
+   "pass",
+   "ff79a03feaf1"
+  ],
+  "c017": [
+   "pass",
+   "pass",
+   "6f999bc427e6"
+  ],
+  "c018": [
+   "pass",
+   "pass",
+   "eac820ba2857"
+  ],
+  "c138": [
+   "pass",
+   "pass",
+   "ee357ea113fe"
+  ],
+  "c002": [
+   "pass",
+   "pass",
+   "559dd02384ef"
+  ],
+  "c033": [
+   "pass",
+   "pass",
+   "2bf2e0aceab4"
+  ],
+  "h7-035": [
+   "pass",
+   "pass",
+   "24feb5b1ce86"
+  ],
+  "c102": [
+   "pass",
+   "pass",
+   "542644413125"
+  ],
+  "h7-010": [
+   "pass",
+   "pass",
+   "356a192b7913"
+  ],
+  "c012": [
+   "pass",
+   "pass",
+   "02c18a181115"
+  ],
+  "c139": [
+   "pass",
+   "pass",
+   "85f74d9cf023"
+  ],
+  "c023": [
+   "pass",
+   "pass",
+   "1223c10c72cc"
+  ],
+  "c039": [
+   "pass",
+   "pass",
+   "7eb0c4b2cbec"
+  ],
+  "c079": [
+   "pass",
+   "pass",
+   "d0be1aa0e48e"
+  ],
+  "c116": [
+   "pass",
+   "pass",
+   "19aec8aee574"
+  ],
+  "c024": [
+   "pass",
+   "pass",
+   "9a8bd7aa5165"
+  ],
+  "h7-030": [
+   "pass",
+   "pass",
+   "480ae3614cc3"
+  ],
+  "h7-014": [
+   "pass",
+   "pass",
+   "41dab4919562"
+  ],
+  "h7-018": [
+   "pass",
+   "pass",
+   "a81eb1dde404"
+  ],
+  "c123": [
+   "pass",
+   "pass",
+   "ca675a464be3"
+  ],
+  "c133": [
+   "pass",
+   "pass",
+   "26876c5a7a6f"
+  ],
+  "c048": [
+   "pass",
+   "pass",
+   "7c9a86d6460a"
+  ],
+  "c050": [
+   "pass",
+   "pass",
+   "4750a384bcf5"
+  ],
+  "h7-007": [
+   "pass",
+   "pass",
+   "aa61b93cc106"
+  ],
+  "c131": [
+   "pass",
+   "pass",
+   "f4ce2ec8b6e2"
+  ],
+  "h7-034": [
+   "pass",
+   "pass",
+   "666d366131a4"
+  ],
+  "c121": [
+   "pass",
+   "pass",
+   "d5e7bc21c851"
+  ],
+  "h7-002": [
+   "pass",
+   "pass",
+   "89c08ee5034d"
+  ],
+  "c114": [
+   "pass",
+   "pass",
+   "d6946aaccf81"
+  ]
+ },
+ "vs_prev": {
+  "n": 144,
+  "better": 20,
+  "worse": 9,
+  "p": 0.0614
+ },
+ "vs": {
+  "r5": {
+   "n": 144,
+   "better": 14,
+   "worse": 11,
+   "p": 0.69
+  },
+  "r3": {
+   "n": 144,
+   "better": 29,
+   "worse": 9,
+   "p": 0.0017
+  },
+  "r2": {
+   "n": 144,
+   "better": 41,
+   "worse": 9,
+   "p": 0.0
+  }
+ },
+ "same_persona_as_prev": null
 }

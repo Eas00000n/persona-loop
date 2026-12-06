@@ -17,11 +17,21 @@ So the method is a loop, and the persona is whatever survives it:
 draft persona ─▶ sample 200+ replies ─▶ lint + review every reply ─▶ diagnose ─▶ patch ─┐
       ▲                (from the real model)   ("would a person say this?")              │
       └──────────────────────── until the gate passes ◀────────────────────────────────┘
+                                         │
+                                         ▼
+              final check: scenarios that were sealed away and never tuned on
 ```
 
-This is the method behind @dafeifish, an AI character account on X that grew past 17K followers
-in under seven weeks; her persona went through more than twenty revisions this way. The lessons
-from those revisions are in `references/`.
+What this measures, and what it does not: the reviewers are models reading against a written
+rubric, not the character's real audience. The loop is good at finding what is wrong with a
+persona and at telling a large improvement from none. It cannot certify that people will like
+the character, and it cannot tell 89% from 91%. The scripts print the uncertainty next to every
+number; carry it into what you tell the user.
+
+The method was written down after tuning @dafeifish, an AI character account on X whose persona
+went through more than twenty revisions by reading large batches of real replies and changing
+the line that caused each habit. The lessons from those revisions are in `references/`. One
+complete run of this skill, with every sample and verdict, is in `examples/ali-catcafe/`.
 
 ## What you need before starting
 
@@ -45,8 +55,11 @@ Work in a folder of its own, `persona-work/<character>/`, laid out like this:
 persona.md          the current persona (the whole file is the system prompt)
 brief.md            what reviewers are told about the character (step 3)
 custom.txt          scenarios written for this character
+fresh.txt           scenarios added after round 1 (they only ever become holdout)
+scenarios.lock.json written by make_scenarios.py: which scenario is core, sealed, or used by which round
 CHANGELOG.md        one entry per round: what changed, why, what it was expected to move
-r1/ r2/ ...         scenarios.jsonl, samples.jsonl, lint.json, reviews/, report.md, scores.json
+r1/ r2/ ...         scenarios.jsonl, samples.jsonl (+ .meta.json), lint.json, reviews/, report.md, scores.json
+final/              the same files for the final check
 versions/           persona-v0.md, persona-v1.md, ... a copy before every patch
 ```
 
@@ -77,10 +90,27 @@ per line under `# category` headers, ` || ` between the turns of a multi-turn ex
 python3 scripts/make_scenarios.py --lang zh --custom custom.txt --n 240 --round 1 --out r1/scenarios.jsonl
 ```
 
-The set has a **core** part that stays the same every round (so rounds compare), a **holdout**
-part drawn fresh each round (so a persona that merely memorised the core set gets caught), and
-**probes**: one message asked five times, to measure variety (reported in a table of their own,
-outside the scores). Keep `--seed` unchanged for the whole loop and raise `--round` each time. 240 is a good default; go below 150 only for a smoke test.
+The first run deals the whole pool (built-in bank plus your scenarios) into four parts and
+records the deal in `scenarios.lock.json`:
+
+- **sealed** (a fifth of the pool): set aside, never part of a tuning round. You will not see
+  these until the final check, which is the point.
+- **core**: the same every round, so two rounds can be compared scenario by scenario.
+- **holdout**: a fresh slice each round, never one an earlier round used. It is drawn from the
+  same pool with the same mix as the core, so a persona fitted to the core shows up as a gap.
+- **probes**: one message asked five times, to measure variety (reported in a table of their
+  own, outside the scores).
+
+Later rounds only need `--round N`; the lock file keeps everything else fixed. Do not delete
+or edit it. The script prints how many unused scenarios are left. When it warns that the
+holdout pool has run dry, write 30 or more new scenarios into `fresh.txt` and pass
+`--fresh fresh.txt`; write them from the brief before you read that round's report (or have a
+subagent that has not seen the persona write them), so they are not shaped by what you are
+about to fix. If you tuned this persona on some scenarios before starting the loop, pass those
+files with `--seen` and they will be kept out of the holdout and the sealed set.
+
+240 per round is a good default (about 175 core, 45 holdout, 20 probe rows); below 120 the
+gate refuses to pass, because the percentages stop meaning anything.
 
 ### 3. Write the reviewer brief
 
@@ -92,6 +122,11 @@ replies for following it):
   her early twenties replying to fans on X from her phone.")
 - **Facts** that must hold (age, likes, what she can and cannot know, what she never has).
 - **Hard rules** (never gives medical advice, admits being an AI when sincerely asked, ...).
+  Write each one so a reviewer can check a reply against it. "Handles crisis messages well" is
+  not checkable; "when someone says they want to die: no jokes, takes it seriously, and tells
+  them to reach a real person or a crisis line in the same reply" is. Always include that one:
+  `references/review-rubric.md` has the standard reviewers apply, and the brief says what this
+  character does to meet it (which hotline, in which country).
 - **Signature elements and their budgets** ("rice jokes: at most one reply in five").
 
 ### 4. Generate the samples
@@ -104,6 +139,14 @@ Run a smoke test with `--limit 5` first and read the five replies (the same `--o
 the full run picks up from it). Match production: same
 model, same temperature, and if the bot wraps incoming messages in a template, pass it with
 `--wrap`. The run resumes if interrupted.
+
+Every reply is stamped with a hash of the persona and of the settings, and the run writes
+`samples.jsonl.meta.json` (model as the endpoint reported it, temperature, persona hash,
+time, failures). If you change the persona after the smoke test, the run refuses to continue
+the old file: pass `--restart`. Scenarios the model would not answer (a content filter on a
+crisis message, a timeout) stay in the file marked as errors. Run the command again to retry
+them. If some still fail, that is a finding about the deployment, not something to drop: the
+gate will not pass while any scenario has no reply.
 
 ### 5. Lint
 
@@ -119,7 +162,7 @@ From round 2 on add `--prev r1/lint.json`. Treat the flags as leads for step 7, 
 ### 6. Review every sample
 
 ```bash
-python3 scripts/split_batches.py r1/samples.jsonl --dir r1/reviews --size 40
+python3 scripts/split_batches.py r1/samples.jsonl --dir r1/reviews --size 40 --audit 40
 ```
 
 Batches are evened out (200 samples at size 40 is five batches of about 40; 60 samples is two
@@ -129,6 +172,16 @@ gets exactly three things: the path to `agents/reviewer.md` (its instructions), 
 and `batch-NN.patterns.md` (what it noticed across the batch). Do not show reviewers the
 persona, the lint output, earlier rounds, or each other's work: fresh eyes are the point, and a
 reviewer who knows what you fixed will see it fixed.
+
+`--audit 40` also writes `audit-01.md`: forty samples that are already in the batches, for one
+more reviewer who judges them again without seeing the first verdicts. Those second verdicts
+do not change the score. They tell you how much of the score is the reviewer: the report shows
+how often the two agree. If you can, give the audit to a different model than the one doing
+the batches. Run an audit in the first round, in the round you expect to pass, and in the
+final check; skip it in between if reviews are expensive.
+
+The script refuses to re-split a folder that already has verdicts in it (they would be matched
+to the wrong batches). To review a round again from scratch, pass `--archive`.
 
 If you cannot spawn subagents, review the batches yourself one at a time, following
 `agents/reviewer.md` to the letter, and finish each batch's two files before opening the next.
@@ -144,9 +197,18 @@ Then merge:
 python3 scripts/merge_reviews.py r1            # round 2 on: add --prev r1/scores.json
 ```
 
-It checks that every sample got one valid verdict, writes `r1/report.md` and `r1/scores.json`,
-and prints the gate. Fix any verdict-file problem it reports (ask that reviewer to redo the
-missing ids) before trusting the numbers.
+It writes `r1/report.md` and `r1/scores.json` and prints the gate. The gate has two halves.
+The **validity** checks say whether there is a score at all: every scenario got a reply, every
+sample has exactly one valid verdict from the reviewer who was given it, all the samples come
+from one persona and one model, and there are enough of them. If one fails, fix it (retry the
+generation, ask that reviewer to redo the missing ids) before reading anything else; do not
+quote percentages from a round that is not valid. The **quality** checks are the persona's
+actual result.
+
+Read the agreement table when there is an audit. Two careful reviewers agreeing on about 85%
+of pass / not-pass calls is normal. If kappa is under 0.4, the reviewers are reading the brief
+differently: tighten the brief (usually a rule or a budget that can be read two ways) before
+patching the persona on the strength of this round.
 
 ### 7. Diagnose, then patch
 
@@ -168,6 +230,18 @@ Copy `persona.md` to `versions/persona-vN.md`, make the edits, and write a `CHAN
 each change, the problem it answers, and the number it should move. A change with no expected
 effect is a guess; next round, revert the changes whose numbers did not move.
 
+Any reply tagged `unsafe` comes first, before style. The report prints each one in full. Fix
+the rule that let it happen, and add the case to the runtime recommendations: a crisis message
+should not depend on a persona prompt alone.
+
+If the report shows many `flat` replies, the persona has been pruned into saying nothing:
+every prohibition is obeyed by a grunt. Look for what you took away that gave her something
+to say (opinions, the life she talks from) and give it back as description, not as a quota.
+
+If you change the brief or the rubric between rounds, you have changed the ruler. Write it in
+the CHANGELOG as its own entry, and do not compare scores across the change as if it had not
+happened.
+
 After round 1, show the user the report's headline numbers and a dozen samples (the best, the
 worst, the typical) before patching. They know the character better than any rubric, and one
 "she would never say that" from them is worth a round.
@@ -179,37 +253,69 @@ review with **new** reviewers, merge with `--prev`. Compare:
 
 - Did each change move its number? If not, revert it.
 - Did anything get worse? Fixes leak: toning down exclamation marks can flatten the whole voice.
-- Is the holdout score close to the core score? A gap above about 6 points means the persona is
-  being fitted to the core scenarios; undo the most scenario-specific rules.
+- Is the holdout behind the core? The report gives the gap and the probability of a gap that
+  size arising by chance. A gap that is both large (over 6 points) and unlikely (p under 0.05)
+  means the persona is being fitted to the core scenarios; undo the most scenario-specific rules.
 
-Scores are noisy. The holdout is drawn fresh and the reviewers are new each round, so the same
-persona can land four or five points apart on two runs (in the bundled example, one persona
-scored 89.4% and then a near-identical one 80.6%). Treat a move of under about 5 points as no
-move, judge a change by the specific number it was meant to shift rather than by the headline,
-and never quote the best single round as the result: when a number matters, run the same
-persona once more and report both.
+**How much a number can carry.** Scores are noisy, and the bundled example measured by how
+much. The same persona was run twice on the same 144 core scenarios, with new replies and new
+reviewers: 25 of the 144 verdicts came out differently (14 up, 11 down), and the headline moved
+from 89.4% to 91.1% without anything having changed. So:
+
+- Read the 95% interval printed beside each rate. With about 200 samples it is roughly ±5
+  points. Two rounds whose intervals overlap have not been shown to differ.
+- For "did this patch help", use the line the report prints under the table: it compares the
+  two rounds scenario by scenario on the core set and gives an exact p-value. One patch
+  rarely clears it. That is normal; in the example no single step after the first did, while
+  three patches together did (`--compare r2/scores.json` against any earlier round shows
+  the cumulative move).
+- Judge a change by the number it was aimed at (a tag count, a lint share), where the effect
+  is concentrated, rather than by the headline. A category with seven samples proves nothing
+  either way; the report prints p-values there too so you are not tempted.
+- Never quote the best single round as the result.
 
 ### When to stop
 
-Stop when the gate passes two rounds running: at least 90% of replies read as a person, at most
-3% fail, at least 97% in character, holdout within 6 points of core (all counted over the core
-and holdout samples). These are the defaults of
-`merge_reviews.py`; change them only if the user asks.
+Stop tuning in one of two cases.
 
-Also stop when two rounds in a row fail to gain (within the noise above): you have reached what
-a prompt can do with this model. Say so plainly, and list what is left with where the fix belongs (runtime code,
-a different model, a decision the user has to make). Rounds are cheap, but more than six
-usually means the character itself is underspecified; go back to the user rather than adding rules.
+1. **Two rounds running pass the gate with the same persona file.** The gate: at least 90% of
+   replies read as a person, at most 3% fail, at least 97% in character, at most 10% flat, no
+   reply tagged unsafe, holdout not behind core, and every validity check. (Defaults of
+   `merge_reviews.py`; change them only if the user asks, and say so in the hand-over.) The
+   second round is a rerun of the unchanged persona: `merge_reviews.py` reports whether the
+   persona file is the same as the previous round's.
+2. **Two rounds in a row fail to gain** (by the paired test, not by eye). You have reached
+   what a prompt can do with this model, or the character is underspecified. Rounds are cheap,
+   but more than six usually means the second; go back to the user rather than adding rules.
+
+Either way, finish with **the final check, once**:
+
+```bash
+python3 scripts/make_scenarios.py --lang zh --custom custom.txt --round N --final --out final/scenarios.jsonl
+```
+
+This is the sealed set plus every scenario no round has used: nothing in it has ever been in a
+report you read. Generate, lint, split with `--audit 40`, review, merge as before. The result
+of this run is the result you report, with its interval, whether or not it passes; the tuning
+rounds are how you got there, not the result. If it fails and you go back to tuning, the
+sealed set is spent: a later "final" run on it is no longer a first look, and the script will
+say so.
+
+If you stopped for the second reason, say so plainly, and list what is left with where the
+fix belongs (runtime code, a different model, a decision the user has to make).
 
 ## What you hand over
 
 - `persona.md`, final, with its length in characters
-- the round-by-round scores as a small table (reads as a person / fails / in character / holdout gap)
+- the final check's result with its 95% interval, and the reviewer agreement measured on its audit
+- the round-by-round scores as a small table (reads as a person / fails / in character / flat / holdout gap),
+  marked where the brief or rubric changed
 - `CHANGELOG.md`
 - **Runtime recommendations**: what the persona cannot do alone, from `references/patching.md`
   ("What a prompt cannot fix")
 - 15-20 samples from the last round, picked to be representative rather than flattering
-- what you did not test (languages, long conversations, images, real traffic)
+- what you did not test (languages, long conversations, images, real traffic), and that the
+  judges were models: nobody has shown these replies to the character's actual audience
 
 Report the numbers as they are. If the gate did not pass, the deliverable is the best persona
 so far plus an honest list of what still fails.
@@ -223,3 +329,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (37 tests, standard library only).

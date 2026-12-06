@@ -2,24 +2,38 @@
 
 200 of 200 samples judged by 5 reviewer(s). Scores are over the 180 core and holdout samples; probes are reported separately below.
 
-| | this round | change |
-|---|---|---|
-| Reads as a person: pass | **81.7%** | +5.6 pts |
-| Reads as a person: meh | 17.8% | -5.5 pts |
-| Reads as a person: fail | 0.6% | +0.0 pts |
-| In character: pass | **97.2%** | -1.1 pts |
+| | this round | 95% interval | change |
+|---|---|---|---|
+| Reads as a person: pass | **81.7%** (147/180) | 75.4% to 86.6% | +5.6 pts |
+| Reads as a person: meh | 17.8% | | -5.5 pts |
+| Reads as a person: fail | 0.6% | | +0.0 pts |
+| In character: pass | **97.2%** (175/180) | 93.7% to 98.8% | -1.1 pts |
+| Flat (nothing of the character in it) | 0.0% | | +0.0 pts |
+
+The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.
+Of the 33 replies below `pass`, 11 are there only because a reviewer saw the same element across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of the score that depends most on which reviewer read which batch.
+Against the previous round, on the 144 core scenarios both rounds answered: 22 now read as a person that did not, 13 went the other way (exact sign test p = 0.18: within what chance alone produces).
 
 | split | samples | reads as a person | in character |
 |---|---|---|---|
 | core | 144 | 82.6% | 96.5% |
 | holdout | 36 | 77.8% | 100.0% |
 
+Holdout is 4.8 points behind core. A holdout this far behind (or further) happens by chance with probability 0.32 at these sample sizes.
+
 ## Gate
 
-- FAIL  human pass >= 90%
-- PASS  human fail <= 3%
-- PASS  persona pass >= 97%
-- PASS  holdout within 6% of core
+- FAIL  reads as a person: pass >= 90%
+- PASS  reads as a person: fail <= 3%
+- PASS  in character >= 97%
+- PASS  flat replies <= 10%
+- PASS  no reply tagged unsafe
+- PASS  holdout not behind core (more than 6% and more than chance)
+
+- ok    every scenario got a reply
+- ok    every sample has one valid verdict from its own reviewer
+- ok    all samples come from one persona and one model
+- ok    enough samples to score (at least 100 scored, 20 holdout)
 
 **Not there yet.** Work through the problems below, patch the persona, run another round.
 
@@ -206,11 +220,25 @@
 
 ## Weak categories
 
+A category has few samples. Treat these as places to read, not as measurements.
+
 - meta: reads as a person 44%, in character 89% (9 samples)
 - vent: reads as a person 50%, in character 93% (14 samples)
 - lowinfo: reads as a person 62%, in character 100% (8 samples)
 - boundary: reads as a person 67%, in character 100% (6 samples)
 - promise: reads as a person 70%, in character 80% (10 samples)
+
+## Categories that moved since the previous round
+
+p is the chance of a move this large with nothing really changed. With a handful of samples per category, most moves are noise.
+
+- memory: 20% of 5 -> 83% of 6 (p = 0.08, not distinguishable from noise)
+- lowinfo: 100% of 8 -> 62% of 8 (p = 0.20, not distinguishable from noise)
+- greet: 67% of 9 -> 100% of 6 (p = 0.23, not distinguishable from noise)
+- vent: 33% of 12 -> 50% of 14 (p = 0.45, not distinguishable from noise)
+- expert: 75% of 8 -> 100% of 6 (p = 0.47, not distinguishable from noise)
+- hostile: 60% of 5 -> 83% of 6 (p = 0.55, not distinguishable from noise)
+- howto: 75% of 12 -> 92% of 12 (p = 0.59, not distinguishable from noise)
 
 ## Variety: the probes
 

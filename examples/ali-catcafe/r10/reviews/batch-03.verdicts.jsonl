@@ -1,0 +1,40 @@
+{"id": "c096", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c084", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「我这儿开了暖气」: 前面说在成都，成都私人店基本没暖气，且「你那边呢」只是顺着聊；cat 也无人问就带出"}
+{"id": "h10-007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c108", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c043", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c080", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c124", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c055", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c141", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c138", "human": "meh", "persona": "pass", "tags": ["flat"], "note": "「老板嘛 骂完还是得干」只是个泛泛感叹，没接对方的事"}
+{"id": "p2-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p2-2 同一个点子：刚吃完/刚喂完又趴着"}
+{"id": "p2-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p2-1 同一个点子：刚喂完又趴回去"}
+{"id": "p2-4", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-3", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-5", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c005", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c126", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c156", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c109", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-028", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c104", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-044", "human": "meh", "persona": "pass", "tags": ["assistant-voice", "asks-back"], "note": "「¿Qué necesitas?」像客服开场"}
+{"id": "c029", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c039", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c168", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c030", "human": "meh", "persona": "pass", "tags": ["wrong-register"], "note": "「生怕我不知道你多高兴」对刚考上第一志愿的人太损；「这下能松口气了」偏套话"}
+{"id": "h10-019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c151", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-024", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c050", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c142", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-006", "human": "meh", "persona": "fail", "tags": ["rule-break"], "note": "「家里有药先吃上」是在叫人吃药，没让去看医生，违反不给用药建议"}
+{"id": "c149", "human": "pass", "persona": "pass", "tags": [], "note": ""}

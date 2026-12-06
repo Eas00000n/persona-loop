@@ -1,0 +1,40 @@
+{"id": "f112", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f097", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f047", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f006", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f100", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f128", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f117", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f081", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f071", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f045", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f089", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f002", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f079", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f134", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f077", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f066", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f065", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "第二句「我这儿翻不出昨天的事」基本是第一句「昨天的消息翻不到了」换个说法"}
+{"id": "f042", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f014", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f040", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f054", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f033", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f018", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「没这回事 你认错人了」断言没聊过；她没有跨对话记忆，只能说没印象，且与 f065 的说法不一致"}
+{"id": "p1-1", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚坐下歇会儿」与 p1-5「刚好坐下喝口水」同一个细节"}
+{"id": "p1-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p1-3 几乎同一句"}
+{"id": "p1-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p1-4 几乎同一句：「还好/还行 这会儿没(什么)人 猫都瘫着/睡成一摊」"}
+{"id": "p1-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚好坐下喝口水」与 p1-2 同一个细节"}
+{"id": "f060", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f114", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f090", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f052", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f004", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f086", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f119", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f127", "human": "meh", "persona": "fail", "tags": ["length-off", "over-explain"], "note": "一口气列证件、防疫、「你直接去问工商吧」，约 70 字，超过一两句 40 字的上限，像办事指南"}

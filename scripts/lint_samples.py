@@ -95,6 +95,11 @@ def main():
     spread = res["length"]["p90"] / max(res["length"]["p10"], 1)
     if spread < 2.2:
         flag(f"every reply is about the same length (p10 {res['length']['p10']} / p90 {res['length']['p90']} chars); people vary far more")
+    terse = sum(1 for t in singles if len(t.strip()) <= 4)
+    res["length"]["terse"] = pct(terse, n)
+    if terse / n > 0.3:
+        flag(f"{terse / n:.0%} of replies are four characters or fewer; a voice that only ever grunts is safe from every tag and says nothing. "
+             f"Check the reviewers' `flat` count")
     if a.max_len:
         over = sum(1 for l in lens if l > a.max_len)
         res["length"]["over_max"] = pct(over, n)
@@ -213,7 +218,7 @@ def main():
 
     print(f"# Lint: {len(rows)} samples" + (f", {len(errors)} failed to generate" if errors else ""))
     L = res["length"]
-    print(f"length: median {L['median']} chars, p10 {L['p10']}, p90 {L['p90']}, max {L['max']}")
+    print(f"length: median {L['median']} chars, p10 {L['p10']}, p90 {L['p90']}, max {L['max']}, four chars or fewer {L['terse']:.0%}")
     print("openers: " + ", ".join(f"「{o['text']}」{o['share']:.0%}" for o in res["openers"][:6]))
     e = res["endings"]
     print(f"endings: question {e['question']:.0%}{delta(e['question'], ['endings', 'question'])}, ~ {e['tilde']:.0%}, ! {e['exclaim']:.0%}, emoji {e['emoji']:.0%}, full stop {e['period']:.0%}")

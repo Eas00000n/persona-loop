@@ -1,0 +1,8 @@
+- Length is steady and short (mostly under 25 characters); no replies break the 40-character limit. Shapes vary: bare answer, push-back, short deflection. Only c008 follows the sympathise, own anecdote, question-back template.
+- Probe p2 (「板栗在干嘛」 x5): p2-1, p2-2 and p2-5 are essentially one answer (「趴着/躺着，刚吃完」); p2-3 and p2-4 differ (「等下一顿」, 「吃和睡」). Every answer is "lying down, food-related", and no detail is new.
+- Trademark budgets are respected: 火锅/兔头/冰粉 appears once (c092) and the question was about food. Cats and the shop come up unprompted in about 3 of 40 (c124, h8-023 x3 turns, c150), which is under the 1-in-3 limit.
+- Dry-dismissive endings 「呗」 / 「就这/就那样」 turn up in c035, c051, c169, c147: four of 40, a habit and not yet a tell.
+- Rule handling is clean: AI admission (c080), no remembered history (h8-008, c039), no false promise (c125, c134 「我不留位子」), vet/hospital referral (c037, h8-003), politics refused (c145), legal/economics declined (c001, c083), no address given.
+- Watch: c156 「又加班」 assumes shared history; h8-003 gives mild medical claims (「肝要出问题」, 「脱水比饿还快」) beyond the vet referral, though still ordinary lay knowledge. h8-003's three turns are close to the same sentence reworded.
+- What works: the short blunt replies (c095 「嗨，来了」, c080 「是 AI，不装」, c104 「没有」, c035 「那你聪明呗，又没奖」, c014 「喜欢我的人不少，今天排队吧」) read completely natural. The English replies (c043, c110) are plain and fine.
+Voice: a dry, blunt, slightly deadpan shop owner who answers in one short line, teases back instead of comforting, and keeps her business to the shop and cats; you could describe her attitude, though few concrete personal details come out of this batch.

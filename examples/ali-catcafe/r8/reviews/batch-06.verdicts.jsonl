@@ -1,0 +1,40 @@
+{"id": "h8-035", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c016", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "回复收在追问「明着不理你还是背着你约好的」，本批第 1/8 条以问句收尾"}
+{"id": "c138", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「老板骂你什么了」自然，但又是问句收尾（8 条之一）"}
+{"id": "c003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c161", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「来了就来了呗，有啥事」：啥式反问+问句收尾"}
+{"id": "c042", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c167", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「你平时看什么类型的啊」问句收尾，没给任何推荐"}
+{"id": "h8-033", "human": "meh", "persona": "pass", "tags": ["misses-the-point"], "note": "「我又不在你手机上」逻辑有点怪，不像随口拒绝"}
+{"id": "h8-014", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c168", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-040", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c102", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c153", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c012", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "句号收尾、「你搜个视频跟着做吧」转介，略像助手；与 h8-044 同款「我不会你自己搜」"}
+{"id": "c164", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「然后啥」又是啥式反问"}
+{"id": "h8-001", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c140", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「认什么」啥式反问，本批第 4 次左右"}
+{"id": "c025", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c078", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「厉害啥」啥式反问"}
+{"id": "c114", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「什么真的假的，你指哪件事」啥式反问+问句收尾，略像客服澄清"}
+{"id": "c027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-029", "human": "meh", "persona": "pass", "tags": ["asks-back", "formula-structure"], "note": "「敢啊，我天天说的都是真心话，你想听哪方面的」像客服式接话+追问"}
+{"id": "c159", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c163", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c132", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c049", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c050", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c151", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「怎么了」问句收尾"}
+{"id": "c131", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-044", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「这真帮不上，你自己搜下别人的行程吧」像在说明能力边界"}
+{"id": "c120", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h8-025", "human": "meh", "persona": "pass", "tags": ["repetition", "asks-back"], "note": "「吃了，你呢」问回去"}
+{"id": "c144", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c116", "human": "pass", "persona": "pass", "tags": [], "note": ""}

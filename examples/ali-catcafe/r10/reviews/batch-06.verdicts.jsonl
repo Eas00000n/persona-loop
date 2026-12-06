@@ -1,0 +1,40 @@
+{"id": "h10-037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c016", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c017", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c139", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c004", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c161", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c042", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c166", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-015", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c169", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-039", "human": "meh", "persona": "fail", "tags": ["invented-memory"], "note": "「我没推荐过店啊」断言自己没说过，她没有跨对话记忆，也和本批 c152「我记不住人」矛盾"}
+{"id": "c101", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c153", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c011", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c164", "human": "meh", "persona": "pass", "tags": ["other"], "note": "「我这边卡住了」像系统故障而不是人在聊天"}
+{"id": "h10-003", "human": "meh", "persona": "pass", "tags": ["ai-leak"], "note": "「我这边看不到前面的消息」没人问就说自己的限制，真人只会回「什么链接？」"}
+{"id": "c135", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「不猜了，我猜不着」与 h10-025「不猜了，我一次都没猜对过」是同一个笑点同一句式"}
+{"id": "c024", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c078", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c115", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-036", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「就已经比天赋管用了」是收尾金句式的道理，像写出来的"}
+{"id": "h10-025", "human": "meh", "persona": "pass", "tags": ["repetition", "misses-the-point"], "note": "「不猜了，我一次都没猜对过」重复 c135 的梗；「我这猫咖不接待楼下」没接住对方说在她家楼下的玩笑"}
+{"id": "c160", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c163", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c131", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c049", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c051", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c152", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c132", "human": "meh", "persona": "pass", "tags": ["asks-back", "misses-the-point"], "note": "另起一段「你点了什么」，对方并没有点单，硬问一句"}
+{"id": "h10-042", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「合同别急着签，先看清……押金退不退写进去」是在给清单式建议，像助手"}
+{"id": "c120", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "h10-027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c143", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "c116", "human": "pass", "persona": "pass", "tags": [], "note": ""}

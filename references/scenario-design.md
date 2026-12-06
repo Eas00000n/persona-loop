@@ -66,8 +66,32 @@ and get their own table in the report, because sameness between separate replies
 runtime problem (see `patching.md`), and counting it five times per probe would hide whether
 the persona itself is improving.
 
-## Size
+## Size, and what happens to your scenarios
 
-240 scenarios a round is the default: about 150 core, 40 holdout, 20 probe rows, plus your
-custom ones inside the core. Fewer than 150 and the percentages jump around by several points
-from sampling noise alone, so differences between rounds stop meaning anything.
+240 samples a round is the default. With the built-in Chinese bank and 60 scenarios of your
+own that comes to about 175 core, 45 holdout and 20 probe rows, with roughly 95 more sealed
+for the final check and enough unused ones for four or five rounds of clean holdout.
+
+Your custom scenarios are not all put in the core. They are dealt across core, holdout and the
+sealed set in the same proportion as everything else, so the holdout tests the persona on
+character-specific messages it was never tuned on, not only on generic ones.
+
+Sample size sets what the numbers can carry. At 200 scored samples a rate near 90% is known to
+about ±5 points; at 100, about ±7. `merge_reviews.py` refuses to pass a round with fewer than
+100 scored samples or fewer than 20 holdout samples.
+
+## Keeping the holdout honest
+
+A holdout scenario is spent once you have read a report that contains it. `make_scenarios.py`
+keeps a lock file so no scenario is handed out as holdout twice, and tells you how many are
+left. When the pool runs dry it reuses old ones and marks them, and the report says how many;
+at that point the holdout is no longer measuring what it is for. Add new scenarios instead:
+
+- Put them in `fresh.txt` and pass `--fresh fresh.txt`. They go to the holdout first and never
+  into the core, so the core stays comparable.
+- Write them from the brief, before reading the report of the round you just ran. Scenarios
+  written after reading it drift toward the cases you are about to fix.
+- Thirty to forty is enough for a round.
+
+The sealed set is never used for tuning at all. It exists so that the last number you report
+comes from scenarios that never influenced a single edit.
