@@ -1,6 +1,6 @@
 # persona-loop
 
-**A Claude Code skill that tunes an AI character's persona until it talks like a person.** [中文](README.md) | English
+**An agent skill that tunes an AI character's persona until it talks like a person. It runs in Claude Code, Codex and other harnesses.** [中文](README.md) | English
 
 A persona can look right on the page and fall apart in the chat: an interjection at the start of every reply, three emoji in each, a question back at the end of all of them. You cannot see this by reading the persona. You can see it by reading a few hundred replies side by side.
 
@@ -38,27 +38,23 @@ On scenarios that never appeared during tuning, a persona written carefully once
 
 ## Using it
 
-You need [Claude Code](https://claude.com/claude-code), Python 3.8+, and API access to the model that will play the character (any OpenAI-compatible endpoint: DeepSeek, OpenAI, OpenRouter, a local Ollama).
-
-```bash
-git clone https://github.com/Eas00000n/persona-loop ~/.claude/skills/persona-loop
-```
-
-Connect the model. The key stays in an environment variable. The scripts read only the one variable you name (one exception: when the requests really go to api.openai.com and that variable is empty, `OPENAI_API_KEY` is used), never write it to a file, and never send one provider's key to another provider's endpoint.
-
-```bash
-export PERSONA_BASE_URL=https://api.openai.com/v1
-export PERSONA_MODEL=your-model-name
-export PERSONA_API_KEY=...
-```
-
-Then ask Claude Code:
+Send this sentence to your AI agent:
 
 ```
-Help me tune a persona: a woman in her early twenties replying to fans on X, sarcastic but likeable, into video games.
+Install this skill: https://github.com/Eas00000n/persona-loop and follow INSTALL.md in the repo
+```
+
+It finds the right folder, clones the repository there, runs a self-check and tells you where it went. Claude Code and Codex have been used in practice; the folders for Gemini CLI, Cursor, OpenCode and Copilot CLI come from their documentation and were not tested. The steps are in [INSTALL.md](INSTALL.md), which is written for the agent.
+
+Then, in a new session:
+
+```
+Use persona-loop to tune a persona: a woman in her early twenties replying to fans on X, sarcastic but likeable, into video games.
 ```
 
 If you already have a persona that "sounds like an AI" or "keeps breaking character", hand it over instead. The skill takes it from there: fill the gaps, write scenarios, generate samples, send out reviewers, show you the report, patch, repeat.
+
+It needs API access to the model that will play the character (any OpenAI-compatible endpoint: DeepSeek, OpenAI, OpenRouter, a local Ollama), given as three environment variables: `PERSONA_BASE_URL`, `PERSONA_MODEL`, `PERSONA_API_KEY`. The key stays in the environment variable; do not paste it into the chat. The scripts read only the one variable you name (one exception: when the requests really go to api.openai.com and that variable is empty, `OPENAI_API_KEY` is used), never write it to a file, and never send one provider's key to another provider's endpoint.
 
 ### Standard and lite
 
@@ -119,7 +115,7 @@ The first three are written up in [references/patching.md](references/patching.m
 
 Two things to be clear about. The numbers above come from the account's profile and the bot's own database, and nothing in this repository lets you check them. And her growth is not down to the persona alone; there is also the running of the account, storylines and luck. The account is where the method came from, not evidence for it. The evidence is the run above, which you can check line by line.
 
-## Without Claude Code
+## Without an agent
 
 The five scripts use only the Python standard library and run on their own:
 
@@ -196,6 +192,7 @@ Not verified: the prompts the sub-sessions received are encrypted and could not 
 
 ```
 SKILL.md                  the procedure: eight steps, when to stop, what to hand over
+INSTALL.md                the install steps, written for the agent
 scripts/
   make_scenarios.py       deals the scenarios: a fixed core, holdout that is new each round and never reused,
                           a set sealed for the final check, probes asked five times

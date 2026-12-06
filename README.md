@@ -1,6 +1,6 @@
 # persona-loop
 
-**把 AI 角色的人设调到「像个人在说话」的 Claude Code skill。** 中文 | [English](README.en.md)
+**把 AI 角色的人设调到「像个人在说话」的 agent skill，Claude Code、Codex 等都能用。** 中文 | [English](README.en.md)
 
 人设写得再好看，一上线就露馅：每句话一个「哎呀」，每条回复带三个表情，结尾永远反问你一句。这些毛病读人设是读不出来的，要把几百条回复摆在一起才看得见。
 
@@ -38,27 +38,23 @@ v0 那一列不只是腻：它编了一个不存在的门牌号、答应了做�
 
 ## 怎么用
 
-需要：[Claude Code](https://claude.com/claude-code)、Python 3.8+、扮演角色的那个模型的 API（任何 OpenAI 兼容接口都行，DeepSeek、OpenAI、OpenRouter、本地 Ollama）。
-
-```bash
-git clone https://github.com/Eas00000n/persona-loop ~/.claude/skills/persona-loop
-```
-
-把模型接上。key 只放环境变量；脚本只读你指定的那一个变量（唯一的例外：请求确实发往 api.openai.com 而那个变量是空的，才会用 `OPENAI_API_KEY`），不会把它写进任何文件，也不会把一家的 key 发给另一家的接口：
-
-```bash
-export PERSONA_BASE_URL=https://api.deepseek.com
-export PERSONA_MODEL=你的模型名
-export PERSONA_API_KEY=...
-```
-
-然后在 Claude Code 里直接说：
+把这句话发给你的 AI agent：
 
 ```
-帮我调一个人设：二十出头的女生，在 X 上回粉丝评论，嘴欠但不讨人厌，喜欢打游戏。
+安装这个 skill：https://github.com/Eas00000n/persona-loop ，照仓库里的 INSTALL.md 做
+```
+
+它会自己找到该放的目录、把仓库克隆过去、跑一遍自检，再告诉你装在了哪。Claude Code 和 Codex 实际用过；Gemini CLI、Cursor、OpenCode、Copilot CLI 是照各自文档写的目录，没有实测。步骤都在 [INSTALL.md](INSTALL.md) 里，那份文件是写给 agent 看的。
+
+装好后开一个新会话，说：
+
+```
+用 persona-loop 帮我调一个人设：二十出头的女生，在 X 上回粉丝评论，嘴欠但不讨人厌，喜欢打游戏。
 ```
 
 已经有人设、只是觉得「太 AI 了」「人设不稳」也一样，把现有的人设给它就行。它会带着你走完：补全设定 → 写场景 → 生成样本 → 派 reviewer → 给你看报告和样本 → 改 → 再来。
+
+它会用到扮演角色的那个模型的 API（任何 OpenAI 兼容接口都行，DeepSeek、OpenAI、OpenRouter、本地 Ollama），用三个环境变量给它：`PERSONA_BASE_URL`、`PERSONA_MODEL`、`PERSONA_API_KEY`。key 只放环境变量，不要贴进对话。脚本只读你指定的那一个变量（唯一的例外：请求确实发往 api.openai.com 而那个变量是空的，才会用 `OPENAI_API_KEY`），不会把它写进任何文件，也不会把一家的 key 发给另一家的接口。
 
 ### 标准模式和轻量模式
 
@@ -119,7 +115,7 @@ export PERSONA_API_KEY=...
 
 两件事要说明白：上面的数字来自账号主页和 bot 自己的数据库，这个仓库里没有能核对它们的材料；她能涨起来也不只靠人设，还有运营、剧情和运气。大肥鱼是这套方法的来历，不是它的证据。证据是上面那次可以逐条核对的运行。
 
-## 不用 Claude Code 也能用
+## 不用 agent 也能跑
 
 五个脚本只依赖 Python 标准库，可以单独跑：
 
@@ -139,7 +135,7 @@ python3 scripts/merge_reviews.py work/r1
 
 ### 在 Codex 里的实测
 
-把整个仓库放到 `~/.codex/skills/persona-loop`，Codex 就能按名字用这个 skill。2026-12-06 到 12-07 用 Codex CLI（0.171 测试版，`codex exec`，推理强度中等）试过：角色是虚构的「陈姐」（小区快递驿站的老板，在业主群里回消息），回复由 DeepSeek 生成（`deepseek-flash`，temperature 1.0，关闭思考），全程轻量模式。**没有真人参与评审；这次测试的文件没有放进仓库，下面的数字读的人无法自己重算。**
+装在 `~/.codex/skills/persona-loop`，Codex 就能按名字用这个 skill。2026-12-06 到 12-07 用 Codex CLI（0.171 测试版，`codex exec`，推理强度中等）试过：角色是虚构的「陈姐」（小区快递驿站的老板，在业主群里回消息），回复由 DeepSeek 生成（`deepseek-flash`，temperature 1.0，关闭思考），全程轻量模式。**没有真人参与评审；这次测试的文件没有放进仓库，下面的数字读的人无法自己重算。**
 
 先说结论：流程在 Codex 里跑得通，但评审用什么模型，决定结果能不能信。
 
@@ -196,6 +192,7 @@ luna 那次的分数因此不能用。合并脚本现在会把这样的一轮判
 
 ```
 SKILL.md                  流程本身：八步，什么时候停，最后交付什么
+INSTALL.md                写给 agent 看的安装步骤
 scripts/
   make_scenarios.py       发场景：core 每轮不变，holdout 每轮全新、用过作废，一批封存到验收，探针一句话问五遍
   gen_samples.py          用真模型生成回复（OpenAI 兼容接口或任意命令行），每条记下人设哈希
