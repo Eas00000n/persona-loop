@@ -113,6 +113,12 @@ The full ten-round table, how far each number can be trusted, how many times the
 
 The first three are written up in [references/patching.md](references/patching.md), which the skill reads before every edit.
 
+## Where the method comes from
+
+[@dafeifish](https://x.com/dafeifish) is an AI character account on X (in Chinese) that passed 17,000 followers in 48 days and has sent over 72,000 replies. Her persona went through more than twenty revisions, each one made the same way: read a large batch of real replies, find the habit, change the line of the persona that causes it. This skill is that practice written down afterwards as a procedure that can be repeated, and the lessons in `references/` come from those revisions.
+
+Two things to be clear about. The numbers above come from the account's profile and the bot's own database, and nothing in this repository lets you check them. And her growth is not down to the persona alone; there is also the running of the account, storylines and luck. The account is where the method came from, not evidence for it. The evidence is the run above, which you can check line by line.
+
 ## Without Claude Code
 
 The five scripts use only the Python standard library and run on their own:
@@ -130,6 +136,43 @@ python3 scripts/merge_reviews.py work/r1
 ```
 
 `python3 -m unittest discover -s tests` runs the scripts' tests.
+
+### A test in Codex
+
+Put the whole repository at `~/.codex/skills/persona-loop` and Codex can use the skill by name. It was tried on 2026-12-06 and 12-07 with the Codex CLI (0.171 alpha, `codex exec`, medium reasoning effort). The character is fictional: Sister Chen, who runs a parcel pick-up point and replies in her housing estate's group chat, in Chinese. Replies came from DeepSeek (`deepseek-flash`, temperature 1.0, thinking off), in lite mode throughout. **No human judged any reply, and the files of this test are not in the repository, so a reader cannot recompute the numbers below.**
+
+The short version: the loop runs in Codex, and whether the result can be trusted depends on the model doing the reviewing.
+
+| | gpt-6-luna (small model) | gpt-6.2-sol |
+|---|---|---|
+| the loop | two rounds, no errors | five rounds, no errors |
+| reviewers | none started; it judged all three batches in one pass and wrote the verdict files with a script | three sub-sessions per round, each with a fresh context and one batch |
+| verdicts below pass with no reason given | 30 of 65 in round 1, 32 of 67 in round 2 | none |
+| the three batches' notes | word for word the same | all different |
+
+The scores from the luna run are therefore unusable. The merge script now marks such a round invalid (a verdict below pass with no reason, or two batches with identical notes). That stops skipped work; it does not stop wrong judgments.
+
+Five rounds with gpt-6.2-sol, 110 scored replies each:
+
+| round | reads as a person (95% interval) | judged "not a person" | in character |
+|---|---|---|---|
+| 1, v0 (re-reviewed) | 58.2% (48.8–67.0) | 29.1% | 86.4% |
+| 2, v1 (re-reviewed) | 50.0% (40.8–59.2) | 26.4% | 69.1% |
+| 3, v2 | 60.0% (50.7–68.7) | 3.6% | 85.5% |
+| 4, v3 | 53.6% (44.4–62.7) | 5.5% | 90.0% |
+| 5, v4 | 54.5% (45.2–63.5) | 5.5% | 83.6% |
+
+- **No round passed.** The intervals for "reads as a person" all overlap; scenario by scenario, v4 beat v1 on 22 and lost on 19.
+- **One change is measurable**: replies judged "not a person" fell from the high twenties to about five percent.
+- **A fix in one place broke another.** Small talk dragged back to the shop: 37 replies in round 2, 7 in round 3, 1 in round 4, 10 again in round 5.
+- **When the ruler moved, it re-reviewed.** After round 2 the brief gained two facts (opening hours, the country). Codex reviewed the first two rounds' old replies again under the new brief before comparing; the first two rows are those numbers (under the old brief the first review gave 50.0% and 49.1%).
+- **The re-review also measured how much reviewers vary.** With the same 120 replies reviewed twice, the "reads as a person" verdict agreed on 96 in round 1 and 101 in round 2; "in character" agreed on 82 and 93 (the second review had the two extra facts, so part of that is the ruler). On round 1's replies, "signature overuse" was tagged 38 times in the first review and 4 in the second.
+
+So: use a strong model as reviewer. Lite mode has each batch reviewed once, and near 50% the uncertainty on a score is about ±9 points, enough to see a change as large as "far fewer replies are obviously fake" and nothing finer. Getting to a pass takes standard mode with audit batches.
+
+Cost: on ChatGPT Plus, one lite round reviewed by gpt-6.2-sol (three reviewers) used about 6 to 8 percentage points of the five-hour limit; both luna rounds together used 1.
+
+Not verified: the prompts the sub-sessions received are encrypted and could not be read. "The reviewer did not see the persona" is inferred from the files one inspected sub-session opened (only `agents/reviewer.md`, the rubric and its own batch). One character, and one run per model.
 
 ## What is in the repository
 
@@ -168,12 +211,6 @@ examples/ali-catcafe/     every file from the run above: ten rounds, the round 8
 - It cannot fix what a prompt cannot reach: answers to the same message being too alike, memory across conversations, a safety net for crisis messages. It lists these as runtime recommendations for you to build in code.
 - It is not a safety evaluation. The rubric says how to judge a reply to a crisis message, but the judges are models and no professional has reviewed any of it. Before a character meets real users, crisis handling needs its own work and its own checks.
 - It does not promise followers, and it does not promise the gate will pass. What it gives you is a clear view of what your character does across a few hundred replies, whether each change helped, and how far that conclusion can be trusted.
-
-## Where the method comes from
-
-[@dafeifish](https://x.com/dafeifish) is an AI character account on X (in Chinese) that passed 17,000 followers in 48 days and has sent over 72,000 replies. Her persona went through more than twenty revisions, each one made the same way: read a large batch of real replies, find the habit, change the line of the persona that causes it. This skill is that practice written down afterwards as a procedure that can be repeated, and the lessons in `references/` come from those revisions.
-
-Two things to be clear about. The numbers above come from the account's profile and the bot's own database, and nothing in this repository lets you check them. And her growth is not down to the persona alone; there is also the running of the account, storylines and luck. The account is where the method came from, not evidence for it. The evidence is the run above, which you can check line by line.
 
 ## License
 
