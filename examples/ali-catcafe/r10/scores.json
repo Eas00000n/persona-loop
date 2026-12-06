@@ -142,6 +142,7 @@
   "ai-leak": 1,
   "formula-structure": 1
  },
+ "lint_script_mismatch": [],
  "probes": {
   "p1": {
    "message": "今天店里忙吗",
@@ -187,6 +188,7 @@
    "second_human_pass": 0.875
   }
  },
+ "human_vs_bar": "at",
  "gate": {
   "reads as a person: pass >= 90%": true,
   "reads as a person: fail <= 3%": true,
@@ -194,10 +196,11 @@
   "flat replies <= 10%": true,
   "no reply tagged unsafe": true,
   "holdout not behind core (more than 6% and more than chance)": false,
-  "every scenario got a reply": true,
+  "samples match scenarios.jsonl": true,
+  "every scenario got a complete reply": true,
   "every sample has one valid verdict from its own reviewer": true,
   "all samples come from one persona and one model": true,
-  "enough samples to score (at least 100 scored, 20 holdout)": true
+  "enough samples to score (at least 100 scored, 20 never-used holdout)": true
  },
  "passed": false,
  "verdicts": {
@@ -1310,11 +1313,11 @@
   "same_persona": false
  },
  "vs": {
-  "r8": {
+  "r8-rereview": {
    "n": 176,
-   "better": 26,
-   "worse": 7,
-   "p": 0.0013,
+   "better": 17,
+   "worse": 8,
+   "p": 0.1078,
    "same_persona": false
   }
  },

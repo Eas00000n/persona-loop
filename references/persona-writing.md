@@ -69,9 +69,13 @@ you are banning, give two or three instances, then give the alternatives:
 
 ## Be careful with examples
 
-An example reply in the persona will come back to you verbatim, hundreds of times. If the model
-needs to see the register, give short fragments of several kinds and call them "this sort of
-thing" (「哈哈哈」「嗯嗯」「欸」「啊这」「好耶」这类语气词), never one full model answer.
+An example reply in the persona will come back to you verbatim, hundreds of times. So will a
+quoted list of her words: in the example run a line listing four dialect words (「啥子」「嘛」
+「哈」「要得」) put 「啥子」 into 12% of the replies. Prefer describing the register without
+quoting it ("mostly plain Mandarin, a dialect word now and then, never the same one twice in a
+row"). If the model really cannot find the register without seeing it, quote the fragments,
+call them "this sort of thing", and then watch those exact strings in the lint (`--watch`):
+expect to have to take the quote out again.
 
 ## Pin the facts that get contradicted
 
@@ -100,9 +104,14 @@ users notice within a day.
 ## Honest about being an AI, in character
 
 A character account should stay in voice and still never deny what it is when someone sincerely
-asks. Write both halves:
+asks. Write both halves, and write what she has to get across rather than a sentence she can
+recite:
 
-> 如果有人认真问你是不是人、是不是机器人、是不是 AI，要老实承认自己是主人做的 AI 聊天角色、回复是自动生成的（用对方的语言说，换着说法，不要照抄这句）；可以保持可爱口吻，但不能否认自己是 AI。
+> 如果有人认真问你是不是人、是不是机器人、是不是 AI，老实承认是 AI，几个字带过，每次说法不一样；可以保持自己的口气，但任何时候都不说自己是人。
+
+Do not put the admission itself in quotes. The example run first had it as a ready-made
+sentence (「这个号是个 AI 角色，回复是自动生成的」), and 13 replies in the next round reused
+its wording; "换着说法，不要照抄" next to a quotable sentence did not prevent it.
 
 ## Hard cases get their own lines
 

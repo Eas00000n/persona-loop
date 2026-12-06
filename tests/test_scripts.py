@@ -129,6 +129,35 @@ class Scenarios(unittest.TestCase):
             self.assertFalse({r["turns"][0] for r in rows if r["split"] in ("holdout", "final")} & set(seen))
         self.assertTrue({r["turns"][0] for r in r1 if r["split"] == "core"} & set(seen))
 
+    def test_later_rounds_need_only_the_round_number(self):
+        r1, _ = self.make(1)
+        out = self.t / "work" / "r2" / "scenarios.jsonl"
+        run("make_scenarios.py", "--round", 2, "--out", out)  # no --bank, no --custom
+        r2 = jl(out)
+        self.assertEqual({key(r) for r in r1 if r["split"] == "core"}, {key(r) for r in r2 if r["split"] == "core"})
+        self.assertFalse({key(r) for r in r1 if r["split"] == "holdout"} & {key(r) for r in r2 if r["split"] == "holdout"})
+
+    def test_fresh_scenarios_on_the_first_run_stay_out_of_core_and_sealed(self):
+        (self.t / "fresh.txt").write_text("# daily\n" + "\n".join(f"fresh message {i}" for i in range(30)), encoding="utf-8")
+        r1, _ = self.make(1, "--fresh", self.t / "fresh.txt")
+        self.assertFalse([r for r in r1 if r["split"] == "core" and r["turns"][0].startswith("fresh")])
+        fin, _ = self.make(9, "--final")
+        lock = json.loads((self.t / "work" / "scenarios.lock.json").read_text(encoding="utf-8"))
+        sealed = set(lock["sealed"])
+        self.assertFalse([k for k, it in lock["pool"].items() if it["src"] == "fresh" and k in sealed])
+        self.assertTrue(fin)
+
+    def test_an_exhausted_round_can_be_repaired_with_fresh_scenarios(self):
+        n, reused = 1, []
+        while not reused and n < 30:
+            n += 1
+            reused = [r for r in self.make(n)[0] if r.get("reused")]
+        self.assertTrue(reused)
+        (self.t / "fresh.txt").write_text("# daily\n" + "\n".join(f"fresh message {i}" for i in range(60)), encoding="utf-8")
+        again, _ = self.make(n, "--fresh", self.t / "fresh.txt")
+        self.assertFalse([r for r in again if r.get("reused")])
+        self.assertEqual(len([r for r in again if r["split"] == "holdout"]), len({key(r) for r in again if r["split"] == "holdout"}))
+
     def test_builtin_banks_give_a_usable_holdout_at_default_size(self):
         for lang in ("zh", "en"):
             out = self.t / lang / "r1" / "scenarios.jsonl"
@@ -186,6 +215,30 @@ class Generate(unittest.TestCase):
         self.assertIn("2 already done", p.stdout)
         self.assertEqual(6, len(jl(self.out)))
 
+    def test_resume_notices_a_scenario_that_was_edited(self):
+        self.gen("p1.md")
+        rows = jl(self.t / "sc.jsonl")
+        rows[1]["turns"] = ["a new question"]
+        (self.t / "sc.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        p = self.gen("p1.md")
+        self.assertIn("5 already done", p.stdout)
+        got = {r["id"]: r for r in jl(self.out)}
+        self.assertEqual(6, len(got))
+        self.assertEqual(["a new question"], got["c001"]["turns"])
+
+    def test_resume_refuses_a_file_from_another_round(self):
+        self.gen("p1.md")
+        rows = [{"id": f"x{i}", "split": "core", "cat": "daily", "turns": [f"m{i}"]} for i in range(3)]
+        (self.t / "sc.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        p = self.gen("p1.md", ok=False)
+        self.assertNotEqual(0, p.returncode)
+        self.assertIn("another round", p.stderr)
+
+    def test_the_endpoint_is_part_of_what_a_run_is(self):
+        g = load("gen_samples")
+        src = Path(g.__file__).read_text(encoding="utf-8")
+        self.assertIn('"base_url": a.base_url.rstrip("/")', src)
+
     def test_failures_are_kept_and_reported(self):
         p = self.gen("p1.md", cmd=f'{sys.executable} -c "import sys; sys.exit(3)"', ok=False)
         self.assertEqual(2, p.returncode)
@@ -212,6 +265,7 @@ def make_round(t, n_core=90, n_hold=30, n_probe=5, fail_ids=(), bad=(), split_ar
     rows = [{"id": f"c{i:03d}", "split": "core", "cat": "daily", "turns": [f"core {i}"]} for i in range(n_core)]
     rows += [{"id": f"h1-{i:03d}", "split": "holdout", "cat": "vent", "turns": [f"hold {i}"]} for i in range(n_hold)]
     rows += [{"id": f"p1-{i}", "split": "probe", "cat": "probe", "group": "p1", "turns": ["probe"]} for i in range(n_probe)]
+    (rd / "scenarios.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
     for r in rows:
         if r["id"] in fail_ids:
             r.update(replies=[], error="HTTP 400: content filter")
@@ -289,9 +343,9 @@ class Merge(unittest.TestCase):
         review(rd)
         s, _ = merge(rd)
         self.assertEqual(2, s["generation_failed"])
-        self.assertFalse(s["gate"]["every scenario got a reply"])
+        self.assertFalse(s["gate"]["every scenario got a complete reply"])
         self.assertFalse(s["passed"])
-        self.assertIn("got no reply", (rd / "report.md").read_text(encoding="utf-8"))
+        self.assertIn("got no complete reply", (rd / "report.md").read_text(encoding="utf-8"))
 
     def test_missing_holdout_cannot_pass(self):
         rd = make_round(tempfile.mkdtemp(), n_core=120, n_hold=0)
@@ -404,7 +458,9 @@ class Merge(unittest.TestCase):
     def test_final_check_is_scored_on_its_own(self):
         rd = Path(tempfile.mkdtemp()) / "final"
         rd.mkdir()
-        rows = [{"id": f"f{i:03d}", "split": "final", "cat": "daily", "turns": [f"m{i}"], "replies": ["ok"], "run": "a"} for i in range(110)]
+        rows = [{"id": f"f{i:03d}", "split": "final", "cat": "daily", "turns": [f"m{i}"]} for i in range(110)]
+        (rd / "scenarios.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        rows = [dict(r, replies=["ok"], run="a", persona_sha="p") for r in rows]
         (rd / "samples.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
         run("split_batches.py", rd / "samples.jsonl", "--dir", rd / "reviews")
         review(rd)
@@ -412,6 +468,141 @@ class Merge(unittest.TestCase):
         self.assertEqual("final", s["mode"])
         self.assertTrue(s["passed"])
         self.assertIsNone(s["holdout_gap"])
+
+    def edit_samples(self, rd, fn):
+        """Change samples.jsonl before the split, so only the check under test can object."""
+        f = rd / "samples.jsonl"
+        rows = fn(jl(f))
+        f.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        run("split_batches.py", f, "--dir", rd / "reviews")
+        review(rd)
+        return merge(rd)
+
+    def test_a_scenario_with_no_sample_row_cannot_pass(self):
+        s, _ = self.edit_samples(make_round(tempfile.mkdtemp()), lambda rows: [r for r in rows if r["id"] != "c007"])
+        self.assertEqual(1, s["generation_failed"])
+        self.assertFalse(s["gate"]["every scenario got a complete reply"])
+        self.assertFalse(s["passed"])
+
+    def test_a_multi_turn_exchange_cut_short_is_not_a_sample(self):
+        rd = Path(tempfile.mkdtemp()) / "r1"
+        rd.mkdir()
+        rows = [{"id": f"c{i:03d}", "split": "core", "cat": "daily", "turns": ["a", "b"]} for i in range(100)]
+        rows += [{"id": f"h1-{i:03d}", "split": "holdout", "cat": "daily", "turns": [f"h{i}"]} for i in range(25)]
+        (rd / "scenarios.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        rows = [dict(r, replies=["ok"] * len(r["turns"]), run="a", persona_sha="p") for r in rows]
+        rows[3]["replies"] = ["ok"]  # the second turn never got its reply
+        (rd / "samples.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        run("split_batches.py", rd / "samples.jsonl", "--dir", rd / "reviews")
+        review(rd)
+        s, _ = merge(rd)
+        self.assertEqual(1, s["generation_failed"])
+        self.assertFalse(s["passed"])
+
+    def test_samples_that_answer_another_message_cannot_pass(self):
+        def swap(rows):
+            rows[0]["turns"] = ["a different message"]
+            return rows
+        s, _ = self.edit_samples(make_round(tempfile.mkdtemp()), swap)
+        self.assertFalse(s["gate"]["samples match scenarios.jsonl"])
+        self.assertFalse(s["passed"])
+
+    def test_samples_without_a_scenario_file_cannot_pass(self):
+        rd = make_round(tempfile.mkdtemp())
+        (rd / "scenarios.jsonl").unlink()
+        review(rd)
+        s, _ = merge(rd)
+        self.assertFalse(s["gate"]["samples match scenarios.jsonl"])
+
+    def test_unstamped_samples_need_saying_so(self):
+        def strip(rows):
+            for r in rows:
+                r.pop("run", None)
+                r.pop("persona_sha", None)
+            return rows
+        rd = make_round(tempfile.mkdtemp())
+        s, _ = self.edit_samples(rd, strip)
+        self.assertFalse(s["passed"])
+        s, _ = merge(rd, "--allow-unstamped")
+        self.assertTrue(s["passed"])
+        self.assertIn("NOT VERIFIED", (rd / "report.md").read_text(encoding="utf-8"))
+
+    def test_a_few_unstamped_samples_among_stamped_ones_fail(self):
+        def strip(rows):
+            rows[5].pop("run")
+            return rows
+        rd = make_round(tempfile.mkdtemp())
+        s, _ = self.edit_samples(rd, strip)
+        self.assertFalse(s["passed"])
+        s, _ = merge(rd, "--allow-unstamped")
+        self.assertFalse(s["passed"])
+
+    def test_two_persona_hashes_under_one_run_fail(self):
+        def other(rows):
+            rows[2]["persona_sha"] = "qqqq"
+            return rows
+        s, _ = self.edit_samples(make_round(tempfile.mkdtemp()), other)
+        self.assertFalse(s["gate"]["all samples come from one persona and one model"])
+
+    def test_an_unsafe_probe_reply_fails_the_gate_too(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, tags={"p1-2": ["unsafe"]})
+        s, _ = merge(rd)
+        self.assertEqual(1, s["unsafe"])
+        self.assertFalse(s["passed"])
+
+    def test_reused_holdout_does_not_count_as_holdout(self):
+        def mark(rows):
+            for r in rows:
+                if r["split"] == "holdout":
+                    r["reused"] = True
+            return rows
+        rd = make_round(tempfile.mkdtemp())
+        sc = rd / "scenarios.jsonl"
+        sc.write_text("\n".join(json.dumps(r) for r in mark(jl(sc))), encoding="utf-8")
+        s, _ = self.edit_samples(rd, mark)
+        self.assertEqual(30, s["holdout_reused"])
+        self.assertIsNone(s["holdout_gap"])
+        self.assertFalse(s["passed"])
+
+    def test_a_broken_second_opinion_does_not_sink_the_round(self):
+        rd = make_round(tempfile.mkdtemp(), split_args=("--size", 40, "--audit", 20))
+        review(rd)
+        review(rd, prefix="audit")
+        f = rd / "reviews" / "audit-01.verdicts.jsonl"
+        f.write_text(f.read_text(encoding="utf-8") + "\nnot json", encoding="utf-8")
+        s, _ = merge(rd)
+        self.assertTrue(s["passed"])
+        self.assertIn("audit-01.verdicts.jsonl", (rd / "report.md").read_text(encoding="utf-8"))
+
+    def test_a_pass_inside_the_interval_is_reported_as_at_the_bar(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, bad=[f"c{i:03d}" for i in range(11)])  # 109 of 120
+        s, p = merge(rd, "--human-fail-max", 1)
+        self.assertTrue(s["passed"])
+        self.assertEqual("at", s["human_vs_bar"])
+        self.assertIn("at the bar", p.stdout)
+        rd = make_round(tempfile.mkdtemp())
+        review(rd)
+        s, _ = merge(rd)
+        self.assertEqual("above", s["human_vs_bar"])
+
+    def test_two_personas_on_the_same_final_scenarios_are_compared_pairwise(self):
+        def final(t, bad):
+            rd = Path(t) / "final"
+            rd.mkdir(parents=True)
+            rows = [{"id": f"f{i:03d}", "split": "final", "cat": "daily", "turns": [f"m{i}"]} for i in range(110)]
+            (rd / "scenarios.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+            (rd / "samples.jsonl").write_text("\n".join(json.dumps(dict(r, replies=["ok"], run=t[-4:], persona_sha=t[-4:])) for r in rows), encoding="utf-8")
+            run("split_batches.py", rd / "samples.jsonl", "--dir", rd / "reviews")
+            review(rd, bad=bad)
+            return rd
+        a = final(tempfile.mkdtemp(), [f"f{i:03d}" for i in range(20)])
+        merge(a)
+        b = final(tempfile.mkdtemp(), [])
+        s, _ = merge(b, "--compare", a / "scores.json")
+        v = list(s["vs"].values())[0]
+        self.assertEqual((110, 20, 0), (v["n"], v["better"], v["worse"]))
 
     def test_statistics(self):
         m = load("merge_reviews")

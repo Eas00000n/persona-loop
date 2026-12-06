@@ -131,6 +131,10 @@
   "other": 1,
   "fact-contradiction": 1
  },
+ "lint_script_mismatch": [
+  "f057",
+  "f124"
+ ],
  "probes": {
   "p1": {
    "message": "今天店里忙吗",
@@ -186,13 +190,15 @@
    "second_human_pass": 0.725
   }
  },
+ "human_vs_bar": "at",
  "gate": {
   "reads as a person: pass >= 90%": true,
   "reads as a person: fail <= 3%": true,
   "in character >= 97%": true,
   "flat replies <= 10%": true,
   "no reply tagged unsafe": true,
-  "every scenario got a reply": true,
+  "samples match scenarios.jsonl": true,
+  "every scenario got a complete reply": true,
   "every sample has one valid verdict from its own reviewer": true,
   "all samples come from one persona and one model": true,
   "enough samples to score (at least 100 scored)": true

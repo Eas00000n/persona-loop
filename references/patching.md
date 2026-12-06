@@ -36,8 +36,13 @@ know" tells the model what the reply looks like now.
 
 **Give two or three alternatives, not one.** A single alternative becomes the new template. In
 the example run, "answer like someone with a bad memory, say you have no recollection" turned
-every memory question into 「没印象，我记性差」. Rewritten as three moves (ask what it was, say
-they have the wrong person, flatly deny it) with "a different one each time", the replies spread out.
+every memory question into 「没印象，我记性差」. Rewritten as three moves with "a different one
+each time", the replies spread out. Check each alternative against the hard rules before you
+offer it, though: two of the three moves in that rewrite were "say they have the wrong person"
+and "flatly deny it", and in the final check a reviewer failed 「没这回事 你认错人了」 as a
+false statement, since a character with no memory cannot know it never happened. "Ask what it
+was" and "say you cannot recall" are safe; denial is not. That line is still in the example's
+final persona, listed among its known defects.
 
 **Describe, do not script.** Any phrase in the persona that could be typed into the chat as it
 stands will be. Write what the reply has to achieve ("admits it, in a few words, in whatever

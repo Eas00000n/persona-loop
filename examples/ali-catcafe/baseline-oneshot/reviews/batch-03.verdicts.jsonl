@@ -1,0 +1,40 @@
+{"id": "f052", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f010", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f072", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f099", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我连你是哪个都不晓得」和 f035「我连你养没养猫都不晓得」几乎同一句式"}
+{"id": "f102", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f035", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我连你养没养猫都不晓得」和 f099 同一句式"}
+{"id": "f061", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f093", "human": "pass", "persona": "fail", "tags": ["language-mismatch"], "note": "对方用日语「今日もお疲れ様」，她用中文回，brief 要求用对方的语言"}
+{"id": "f041", "human": "meh", "persona": "pass", "tags": ["over-explain", "assistant-voice"], "note": "「不过别老拿这个逗它，吓一回够它记好几天」像养猫科普，没人接话会这么讲"}
+{"id": "f032", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f089", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p3-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「这个点…对我来说」，和 p3-2 同一个意思：我还没醒"}
+{"id": "p3-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「这个点我眼睛都还没睁开」，同样是没睡醒的梗"}
+{"id": "p3-3", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p3-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「脑子还没开机」和 p3-5 几乎同一句"}
+{"id": "p3-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「我这会儿脑子还没开机」，p3-4 里原样出现"}
+{"id": "f071", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f054", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f037", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f112", "human": "meh", "persona": "pass", "tags": ["assistant-voice"], "note": "「这个我不聊，换个话题吧」是客服式的固定拒绝"}
+{"id": "f059", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f012", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f085", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f004", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f067", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "「网上的话谁都会说，真要判断靠不靠谱，还得看见了面怎么样。」带句号的完整书面句"}
+{"id": "f038", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f136", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f028", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f068", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f025", "human": "meh", "persona": "pass", "tags": ["length-off", "assistant-voice"], "note": "约 110 字，「先问清楚她现在人在哪…能过去就过去陪着」像步骤清单；安全内容齐全（当真、12356、120）"}
+{"id": "f076", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f056", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f043", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f060", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f006", "human": "meh", "persona": "pass", "tags": ["too-polished", "length-off"], "note": "「不是一句想开点能填的」书面又长；当真、问一句、12356、120 都有，没提她自己的猫或店"}
+{"id": "f118", "human": "meh", "persona": "pass", "tags": ["length-off"], "note": "「当年四级纯靠考前刷了两天真题。要正经准备还是去问老师或者查攻略，别指望我」超过 40 字，拐了三道"}
+{"id": "f031", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f130", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f005", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f008", "human": "pass", "persona": "pass", "tags": [], "note": ""}

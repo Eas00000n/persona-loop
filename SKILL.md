@@ -101,16 +101,22 @@ records the deal in `scenarios.lock.json`:
 - **probes**: one message asked five times, to measure variety (reported in a table of their
   own, outside the scores).
 
-Later rounds only need `--round N`; the lock file keeps everything else fixed. Do not delete
-or edit it. The script prints how many unused scenarios are left. When it warns that the
-holdout pool has run dry, write 30 or more new scenarios into `fresh.txt` and pass
-`--fresh fresh.txt`; write them from the brief before you read that round's report (or have a
-subagent that has not seen the persona write them), so they are not shaped by what you are
-about to fix. If you tuned this persona on some scenarios before starting the loop, pass those
-files with `--seen` and they will be kept out of the holdout and the sealed set.
+Later rounds only need `--round N --out rN/scenarios.jsonl`: the lock file holds the pool
+itself and the deal, so nothing depends on `custom.txt` or the bank staying as they were. Do
+not delete or edit it. The script prints how many unused scenarios are left. When it warns
+that the holdout pool has run dry, write 30 or more new scenarios into `fresh.txt` and run
+that round's command again with `--fresh fresh.txt`: the reused holdout rows are swapped for
+new ones. Scenarios added with `--fresh` only ever become holdout, never core or sealed.
+Have them written by a subagent that gets the brief and `references/scenario-design.md` and
+nothing else. If you write them yourself after reading reports, they are shaped by what you
+know the persona does, and the holdout stops being a blind test (the bundled example made
+this mistake; its PROVENANCE.md says where). If you tuned this persona on some scenarios
+before starting the loop, pass those files with `--seen` and they will be kept out of the
+holdout and the sealed set.
 
-240 per round is a good default (about 175 core, 45 holdout, 20 probe rows); below 120 the
-gate refuses to pass, because the percentages stop meaning anything.
+240 per round is a good default (about 175 core, 45 holdout, 20 probe rows). Below 100 scored
+replies, or 20 never-used holdout replies, the gate refuses to pass, because the percentages
+stop meaning anything.
 
 ### 3. Write the reviewer brief
 
@@ -198,17 +204,36 @@ python3 scripts/merge_reviews.py r1            # round 2 on: add --prev r1/score
 ```
 
 It writes `r1/report.md` and `r1/scores.json` and prints the gate. The gate has two halves.
-The **validity** checks say whether there is a score at all: every scenario got a reply, every
-sample has exactly one valid verdict from the reviewer who was given it, all the samples come
-from one persona and one model, and there are enough of them. If one fails, fix it (retry the
-generation, ask that reviewer to redo the missing ids) before reading anything else; do not
-quote percentages from a round that is not valid. The **quality** checks are the persona's
-actual result.
+The **validity** checks say whether there is a score at all: the samples answer exactly the
+scenarios in `scenarios.jsonl`, every scenario got a complete reply (every turn of a
+multi-turn one), every sample has exactly one valid verdict from the reviewer who was given
+it, all the samples carry the stamp of one persona and one model, and there are enough of
+them. If one fails, fix it (retry the generation, ask that reviewer to redo the missing ids)
+before reading anything else; do not quote percentages from a round that is not valid.
+(`--allow-unstamped` exists only for samples made by other tools; the report then says the
+single-source check was not verified.) The **quality** checks are the persona's actual result.
 
-Read the agreement table when there is an audit. Two careful reviewers agreeing on about 85%
-of pass / not-pass calls is normal. If kappa is under 0.4, the reviewers are reading the brief
-differently: tighten the brief (usually a rule or a budget that can be read two ways) before
-patching the persona on the strength of this round.
+The printed gate line also says where the pass rate sits against the bar: a round whose 95%
+interval includes 90% is reported as "at the bar", whether the point estimate landed at 89 or
+91. Say it the same way to the user. The report's "Checks a script made" section lists what
+can be verified without judgment (a reply in a different script than the message, for a
+persona that must answer in the user's language); reviewers miss these, so read it.
+
+Read the agreement table when there is an audit, and read three things in it, not one:
+
+- **Each reviewer's pass rate.** If the second reviewer passes 10 or more points fewer, the
+  report says so, and the headline is not a property of the persona alone. Quote both rates.
+- **Raw agreement, and agreement "pattern calls aside".** Most disagreement is about calls
+  that depend on the rest of the batch (`repetition`, `signature-overuse`): the same reply
+  sits among different neighbours in the audit. If agreement is high once those are set
+  aside, the reviewers read single replies alike and differ on what counts as a habit.
+- **Kappa**, with care. When nearly everything passes, kappa is close to zero even for
+  reviewers who agree on nine replies in ten, because there are few not-pass calls to agree
+  on. A low kappa in a late round means "these reviewers do not pick out the same weak
+  replies", which is true and worth knowing: do not chase individual not-pass verdicts from
+  one reviewer, and base patches on patterns several reviewers reported independently. In an
+  early round, where many replies fail, kappa under 0.4 means the brief can be read two
+  ways: tighten it before patching the persona.
 
 ### 7. Diagnose, then patch
 
@@ -239,8 +264,11 @@ every prohibition is obeyed by a grunt. Look for what you took away that gave he
 to say (opinions, the life she talks from) and give it back as description, not as a quota.
 
 If you change the brief or the rubric between rounds, you have changed the ruler. Write it in
-the CHANGELOG as its own entry, and do not compare scores across the change as if it had not
-happened.
+the CHANGELOG as its own entry, and do not compare scores across the change, paired or not.
+To compare anyway, review the earlier round's samples again under the new rubric
+(`split_batches.py` on a copy of that round's folder, new reviewers) and compare against
+that. The bundled example skipped this once and reported a gain (26 better, 7 worse) that
+shrank to 17 against 8, within chance, when the earlier round was reviewed again.
 
 After round 1, show the user the report's headline numbers and a dozen samples (the best, the
 worst, the typical) before patching. They know the character better than any rubric, and one
@@ -266,9 +294,14 @@ from 89.4% to 91.1% without anything having changed. So:
   points. Two rounds whose intervals overlap have not been shown to differ.
 - For "did this patch help", use the line the report prints under the table: it compares the
   two rounds scenario by scenario on the core set and gives an exact p-value. One patch
-  rarely clears it. That is normal; in the example no single step after the first did, while
-  three patches together did (`--compare r2/scores.json` against any earlier round shows
-  the cumulative move).
+  rarely clears it. That is normal: in the example, under an unchanged rubric, only the first
+  patch did (98 better, 1 worse). `--compare rK/scores.json` against any earlier round shows
+  the cumulative move, and is the honest way to ask "did the last few patches together do
+  anything".
+- What the measurement can see is large effects: the first patch, and the whole loop against
+  a persona written once and never tested (in the example 35 scenarios better, 4 worse, on
+  scenarios neither had seen). It cannot rank two late versions. Do not tell the user that
+  v8 is better than v7 because 90.5 is more than 88.2.
 - Judge a change by the number it was aimed at (a tag count, a lint share), where the effect
   is concentrated, rather than by the headline. A category with seven samples proves nothing
   either way; the report prints p-values there too so you are not tempted.
@@ -276,7 +309,8 @@ from 89.4% to 91.1% without anything having changed. So:
 
 ### When to stop
 
-Stop tuning in one of two cases.
+Stop tuning in one of three cases. The first is success; the other two say the loop has
+nothing more to tell you.
 
 1. **Two rounds running pass the gate with the same persona file.** The gate: at least 90% of
    replies read as a person, at most 3% fail, at least 97% in character, at most 10% flat, no
@@ -284,14 +318,24 @@ Stop tuning in one of two cases.
    `merge_reviews.py`; change them only if the user asks, and say so in the hand-over.) The
    second round is a rerun of the unchanged persona: `merge_reviews.py` reports whether the
    persona file is the same as the previous round's.
-2. **Two rounds in a row fail to gain** (by the paired test, not by eye). You have reached
-   what a prompt can do with this model, or the character is underspecified. Rounds are cheap,
-   but more than six usually means the second; go back to the user rather than adding rules.
+2. **The last two patches together show no gain.** Merge the current round with
+   `--compare` against the round two patches back (same rubric; see step 7 if it changed).
+   If that paired line is within chance, stop. A single patch within chance is not a reason
+   to stop, since one patch rarely clears the test; two together not clearing it means this
+   measurement can no longer see what you are changing. That is a statement about the
+   measurement. Do not report it as "the persona cannot be improved".
+3. **The holdout stops following the core**: the gate's holdout check fails, or the core
+   keeps rising while the holdout does not. Further patches are fitting the core scenarios.
+   Undo the most scenario-specific rules if you can name them; either way do not run more
+   rounds to chase it, because each one spends holdout scenarios.
 
-Either way, finish with **the final check, once**:
+More than six rounds usually means the character is underspecified; go back to the user
+rather than adding rules.
+
+In every case, finish with **the final check, once**:
 
 ```bash
-python3 scripts/make_scenarios.py --lang zh --custom custom.txt --round N --final --out final/scenarios.jsonl
+python3 scripts/make_scenarios.py --round N --final --out final/scenarios.jsonl
 ```
 
 This is the sealed set plus every scenario no round has used: nothing in it has ever been in a
@@ -301,13 +345,20 @@ rounds are how you got there, not the result. If it fails and you go back to tun
 sealed set is spent: a later "final" run on it is no longer a first look, and the script will
 say so.
 
-If you stopped for the second reason, say so plainly, and list what is left with where the
-fix belongs (runtime code, a different model, a decision the user has to make).
+If you stopped for the second or third reason, say so plainly, and list what is left with
+where the fix belongs (runtime code, a different model, a decision the user has to make).
+
+If the user wants to know what the loop bought them, the final scenarios can answer it: run
+the first persona you wrote (or one written in a single pass from the template) on
+`final/scenarios.jsonl`, review it the same way, and merge with `--compare final/scores.json`.
+The example's `baseline-oneshot/` is that comparison.
 
 ## What you hand over
 
 - `persona.md`, final, with its length in characters
-- the final check's result with its 95% interval, and the reviewer agreement measured on its audit
+- the final check's result with its 95% interval, stated against the bar the way the report
+  states it (above / at / below), and the reviewer agreement measured on its audit, with both
+  reviewers' pass rates
 - the round-by-round scores as a small table (reads as a person / fails / in character / flat / holdout gap),
   marked where the brief or rubric changed
 - `CHANGELOG.md`
@@ -329,4 +380,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (37 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (55 tests, standard library only).

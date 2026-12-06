@@ -14,17 +14,20 @@ and the pool is dealt out once:
 Every part is a stratified draw from the same pool (same mix of categories, same share of
 character-specific scenarios), so a gap between core and holdout means something.
 
-The deal is written to a lock file (scenarios.lock.json, next to the round folders) and later
-rounds read it: the core and the sealed set never change, a holdout scenario is not handed out
-twice, and scenarios you add later can only become holdout. When the pool runs dry the script
-says so and marks what it had to reuse; add scenarios with --fresh rather than accept that.
+The deal is written to a lock file (scenarios.lock.json, next to the round folders) together
+with the text of every scenario, so later rounds need nothing but --round: the core and the
+sealed set never change, a holdout scenario is not handed out twice, and scenarios you add
+later (--fresh, or new lines in --custom) can only become holdout. When the pool runs dry the
+script says so and marks what it had to reuse; add scenarios with --fresh and run the same
+round again, and the reused ones are swapped for the new ones.
 
 Sources are plain text files: a line starting with "# " opens a category, every other
 non-empty line is one scenario, and " || " separates the turns of a multi-turn scenario.
 
   python3 make_scenarios.py --lang zh --custom work/custom.txt --round 1 --out work/r1/scenarios.jsonl
-  python3 make_scenarios.py --lang zh --custom work/custom.txt --round 2 --out work/r2/scenarios.jsonl
-  python3 make_scenarios.py --lang zh --custom work/custom.txt --round 5 --final --out work/final/scenarios.jsonl
+  python3 make_scenarios.py --round 2 --out work/r2/scenarios.jsonl
+  python3 make_scenarios.py --round 3 --fresh work/fresh.txt --out work/r3/scenarios.jsonl
+  python3 make_scenarios.py --round 5 --final --out work/final/scenarios.jsonl
 """
 import argparse
 import hashlib
@@ -35,7 +38,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BANKS = HERE.parent / "assets" / "scenarios"
-LOCK_VERSION = 2
+LOCK_VERSION = 3
 
 
 def read_txt(path):
@@ -93,7 +96,7 @@ def stratified_order(items, rng):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--lang", default="zh", help="built-in bank to use: zh or en (default zh)")
+    ap.add_argument("--lang", default="zh", help="built-in bank to use on the first run: zh or en (default zh)")
     ap.add_argument("--bank", action="append", default=[], help="extra bank file(s); replaces the built-in bank when given")
     ap.add_argument("--custom", action="append", default=[], help="scenarios written for this character (.txt or .jsonl)")
     ap.add_argument("--fresh", action="append", default=[], help="scenarios written after the loop started; they are used for holdout first")
@@ -111,7 +114,15 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
-    bank_files = a.bank or [BANKS / f"{a.lang}.txt"]
+    out = Path(a.out)
+    lock_path = Path(a.lock) if a.lock else out.resolve().parent.parent / "scenarios.lock.json"
+    lock = None
+    if lock_path.exists():
+        lock = json.loads(lock_path.read_text(encoding="utf-8"))
+        if lock.get("version") not in (2, LOCK_VERSION):
+            sys.exit(f"{lock_path} was written by a different version of this script")
+    # once the lock holds the scenarios themselves, the built-in bank is only read when asked for
+    bank_files = a.bank or ([] if lock and lock.get("pool") else [BANKS / f"{a.lang}.txt"])
     pool, probes_custom, probes_bank = {}, [], []
 
     def load(files, src):
@@ -134,19 +145,29 @@ def main():
         for _, turns in read_any(f):
             seen.add(key_of(turns))
 
-    out = Path(a.out)
-    lock_path = Path(a.lock) if a.lock else out.resolve().parent.parent / "scenarios.lock.json"
-    if lock_path.exists():
-        lock = json.loads(lock_path.read_text(encoding="utf-8"))
-        if lock.get("version") != LOCK_VERSION:
-            sys.exit(f"{lock_path} was written by a different version of this script")
+    if lock:
+        if lock.get("pool"):
+            late = [k for k in pool if k not in lock["pool"]]
+            for k in late:  # anything that arrives after the deal can only ever be holdout
+                pool[k]["src"] = "fresh"
+            if late and not a.fresh:
+                print(f"note: {len(late)} scenario(s) are new since the first round; they are treated like --fresh "
+                      f"(holdout only, never core)", file=sys.stderr)
+            for k, it in lock["pool"].items():
+                pool[k] = dict(it, key=k)
+            seen |= set(lock.get("seen", []))
+        else:  # a version 2 lock has only keys: it needs the same source files once more, then carries them itself
+            if not pool:
+                sys.exit(f"{lock_path} is from an older version and does not hold the scenarios: run once more with the "
+                         f"same --lang/--bank/--custom/--seen as before")
     else:
         rng = random.Random(a.seed)
         n_probe_rows = min(a.probes, len(probes_custom) + len(probes_bank)) * a.probe_times
         n_rest = max(a.n - n_probe_rows, 0)
         n_hold = int(round(n_rest * a.holdout))
         n_core = n_rest - n_hold
-        unseen = stratified_order([it for it in pool.values() if it["key"] not in seen], rng)
+        # --fresh scenarios are for the holdout alone, even on the first run
+        unseen = stratified_order([it for it in pool.values() if it["key"] not in seen and it["src"] != "fresh"], rng)
         n_sealed = int(round(len(unseen) * a.sealed))
         sealed, free = unseen[:n_sealed], unseen[n_sealed:]
         # scenarios that earlier rounds already showed can only be core; fill the rest of the core from the free ones,
@@ -194,11 +215,25 @@ def main():
         summary = f"final check: {len(final)} scenarios never used in tuning ({len(lock['sealed'])} sealed + {len(rest)} unused)"
     else:
         rk = str(a.round)
+        def candidates(taken=()):
+            return [it for k, it in pool.items() if k not in sealed_keys and k not in core_keys and k not in used
+                    and k not in seen and k not in taken]
+
         if rk in lock["rounds"]:
             hold_keys = [k for k in lock["rounds"][rk] if k in pool]  # same round asked again: same set
+            stale = [k for k in hold_keys if used.get(k, a.round) < a.round]
+            rng = random.Random(lock["seed"] * 1000 + a.round + 500)
+            spare = stratified_order([it for it in candidates(hold_keys) if it["src"] == "fresh"], rng) + \
+                stratified_order([it for it in candidates(hold_keys) if it["src"] != "fresh"], rng)
+            if stale and spare:  # this round had to reuse old scenarios, and new ones have arrived since: swap them in
+                swap = dict(zip(stale, (it["key"] for it in spare)))
+                hold_keys = [swap.get(k, k) for k in hold_keys]
+                lock["rounds"][rk] = hold_keys
+                print(f"note: replaced {len(swap)} reused holdout scenario(s) of round {a.round} with unused ones. "
+                      f"Generate this round's samples again (gen_samples.py notices the changed scenarios).", file=sys.stderr)
         else:
             rng = random.Random(lock["seed"] * 1000 + a.round)
-            cand = [it for k, it in pool.items() if k not in sealed_keys and k not in core_keys and k not in used and k not in seen]
+            cand = candidates()
             fresh = stratified_order([it for it in cand if it["src"] == "fresh"], rng)
             other = stratified_order([it for it in cand if it["src"] != "fresh"], rng)
             hold = (fresh + other)[: lock["n_holdout"]]
@@ -233,6 +268,9 @@ def main():
     with out.open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    lock["version"] = LOCK_VERSION
+    lock["pool"] = {k: {"src": it["src"], "cat": it["cat"], "turns": it["turns"]} for k, it in pool.items()}
+    lock["seen"] = sorted(seen)
     lock_path.write_text(json.dumps(lock, ensure_ascii=False, indent=1), encoding="utf-8")
     cats = {}
     for r in rows:

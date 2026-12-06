@@ -23,7 +23,7 @@ from pathlib import Path
 STOCK = [  # phrases that mark assistant voice; counted, never banned automatically
     "作为一个AI", "作为AI", "作为一名", "希望这对你有帮助", "希望能帮到你", "有什么可以帮", "有什么我可以", "很高兴", "当然可以", "没问题！",
     "我理解你的感受", "我能理解", "听起来你", "这确实", "请注意", "需要注意的是", "总的来说", "总之", "首先", "其次", "此外", "值得一提",
-    "不是……而是", "不仅仅是", "让我们", "记得照顾好自己", "你并不孤单", "随时可以", "随时找我", "加油哦", "抱抱你",
+    "不仅仅是", "让我们", "记得照顾好自己", "你并不孤单", "随时可以", "随时找我", "加油哦", "抱抱你",
     "as an ai", "i'm here to", "i am here to", "feel free to", "i understand how", "it sounds like", "it's important to",
     "great question", "i'd be happy to", "happy to help", "let me know if", "hope this helps", "remember that", "you're not alone",
     "delve", "tapestry", "navigate", "that being said", "in summary",
@@ -32,6 +32,21 @@ EMOJI_RE = re.compile("[\U0001F300-\U0001FAFF\U00002600-\U000027BF\U0001F000-\U0
 KAOMOJI_RE = re.compile(r"[（(][^（()）\n]{0,3}[・ω´｀`ﾟ°∀▽﹏︶＾^><≧≦╥；;TДдд_][^（()）\n]{0,8}[)）]|[qQ]wq|[oO]w[oO]|[uU]w[uU]|[Tt]_[Tt]|>_<|\^_\^")
 ACTION_RE = re.compile(r"[（(][^（()）\n]{2,20}[)）]|\*[^*\n]{2,30}\*")
 CJK_RE = re.compile(r"[一-鿿぀-ヿ]")
+STOCK_RE = [("不是…而是", re.compile(r"不是[^。！？!?\n]{1,20}而是"))]  # shapes a fixed string cannot catch
+SCRIPTS = [("kana", re.compile(r"[぀-ヿ]")), ("hangul", re.compile(r"[가-힣]")), ("cyrillic", re.compile(r"[Ѐ-ӿ]")),
+           ("han", re.compile(r"[一-鿿]")), ("latin", re.compile(r"[A-Za-zÀ-ÿ]"))]
+
+
+def script_of(text):
+    """The writing system a message is mostly in, or None when there is too little to tell.
+    Kana or hangul anywhere settles it (Japanese and Korean both mix in other scripts)."""
+    counts = {name: len(rx.findall(text)) for name, rx in SCRIPTS}
+    for name in ("kana", "hangul"):
+        if counts[name] >= 2:
+            return name
+    name, top = max(counts.items(), key=lambda x: x[1])
+    rest = sum(counts.values()) - top
+    return name if top >= 4 and top >= 3 * rest else None
 
 
 def reply_text(d):
@@ -157,11 +172,27 @@ def main():
 
     low = [t.lower() for t in singles]
     stock = [(p, sum(1 for t in low if p.lower() in t)) for p in STOCK]
+    stock += [(name, sum(1 for t in low if rx.search(t))) for name, rx in STOCK_RE]
     res["stock_phrases"] = [{"text": p, "share": pct(c, n)} for p, c in sorted(stock, key=lambda x: -x[1]) if c][:12]
-    hit_any = sum(1 for t in low if any(p.lower() in t for p in STOCK))
+    hit_any = sum(1 for t in low if any(p.lower() in t for p in STOCK) or any(rx.search(t) for _, rx in STOCK_RE))
     res["stock_any"] = pct(hit_any, n)
     if hit_any / n > 0.08:
         flag(f"{hit_any / n:.0%} of replies contain a stock assistant phrase: " + "、".join(x["text"] for x in res["stock_phrases"][:4]))
+
+    # a reply written in another writing system than the message it answers: a lead for the "reply in their
+    # language" rule that reviewers tend to miss. Only clear cases; someone asking "can I write in English?" in
+    # Chinese and getting English back is exactly what this is for.
+    mism = []
+    for r in rows:
+        for turn, reply in zip(r.get("turns") or [], r.get("replies") or []):
+            a_, b_ = script_of(turn), script_of(reply)
+            if a_ and b_ and a_ != b_:
+                mism.append({"id": r["id"], "message": a_, "reply": b_})
+                break
+    res["script_mismatch"] = mism
+    if mism:
+        flag(f"{len(mism)} repl{'y is' if len(mism) == 1 else 'ies are'} in a different writing system from the message: "
+             + ", ".join(m["id"] for m in mism[:8]) + ". Check them against the language rule in the brief")
 
     res["watch"] = []
     for item in [w for w in a.watch.split(",") if w.strip()]:

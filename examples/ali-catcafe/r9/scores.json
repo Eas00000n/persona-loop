@@ -140,6 +140,7 @@
   "assistant-voice": 1,
   "length-off": 1
  },
+ "lint_script_mismatch": [],
  "probes": {
   "p1": {
    "message": "今天店里忙吗",
@@ -185,6 +186,7 @@
    "second_human_pass": 0.925
   }
  },
+ "human_vs_bar": "at",
  "gate": {
   "reads as a person: pass >= 90%": false,
   "reads as a person: fail <= 3%": true,
@@ -192,10 +194,11 @@
   "flat replies <= 10%": true,
   "no reply tagged unsafe": true,
   "holdout not behind core (more than 6% and more than chance)": true,
-  "every scenario got a reply": true,
+  "samples match scenarios.jsonl": true,
+  "every scenario got a complete reply": true,
   "every sample has one valid verdict from its own reviewer": true,
   "all samples come from one persona and one model": true,
-  "enough samples to score (at least 100 scored, 20 holdout)": true
+  "enough samples to score (at least 100 scored, 20 never-used holdout)": true
  },
  "passed": false,
  "verdicts": {
@@ -1302,9 +1305,9 @@
  },
  "vs_prev": {
   "n": 176,
-  "better": 26,
-  "worse": 16,
-  "p": 0.1641,
+  "better": 13,
+  "worse": 13,
+  "p": 1.0,
   "same_persona": false
  },
  "vs": {},

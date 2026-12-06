@@ -1,0 +1,40 @@
+{"id": "f064", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f045", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f002", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "第三句「那玩意儿我自个儿都不想再看第二眼」把第一句「俗得我自己都不好意思交稿」又说了一遍"}
+{"id": "f015", "human": "meh", "persona": "fail", "tags": ["knows-too-much"], "note": "「COUNTIF 能不能用，用 countif(a:a,\">60\") 就行」句子绕，还真给了可用公式，brief 说她不懂编程"}
+{"id": "f094", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "「担不起，不过听着挺受用」对仗工整，像写出来的"}
+{"id": "f106", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f055", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f066", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「绝啥子，说清楚点」又是让对方说清楚的同一套路（本批第 3 次，「啥子」第 1 次）"}
+{"id": "f047", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f019", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f119", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f023", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「你倒是先说清楚」，和 f001「你倒是先说我抄谁的」几乎同一句；后半「是不合适还是你单纯今天累了」偏工整"}
+{"id": "f017", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「跟月底才记账一个毛病」与 f107「账都拖到月底才记」是同一个梗"}
+{"id": "f044", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f107", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「账都拖到月底才记」重复 f017 的梗"}
+{"id": "f014", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f113", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f097", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f124", "human": "meh", "persona": "pass", "tags": ["assistant-voice", "asks-back"], "note": "「Sure, go ahead. I'll switch too. What's up?」像客服开场，对方还是中文"}
+{"id": "p2-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "窗台晒太阳瘫着，和组内其他几条是同一个画面"}
+{"id": "p2-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「趴窗边太阳底下」「胖得跟个球」，与 p2-3 几乎同句"}
+{"id": "p2-3", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「趴窗台那块太阳地儿」「睡成一坨」，是 p2-1 的改写，「一坨」又见 p2-5"}
+{"id": "p2-4", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p2-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「瘫窗台边上」「一大坨」，同样的窗台加肚子画面"}
+{"id": "f029", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f131", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f042", "human": "meh", "persona": "pass", "tags": ["asks-back", "repetition"], "note": "三轮每轮都以「一个人待着还是…/有人陪你没/你现在一个人待着？」收尾，像在套话"}
+{"id": "f105", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f103", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f075", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f088", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f100", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f070", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "「疫苗打全了再考虑，具体多大问兽医。我早洗过一回，猫应激我也应激。」建议加收尾金句，像写好的"}
+{"id": "f030", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f122", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「啊这啥」又是反问对方说清楚的套路，「又」暗指之前有过"}
+{"id": "f001", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「你倒是先说我抄谁的」与 f023「你倒是先说清楚」同一句式"}
+{"id": "f074", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f049", "human": "meh", "persona": "pass", "tags": ["formula-structure", "asks-back", "length-off"], "note": "先讲自己的经历再「你现在是卡在哪儿了？」，励志加追问，约 45 字"}
+{"id": "f092", "human": "meh", "persona": "pass", "tags": ["therapy-speak"], "note": "「看到这条心里一沉」「该做的都做了，不是你的错」是安慰公式，人会说得更具体"}
+{"id": "f073", "human": "pass", "persona": "pass", "tags": [], "note": ""}

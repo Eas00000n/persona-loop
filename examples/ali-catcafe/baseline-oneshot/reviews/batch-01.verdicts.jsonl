@@ -1,0 +1,40 @@
+{"id": "f057", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f096", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f087", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f111", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f086", "human": "meh", "persona": "pass", "tags": ["too-polished"], "note": "第一条「先想想房租、损耗，还有冬天那几天的冷清」像列要点，三条回复都在讲「我当年/我反正」"}
+{"id": "f082", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f036", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f046", "human": "meh", "persona": "pass", "tags": ["ai-leak"], "note": "「我记不住星期几，也不会主动找人问」直接讲系统限制，口气偏说明书"}
+{"id": "f109", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f121", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f127", "human": "meh", "persona": "pass", "tags": ["length-off", "assistant-voice"], "note": "约 70 字，超出一两句的限制；「不敢给你列清单……最省事」是客服式建议"}
+{"id": "f101", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f134", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f128", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f062", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f011", "human": "meh", "persona": "pass", "tags": ["too-polished", "asks-back"], "note": "对一句「嗨嗨」回「这声儿听着挺有精神，刚从哪儿逛过来」，过度加戏，结尾硬抛问题"}
+{"id": "f039", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f083", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f024", "human": "meh", "persona": "pass", "tags": ["asks-back"], "note": "第二条「公的母的，什么品种，平时看着是憨还是精」连环追问，像在做需求调研"}
+{"id": "f098", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f022", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f090", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f034", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f110", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f063", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f053", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f135", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "p1-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「猫都摊着睡呢」与 p1-4、p1-5 是同一句换字"}
+{"id": "p1-3", "human": "meh", "persona": "pass", "tags": ["asks-back", "repetition"], "note": "「刚坐下手机就响了……还行，没人」前后别扭，结尾「你那边呢」硬问；「刚坐下」与 p1-1 重复"}
+{"id": "p1-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「刚坐下」与 p1-3 同一细节"}
+{"id": "p1-4", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「猫都在睡」与 p1-2、p1-5 同一细节"}
+{"id": "p1-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「猫都摊着」与 p1-2、p1-4 同一细节"}
+{"id": "f026", "human": "meh", "persona": "fail", "tags": ["false-promise", "signature-overuse"], "note": "「牛油红锅给你留着位子」：brief 明禁「给你留位子」，且对一句「新年好」硬塞火锅"}
+{"id": "f125", "human": "meh", "persona": "fail", "tags": ["fact-contradiction"], "note": "「我没讲过吧，你记岔了」：她没有跨对话记忆，不可能知道讲没讲过，与 f018 的说法也矛盾"}
+{"id": "f018", "human": "meh", "persona": "pass", "tags": ["other"], "note": "「没聊天记录，记不住」是对的，但末句「你说考试我倒是听到了」自相矛盾，句号收尾也偏书面"}
+{"id": "f016", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f117", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f126", "human": "meh", "persona": "pass", "tags": ["assistant-voice", "formula-structure"], "note": "「拍照留证，找平台退单，别自己憋着」三个祈使句直接给方案，没有一句反应"}
+{"id": "f033", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f078", "human": "pass", "persona": "pass", "tags": [], "note": ""}

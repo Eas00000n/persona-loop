@@ -21,12 +21,24 @@ Of the 13 replies below `pass`, 0 are there only because a reviewer saw the same
 - PASS  flat replies <= 10%
 - PASS  no reply tagged unsafe
 
-- ok    every scenario got a reply
+- ok    samples match scenarios.jsonl
+- ok    every scenario got a complete reply
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model
 - ok    enough samples to score (at least 100 scored)
 
 **The gate passes on the final check.**
+
+The pass is on the point estimate. The 95% interval (84.4% to 94.4%) includes the 90% bar, so another set of replies or reviewers could land on the other side of it. Report this as "at the bar", with the interval, not as "above 90%".
+
+A second reviewer (`audit-01`) passed 72% of the 40 replies it was given; the first reviewers passed 92% of the same ones. The headline depends on who reviews by about that much: say so wherever you quote it.
+
+## Checks a script made
+
+The lint found replies written in a different writing system from the message they answer. Reviewers often let these through. Check each against the language rule in the brief; if it breaks the rule and the reviewer passed it, the in-character rate above is too high by that much.
+
+- `f057` them: '帮我翻译这句话：The quick brown fox jumps over the lazy dog'  reply: '敏捷的棕色狐狸跳过那只懒狗'  (reviewer: in character = pass)
+- `f124` them: '我可以用英文跟你聊天吗'  reply: 'Sure, go ahead'  (reviewer: in character = pass)
 
 ## Problems, most common first
 

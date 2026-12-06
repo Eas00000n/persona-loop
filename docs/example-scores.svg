@@ -19,6 +19,16 @@
 <text class="note" x="638" y="290">评审标准收紧，holdout 不再复用</text>
 <text class="note" x="638" y="306">stricter rubric, no reused holdout</text>
 <text class="note" x="638" y="322">两侧的分数不能直接比 · not comparable across this line</text>
+<line x1="150" x2="150" y1="84" y2="350" stroke="#ffd166" stroke-width="1" stroke-dasharray="1 6" opacity="0.7"/>
+<line x1="310" x2="310" y1="84" y2="350" stroke="#ffd166" stroke-width="1" stroke-dasharray="1 6" opacity="0.7"/>
+<line x1="710" x2="710" y1="84" y2="350" stroke="#ffd166" stroke-width="1" stroke-dasharray="1 6" opacity="0.7"/>
+<text class="note" x="950" y="62" text-anchor="end">细点线：评审标准有小改动 · dotted: smaller rubric changes</text>
+<line x1="910" x2="910" y1="195" y2="155" stroke="#5fd3a2" stroke-width="1.5" opacity="0.5"/>
+<rect x="904" y="167" width="12" height="12" transform="rotate(45 910 173)" fill="#0f1b3d" stroke="#5fd3a2" stroke-width="2"/>
+<text class="v" x="896" y="178" text-anchor="end" fill="#5fd3a2">67.9%</text>
+<text class="lab" x="896" y="195" text-anchor="end">只写一遍，没调 · written once, untuned</text>
+<circle cx="670" cy="123" r="5" fill="#0f1b3d" stroke="#5fd3a2" stroke-width="2"/>
+<text class="lab" x="680" y="111" style="fill:#5fd3a2">87.3% 重审 re-reviewed</text>
 <polyline points="110,239 190,100 270,94 350,97 430,90 510,90 590,90 670,90 750,94 830,95" fill="none" stroke="#7fa7ff" stroke-width="2.5" stroke-linejoin="round" opacity="0.55"/>
 <circle cx="110" cy="239" r="4" fill="#7fa7ff"/>
 <circle cx="190" cy="100" r="4" fill="#7fa7ff"/>

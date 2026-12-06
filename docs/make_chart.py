@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
 """Draw docs/example-scores.svg from the example's scores.json files.
 
-  python3 docs/make_chart.py examples/ali-catcafe docs/example-scores.svg v0,v1,v2,v3,v4,v5,v4,v6,v7,v8,v8 --break 7
+  python3 docs/make_chart.py examples/ali-catcafe docs/example-scores.svg v0,v1,v2,v3,v4,v5,v4,v6,v7,v8,v8 --break 7 --minor 1,3,8
 
 Every number in the chart is read from the round folders; nothing is typed in by hand.
 --break N draws a divider after round N (where the rubric and the scenario protocol changed).
+--minor 1,3,8 draws a thin line after each of those rounds (smaller rubric changes).
+Folders that are not r<number> (r8-rereview) are not plotted as rounds; baseline-oneshot is drawn
+as a hollow marker under the final check.
 """
 import argparse
 import json
@@ -15,15 +18,19 @@ ap.add_argument("example")
 ap.add_argument("out")
 ap.add_argument("labels", help="persona version of each round, comma separated")
 ap.add_argument("--break", dest="brk", type=int, default=0)
+ap.add_argument("--minor", default="", help="rounds after which the rubric changed in a smaller way, comma separated")
 a = ap.parse_args()
 
 ex = Path(a.example)
 labels = a.labels.split(",")
-rounds = sorted(ex.glob("r*/scores.json"), key=lambda p: int(p.parent.name[1:]))
+rounds = sorted((p for p in ex.glob("r*/scores.json") if p.parent.name[1:].isdigit()), key=lambda p: int(p.parent.name[1:]))
 S = [json.loads(p.read_text(encoding="utf-8")) for p in rounds]
 final = json.loads((ex / "final" / "scores.json").read_text(encoding="utf-8")) if (ex / "final" / "scores.json").exists() else None
 second = ex / "final-second-review" / "scores.json"  # the same replies judged again by other reviewers
 second = json.loads(second.read_text(encoding="utf-8")) if final and second.exists() else None
+base = ex / "baseline-oneshot" / "scores.json"  # a persona written once and never tuned, on the final scenarios
+base = json.loads(base.read_text(encoding="utf-8")) if final and base.exists() else None
+minor = [int(x) for x in a.minor.split(",") if x.strip()]
 pts = S + ([final] if final else [])
 n = len(pts)
 
@@ -50,6 +57,26 @@ if a.brk and a.brk < len(S):
     o.append(f'<text class="note" x="{xb + 8:.0f}" y="{y0 - 60}">评审标准收紧，holdout 不再复用</text>')
     o.append(f'<text class="note" x="{xb + 8:.0f}" y="{y0 - 44}">stricter rubric, no reused holdout</text>')
     o.append(f'<text class="note" x="{xb + 8:.0f}" y="{y0 - 28}">两侧的分数不能直接比 · not comparable across this line</text>')
+for m in minor:
+    if 0 < m < len(S):
+        xm = (X(m - 1) + X(m)) / 2
+        o.append(f'<line x1="{xm:.0f}" x2="{xm:.0f}" y1="{y1 - 6}" y2="{y0}" stroke="{GOLD}" stroke-width="1" stroke-dasharray="1 6" opacity="0.7"/>')
+if minor:
+    o.append(f'<text class="note" x="{x1}" y="62" text-anchor="end">细点线：评审标准有小改动 · dotted: smaller rubric changes</text>')
+if base:
+    xb2, yb2 = X(n - 1), Y(base["human_pass"])
+    ci = base.get("human_pass_ci")
+    if ci:
+        o.append(f'<line x1="{xb2:.0f}" x2="{xb2:.0f}" y1="{Y(ci[0]):.0f}" y2="{Y(ci[1]):.0f}" stroke="{GREEN}" stroke-width="1.5" opacity="0.5"/>')
+    o.append(f'<rect x="{xb2 - 6:.0f}" y="{yb2 - 6:.0f}" width="12" height="12" transform="rotate(45 {xb2:.0f} {yb2:.0f})" fill="#0f1b3d" stroke="{GREEN}" stroke-width="2"/>')
+    o.append(f'<text class="v" x="{xb2 - 14:.0f}" y="{yb2 + 5:.0f}" text-anchor="end" fill="{GREEN}">{base["human_pass"] * 100:.1f}%</text>')
+    o.append(f'<text class="lab" x="{xb2 - 14:.0f}" y="{yb2 + 22:.0f}" text-anchor="end">只写一遍，没调 · written once, untuned</text>')
+for rr in sorted(ex.glob("r*-rereview/scores.json")):  # a round's replies reviewed again under the later rubric
+    k = int(rr.parent.name[1:].split("-")[0]) - 1
+    if 0 <= k < len(S):
+        v = json.loads(rr.read_text(encoding="utf-8"))["human_pass"]
+        o.append(f'<circle cx="{X(k):.0f}" cy="{Y(v):.0f}" r="5" fill="#0f1b3d" stroke="{GREEN}" stroke-width="2"/>')
+        o.append(f'<text class="lab" x="{X(k) + 10:.0f}" y="{min(Y(v) - 6, Y(.9) - 5):.0f}" style="fill:{GREEN}">{v * 100:.1f}% 重审 re-reviewed</text>')
 
 for key, col in (("persona_pass", BLUE), ("human_pass", GREEN)):
     line = " ".join(f"{X(i):.0f},{Y(s[key]):.0f}" for i, s in enumerate(S))

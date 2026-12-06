@@ -1,8 +1,8 @@
 # 示例：阿栗（猫咖店主）
 
-用 persona-loop 给一个虚构角色调人设的完整记录：十轮，加一次最终验收。回复由 DeepSeek 生成，reviewer 是互相独立的 Claude Sonnet agent（复审里有两次是 GPT-6.2），整个流程由 Claude Code 按 [SKILL.md](../../SKILL.md) 执行。**没有真人参与评审。**
+用 persona-loop 给一个虚构角色调人设的完整记录：十轮，一次最终验收，加一个「只写一遍、不调」的对照。回复由 DeepSeek 生成，reviewer 是互相独立的 Claude Sonnet agent（复审里有两次是 GPT-6.2），整个流程由 Claude Code 按 [SKILL.md](../../SKILL.md) 执行。**没有真人参与评审。**
 
-A complete run of the skill on a fictional character: ten rounds and one final check. Files are in Chinese. No human judged any reply; every score here is a model reviewer's.
+A complete run of the skill on a fictional character: ten rounds, one final check, and a baseline persona written once and never tuned. Files are in Chinese. No human judged any reply; every score here is a model reviewer's.
 
 ## 结果
 
@@ -15,7 +15,18 @@ A complete run of the skill on a fictional character: ten rounds and one final c
 | 符合人设 | 99.3% | 97.8% |
 | 过不过 90% 的线 | 过 | 没过 |
 
-同一版人设在上一轮的 44 条新场景上只有 75.0%。把 v8 答过的所有没见过的场景合起来：**181 条里 157 条，86.7%，区间 81.0%–90.9%**。老实的说法是：在 90% 这条线附近，没有稳过；和四行初版的 0.6% 比，是另一个东西。
+同一版人设在上一轮的 44 条新场景上只有 75.0%。把 v8 答过的所有没见过的场景合起来：**181 条里 157 条，86.7%，区间 81.0%–90.9%**。老实的说法是：在 90% 这条线附近，没有稳过。
+
+它比什么好，有两个参照：
+
+| 同样 137 条没见过的场景 | 读起来像人 | 符合人设 |
+|---|---|---|
+| 只写一遍、不调的人设（[baseline-oneshot](baseline-oneshot/report.md)：一个新 agent 照着写作指南和模板一次写成） | 67.9%（59.7–75.1） | 95.6% |
+| v8 | 90.5% / 88.3% | 99.3% / 97.8% |
+
+逐条比，v8 好 35 条、差 4 条（p < 0.001）。四行初版 v0 在第 1 轮是 0.6%（那一轮的场景不同，只能当量级看）。
+
+reviewer 之间的一致程度：两组完整评审在 137 条里 126 条判得一样（92%，kappa 0.58）。另抽 40 条给两个单独的复审，和第一组的一致率是 70%（Sonnet）和 78%（GPT-6.2），kappa 只有 0.03 和 0.08：第一组给过 37 条，他们给过 29 和 32 条，挑出来的「不够像人」的回复基本不是同一批。去掉「整批重复」这类判定，一致率是 80% 和 89%。所以这里的百分比是「这组 reviewer 的读法」，换一组会差几分到十几分。
 
 ## 十轮
 
@@ -29,16 +40,20 @@ A complete run of the skill on a fictional character: ten rounds and one final c
 | 6 | [v5](versions/persona-v5.md)（撤回） | 80.6%（74.2–85.7） | 0.6% | 100% | 10.4 |
 | 7 | [v4](versions/persona-v4.md) | 91.1%（86.0–94.5） | 0% | 100% | -4.1 |
 | | *换了评审标准和场景方案，上下不能直接比* | | | | |
-| 8 | [v6](versions/persona-v6.md) | 83.2%（77.7–87.5） | 0% | 100% | 1.7 |
+| 8 | [v6](versions/persona-v6.md)（当时的标准） | 83.2%（77.7–87.5） | 0% | 100% | 1.7 |
+| 8 重审 | [v6](versions/persona-v6.md)（第 9 轮起的标准） | 87.3%（82.2–91.0） | 0% | 99.5% | 9.7 |
 | 9 | [v7](versions/persona-v7.md) | 88.2%（83.2–91.8） | 0% | 98.6% | 5.1 |
 | 10 | [v8](versions/persona-v8.md) | 90.5%（85.8–93.7） | 0% | 98.2% | **19.3** |
 | 验收 | [v8](versions/persona-v8.md) | 90.5%（84.4–94.4）/ 88.3%（81.9–92.7） | 0% | 99.3% / 97.8% | 没有 core |
+| 对照 | [只写一遍](baseline-oneshot/persona.md) | 67.9%（59.7–75.1） | 0% | 95.6% | 没有 core |
 
-读这张表要知道的三件事：
+读这张表要知道的五件事：
 
 1. **第 1–7 轮的 holdout 不干净。** 它是从同一个小池子里反复抽的，第 2 到第 7 轮的 36 条里分别有 6、15、24、26、31、29 条是之前出现过的。所以第 7 轮的 91.1% 是在调过的题上测的。第 8 轮起每轮 44 条 holdout 都是全新的，用过就作废。
 2. **第 8 轮起尺子变严了。** 危机消息的标准写明了，新增了 `flat`（换谁都能这么回）这个扣分项。第 7 轮和第 8 轮之间的 8 分差距，分不清多少是尺子、多少是场景。
 3. **第 10 轮是过拟合的一轮。** 调过的 176 条 core 上 94.3%，新抽的 44 条上 75.0%，差 19.3 分（偶然概率不到千分之一）。所以在这里停手，做最终验收。
+4. **第 8 到第 10 轮，测不出人设在变好。** 第 9 轮起「重复」的判法又变了一次，所以第 8 轮的回复按新标准重审了一遍（87.3%）。同一把尺子下逐条配对：v6 → v7 是 13 好 13 差，v6 → v8 是 17 好 8 差（p = 0.11）。87.3 → 88.2 → 90.5 这三个数的差别在偶然范围之内。瞄准的具体数字里，v8 的那一项在样本里数得出来（带「看店」的回复 6 条 → 1 条）；v7 瞄准的反问和重复，在同一把尺子下没有动（3 → 2，8 → 8），当时记的「生效」是拿旧标准下的数比出来的。v7 本该撤回，没有撤，见 CHANGELOG。
+5. **整张表里远超偶然的差别只有两处：** v0 → v1（98 条变好、1 条变差），和 v8 对「只写一遍」的对照（35 对 4）。中间每一步的去留靠的是它瞄准的那个具体数字，这比总分灵敏；但第 9 轮说明尺子一变，连这个也会看错。
 
 分数只算 core 和 holdout；每轮另有 20 条探针（同一句话问五遍）单独成表。
 
@@ -49,6 +64,7 @@ A complete run of the skill on a fictional character: ten rounds and one final c
 - [r1/report.md](r1/report.md)：四行初版人设的体检报告。
 - [r10/report.md](r10/report.md)：过拟合在报告里长什么样。
 - [final/report.md](final/report.md) 和 [final-second-review/report.md](final-second-review/report.md)：最终验收，两组 reviewer。
+- [baseline-oneshot/report.md](baseline-oneshot/report.md)：对照组，只写一遍的人设在同样的场景上。
 - [persona.md](persona.md)：定稿（v8，约 2,400 字）。
 - [brief.md](brief.md)：reviewer 知道的全部信息。他们看不到人设本身。
 
@@ -58,8 +74,9 @@ A complete run of the skill on a fictional character: ten rounds and one final c
 persona.md              定稿（= versions/persona-v8.md）
 brief.md                给 reviewer 的角色说明：她是谁、哪些事实和规则必须成立、招牌元素的预算
 custom.txt              为这个角色写的场景（前七轮用）
-custom-2.txt            第 8 轮前新写的 56 条，前七轮从没用过
-scenarios.lock.json     第 8 轮起：哪条场景是 core、哪条封存、哪一轮用掉了哪些 holdout
+custom-2.txt            第 8 轮前新写的 56 条，前七轮从没用过（谁写的、有什么问题，见 PROVENANCE.md）
+scenarios.lock.json     第 8 轮起：场景池全文，哪条是 core、哪条封存、哪一轮用掉了哪些 holdout
+remerge.sh              从样本和判词把所有 report.md、scores.json 重算一遍
 CHANGELOG.md            改动记录
 PROVENANCE.md           这些文件是怎么来的
 versions/               每一版人设
@@ -76,11 +93,13 @@ r1/ … r10/
   scores.json           分数
 final/                  最终验收：137 条没见过的场景 + 20 条探针，格式同上
 final-second-review/    同样的回复，重新分批，换一组 reviewer 再审一遍
+r8-rereview/            第 8 轮的回复按第 9 轮起的评审标准重审（和第 9、10 轮同一把尺子）
+baseline-oneshot/       对照：只写一遍的人设（persona.md）答验收的同一批场景
 ```
 
 第 1–7 轮每轮 200 条（144 core + 36 holdout + 20 探针），5 个 reviewer；第 1 轮是用早期的 `split_batches.py` 切的，所以有 6 个批次（最后一批只有 4 条）。第 8–10 轮每轮 240 条（176 + 44 + 20），6 个 reviewer 加 1 个复审。
 
-第 1–7 轮的判词和样本没有动过；它们的 `report.md` 和 `scores.json` 是用现在的 `merge_reviews.py` 重新合并的（多了区间和配对检验，分数本身没变），第 1、2 轮更早还按「探针单独计分」的口径重算过一次。
+第 1–7 轮的判词和样本没有动过；它们的 `report.md` 和 `scores.json` 是用现在的 `merge_reviews.py` 重新合并的（多了区间和配对检验，分数本身没变；这七轮的样本没有人设哈希，合并时要加 `--allow-unstamped`，报告里会标「NOT VERIFIED」），第 1、2 轮更早还按「探针单独计分」的口径重算过一次。
 
 ## 定稿的回复长什么样
 

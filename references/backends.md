@@ -78,6 +78,9 @@ is untested.
 
 ## Cost
 
-One round of 240 scenarios is roughly 240 to 300 short calls, each carrying the persona as input
-and a sentence or two as output. On small chat models that is cents per round. The reviewing is
-done by the agent running this skill, in batches of 40.
+One round of 240 scenarios is roughly 270 calls (a multi-turn scenario is one call per turn),
+each carrying the persona as input and a sentence or two as output. On small chat models that
+is cents per round; a model that reasons before answering costs more per call. The reviewing
+is the larger cost: six or seven separate reviewer agents per round, one per batch of 40, as
+SKILL.md step 6 describes. The agent running the skill reviews batches itself only when it
+cannot spawn subagents.

@@ -122,6 +122,10 @@ def call_cmd(a, system, messages):
             os.unlink(tmp.name)
 
 
+def json_lines(path):
+    return [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+
+
 def run_one(a, system, sc):
     """Plays the scenario's turns in order; in a multi-turn scenario the model sees its own earlier replies."""
     call = call_openai if a.backend == "openai" else call_cmd
@@ -185,12 +189,13 @@ def main():
 
     system = Path(a.persona).read_text(encoding="utf-8").strip()
     settings = {"backend": a.backend, "model": a.model if a.backend == "openai" else a.cmd,
+                "base_url": a.base_url.rstrip("/") if a.backend == "openai" else None,
                 "temperature": a.temperature if a.backend == "openai" else None,
                 "max_tokens": a.max_tokens if a.backend == "openai" else None,
                 "extra_body": a.extra if a.backend == "openai" else {}, "wrap_sha": sha(a.wrap) if a.wrap else None,
                 "persona_sha": sha(system)}
     a.stamp = {"persona_sha": settings["persona_sha"], "run": sha(json.dumps(settings, sort_keys=True, ensure_ascii=False))}
-    scenarios = [json.loads(l) for l in Path(a.scenarios).read_text(encoding="utf-8").splitlines() if l.strip()]
+    scenarios = json_lines(a.scenarios)
     if a.limit:
         scenarios = scenarios[: a.limit]
     out = Path(a.out)
@@ -199,19 +204,32 @@ def main():
     if out.exists() and a.restart:
         out.unlink()
     if out.exists():
-        kept, other = [], 0
+        want = {s["id"]: s for s in json_lines(a.scenarios)}  # the whole file, not only the first --limit
+        kept, other, foreign, stale = [], 0, [], []
         for l in out.read_text(encoding="utf-8").splitlines():
             if l.strip():
                 d = json.loads(l)
-                if d.get("error"):  # failed ones are tried again
+                sc = want.get(d["id"])
+                if sc is None:
+                    foreign.append(d["id"])
+                    continue
+                if d.get("error") or len(d.get("replies") or []) != len(sc["turns"]):  # failed or cut short: try again
+                    continue
+                if d.get("turns") != sc["turns"]:  # the scenario behind this id was edited: the old reply answers something else
+                    stale.append(d["id"])
                     continue
                 if d.get("run") != a.stamp["run"]:
                     other += 1
                 done.add(d["id"])
                 kept.append(l)
+        if foreign:
+            sys.exit(f"{out} holds replies to {len(foreign)} scenario(s) that are not in {a.scenarios} ({', '.join(foreign[:6])}"
+                     f"{' ...' if len(foreign) > 6 else ''}).\nThis looks like another round's file. Use a new --out, or --restart.")
         if other:
-            sys.exit(f"{out} already holds {other} replies made with a different persona, model or settings.\n"
+            sys.exit(f"{out} already holds {other} replies made with a different persona, model, endpoint or settings.\n"
                      f"Continuing would mix two versions in one round. Use a new --out, or --restart to discard the old replies.")
+        if stale:
+            print(f"note: {len(stale)} scenario(s) changed since their reply was generated; generating them again", file=sys.stderr)
         out.write_text("\n".join(kept) + ("\n" if kept else ""), encoding="utf-8")
     todo = [s for s in scenarios if s["id"] not in done]
     print(f"{len(scenarios)} scenarios, {len(done)} already done, generating {len(todo)} "
@@ -234,7 +252,7 @@ def main():
             if n % 20 == 0 or n == len(todo):
                 print(f"  {n}/{len(todo)}  ok {ok}  failed {fail}", flush=True)
     print(f"done: {ok} generated, {fail} failed -> {out}")
-    meta = dict(settings, base_url=a.base_url if a.backend == "openai" else None, served_models=sorted(a.served),
+    meta = dict(settings, served_models=sorted(a.served),
                 persona_file=str(a.persona), persona_chars=len(system), scenarios=len(scenarios),
                 failed=fail, finished=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"))
     Path(str(out) + ".meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")

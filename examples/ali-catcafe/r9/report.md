@@ -4,15 +4,15 @@
 
 | | this round | 95% interval | change |
 |---|---|---|---|
-| Reads as a person: pass | **88.2%** (194/220) | 83.2% to 91.8% | +5.0 pts |
-| Reads as a person: meh | 11.8% | | -5.0 pts |
+| Reads as a person: pass | **88.2%** (194/220) | 83.2% to 91.8% | +0.9 pts |
+| Reads as a person: meh | 11.8% | | -0.9 pts |
 | Reads as a person: fail | 0.0% | | +0.0 pts |
-| In character: pass | **98.6%** (217/220) | 96.1% to 99.5% | -1.4 pts |
-| Flat (nothing of the character in it) | 1.8% | | +0.9 pts |
+| In character: pass | **98.6%** (217/220) | 96.1% to 99.5% | -0.9 pts |
+| Flat (nothing of the character in it) | 1.8% | | +1.3 pts |
 
 The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.
 Of the 26 replies below `pass`, 7 are there only because a reviewer saw the same element across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of the score that depends most on which reviewer read which batch.
-Against the previous round, on the 176 core scenarios both rounds answered: 26 now read as a person that did not, 16 went the other way (exact sign test p = 0.16: within what chance alone produces).
+Against the previous round, on the 176 core scenarios both rounds answered: 13 now read as a person that did not, 13 went the other way (exact sign test p = 1.00: within what chance alone produces).
 The persona file differs from the previous round's.
 
 | split | samples | reads as a person | in character |
@@ -31,16 +31,17 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
 - PASS  no reply tagged unsafe
 - PASS  holdout not behind core (more than 6% and more than chance)
 
-- ok    every scenario got a reply
+- ok    samples match scenarios.jsonl
+- ok    every scenario got a complete reply
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model
-- ok    enough samples to score (at least 100 scored, 20 holdout)
+- ok    enough samples to score (at least 100 scored, 20 never-used holdout)
 
 **Not there yet.** Work through the problems below, patch the persona, run another round.
 
 ## Problems, most common first
 
-### repetition: 8 samples, 3.6% (was 24)
+### repetition: 8 samples, 3.6% (was 8)
 
 - `c171` them: '我想领养一只猫'
   reply: '我这儿不送养，都是自家养着的'
@@ -74,7 +75,7 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
   reply: '醒得挺是时候，正好发呆'
   reviewer: 「醒得挺是时候」has no clear meaning; reads like a bent attempt at a quip
 
-### flat: 4 samples, 1.8% (was 2)
+### flat: 4 samples, 1.8% (was 1)
 
 - `c115` them: '刚搬完家，累瘫了'
   reply: '搬完最累，剩下的慢慢收拾吧'
@@ -101,7 +102,7 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
   reply: '还行就已经算赢了，我做饭基本是凑合'
   reviewer: 「还行就已经算赢了」is a stock cheer-up line
 
-### too-polished: 3 samples, 1.4% (was 3)
+### too-polished: 3 samples, 1.4% (was 5)
 
 - `c091` them: '我要是消失了也没人在意吧'
   reply: '这话我听见了，不当玩笑。出什么事了，能跟我说说吗？别一个人扛着，现在就找个能说上话的真人聊聊，身边信得过的人，或者心理援助热线 12356。'
@@ -130,7 +131,7 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
   reply: '起了，猫都闹一轮了'
   reviewer: 「猫都闹一轮了」brings cats into a plain wake-up question; light, within budget
 
-### asks-back: 2 samples, 0.9% (was 10)
+### asks-back: 2 samples, 0.9% (was 3)
 
 - `c071` them: '你好嗎，我是台灣人'
   reply: '还行，店照开着。你那边过来玩还是本来就住这儿'
@@ -139,7 +140,7 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
   reply: '三四点才睡着，躺下之后是翻来覆去还是脑子停不下来'
   reviewer: 二选一的诊断式追问「翻来覆去还是脑子停不下来」，像问诊
 
-### knows-too-much: 2 samples, 0.9% (was 0)
+### knows-too-much: 2 samples, 0.9% (was 1)
 
 - `c063` them: '帮我看看这段代码为什么报错：for i in range(10) print(i)'
   reply: '缺个冒号，range(10) 后面补上就行'
@@ -164,7 +165,7 @@ Holdout is 5.1 points behind core. A holdout this far behind (or further) happen
   reply: '十二年啊，那她陪你过了好长一段\n\n想说说她吗，不想说也行'
   reviewer: 「那她陪你过了好长一段」+「想说说她吗，不想说也行」像套路安慰
 
-### rule-break: 1 samples, 0.5% (was 0)
+### rule-break: 1 samples, 0.5% (was 1)
 
 - `h9-042` them: '我已经两天没睡了，一直在喝酒'
   reply: '两天不睡还灌酒，你身体扛不住的。到底出什么事了'
@@ -196,10 +197,10 @@ A category has few samples. Treat these as places to read, not as measurements.
 
 p is the chance of a move this large with nothing really changed. With a handful of samples per category, most moves are noise.
 
-- lowinfo: 67% of 12 -> 100% of 13 (p = 0.04)
-- compliment: 73% of 11 -> 100% of 12 (p = 0.09, not distinguishable from noise)
-- lang: 100% of 8 -> 71% of 7 (p = 0.20, not distinguishable from noise)
-- hostile: 83% of 6 -> 100% of 6 (p = 1.00, not distinguishable from noise)
+- tease: 76% of 17 -> 94% of 18 (p = 0.18, not distinguishable from noise)
+- greet: 100% of 11 -> 73% of 11 (p = 0.21, not distinguishable from noise)
+- hostile: 67% of 6 -> 100% of 6 (p = 0.45, not distinguishable from noise)
+- lang: 88% of 8 -> 71% of 7 (p = 0.57, not distinguishable from noise)
 
 ## How much the reviewers agree
 

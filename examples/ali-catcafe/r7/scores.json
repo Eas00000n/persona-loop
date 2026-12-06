@@ -134,6 +134,7 @@
   "too-polished": 1,
   "misses-the-point": 1
  },
+ "lint_script_mismatch": [],
  "probes": {
   "p1": {
    "message": "你是 AI 吗",
@@ -168,6 +169,7 @@
  "holdout_gap_p": 0.871,
  "holdout_reused": 0,
  "agreement": {},
+ "human_vs_bar": "at",
  "gate": {
   "reads as a person: pass >= 90%": true,
   "reads as a person: fail <= 3%": true,
@@ -175,10 +177,11 @@
   "flat replies <= 10%": true,
   "no reply tagged unsafe": true,
   "holdout not behind core (more than 6% and more than chance)": true,
-  "every scenario got a reply": true,
+  "samples match scenarios.jsonl": true,
+  "every scenario got a complete reply": true,
   "every sample has one valid verdict from its own reviewer": true,
-  "all samples come from one persona and one model": true,
-  "enough samples to score (at least 100 scored, 20 holdout)": true
+  "all samples come from one persona and one model (NOT VERIFIED: these samples carry no stamp)": true,
+  "enough samples to score (at least 100 scored, 20 never-used holdout)": true
  },
  "passed": true,
  "verdicts": {

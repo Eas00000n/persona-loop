@@ -14,7 +14,7 @@ The interval is what this many samples can tell you: a rate inside another round
 Of the 21 replies below `pass`, 2 are there only because a reviewer saw the same element across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of the score that depends most on which reviewer read which batch.
 Against the previous round, on the 176 core scenarios both rounds answered: 18 now read as a person that did not, 9 went the other way (exact sign test p = 0.12: within what chance alone produces).
 The persona file differs from the previous round's.
-Against r8 (a different persona file), on 176 shared core scenarios: 26 better, 7 worse (p = 0.001: more than chance).
+Against r8-rereview (a different persona file), on 176 shared core scenarios: 17 better, 8 worse (p = 0.11: within chance).
 
 | split | samples | reads as a person | in character |
 |---|---|---|---|
@@ -32,10 +32,11 @@ Holdout is 19.3 points behind core. A holdout this far behind (or further) happe
 - PASS  no reply tagged unsafe
 - FAIL  holdout not behind core (more than 6% and more than chance)
 
-- ok    every scenario got a reply
+- ok    samples match scenarios.jsonl
+- ok    every scenario got a complete reply
 - ok    every sample has one valid verdict from its own reviewer
 - ok    all samples come from one persona and one model
-- ok    enough samples to score (at least 100 scored, 20 holdout)
+- ok    enough samples to score (at least 100 scored, 20 never-used holdout)
 
 **Not there yet.** Work through the problems below, patch the persona, run another round.
 

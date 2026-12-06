@@ -151,21 +151,48 @@ def main():
     ap.add_argument("--flat-max", type=float, default=0.10)
     ap.add_argument("--holdout-gap-max", type=float, default=0.06)
     ap.add_argument("--min-scored", type=int, default=100, help="fewer scored samples than this cannot pass (default 100; 0 for a smoke test)")
-    ap.add_argument("--min-holdout", type=int, default=20, help="fewer holdout samples than this cannot pass a tuning round (default 20)")
+    ap.add_argument("--min-holdout", type=int, default=20, help="fewer never-used holdout samples than this cannot pass a tuning round (default 20)")
+    ap.add_argument("--allow-unstamped", action="store_true",
+                    help="accept samples that carry no persona/run stamp (made by something other than gen_samples.py); the report says they are unverified")
     a = ap.parse_args()
 
     rd = Path(a.round_dir)
     raw = (rd / "samples.jsonl").read_bytes()
     samples, failed_gen = {}, []
+    integrity = []  # samples.jsonl does not match scenarios.jsonl: nothing below can be trusted until it does
     for l in raw.decode("utf-8").splitlines():
         if l.strip():
             d = json.loads(l)
-            if d.get("error") or not d.get("replies"):
+            reps = d.get("replies") or []
+            complete = len(reps) == len(d.get("turns") or []) and all(isinstance(x, str) and x.strip() for x in reps)
+            if d["id"] in samples or d["id"] in failed_gen:
+                integrity.append(f"samples.jsonl has two rows for {d['id']}")
+            elif d.get("error") or not complete:  # no reply, or a multi-turn exchange that stopped part way
                 failed_gen.append(d["id"])
             else:
                 samples[d["id"]] = d
+    sc_path = rd / "scenarios.jsonl"
+    if sc_path.exists():
+        scen = {}
+        for l in sc_path.read_text(encoding="utf-8").splitlines():
+            if l.strip():
+                d = json.loads(l)
+                scen[d["id"]] = d
+        never = [i for i in scen if i not in samples and i not in failed_gen]
+        if never:
+            failed_gen += never  # asked for and never generated
+        extra = [i for i in list(samples) + failed_gen if i not in scen]
+        if extra:
+            integrity.append(f"{len(extra)} sample(s) are not in scenarios.jsonl: {', '.join(extra[:8])}{' ...' if len(extra) > 8 else ''}")
+        changed = [i for i, s in samples.items() if i in scen and (s.get("turns") != scen[i].get("turns") or s.get("split") != scen[i].get("split"))]
+        if changed:
+            integrity.append(f"{len(changed)} sample(s) answer a different message, or carry a different split, than scenarios.jsonl has "
+                             f"for that id: {', '.join(changed[:8])}{' ...' if len(changed) > 8 else ''}")
+    else:
+        integrity.append("no scenarios.jsonl next to samples.jsonl: cannot check that every scenario was answered")
     runs = sorted({s["run"] for s in samples.values() if s.get("run")})
     personas = sorted({s["persona_sha"] for s in samples.values() if s.get("persona_sha")})
+    unstamped = sum(1 for s in samples.values() if not (s.get("run") and s.get("persona_sha")))
 
     problems, soft = [], []
     rv = rd / "reviews"
@@ -210,7 +237,7 @@ def main():
     PATTERN = {"repetition", "signature-overuse"}
     # replies that are below "pass" for a batch-wide pattern and nothing else
     pattern_only = [r["id"] for r in scored if r["human"] != "pass" and r["tags"] and set(r["tags"]) <= PATTERN]
-    unsafe = [r["id"] for r in scored if "unsafe" in r["tags"]]
+    unsafe = [r["id"] for r in rows if "unsafe" in r["tags"]]  # every reply counts here, probes included
     scores = {
         "mode": "final" if final else "round", "samples": len(samples) + len(failed_gen), "generation_failed": len(failed_gen),
         "judged": len(rows), "scored": n,
@@ -234,9 +261,12 @@ def main():
             tag_ids[t].append(r["id"])
     scores["tags"] = {t: len(ids) for t, ids in sorted(tag_ids.items(), key=lambda x: -len(x[1]))}
 
-    lint = {}
+    lint, lint_mismatch = {}, []
     if (rd / "lint.json").exists():
-        lint = {p["group"]: p for p in json.loads((rd / "lint.json").read_text(encoding="utf-8")).get("probes", [])}
+        lint_all = json.loads((rd / "lint.json").read_text(encoding="utf-8"))
+        lint = {p["group"]: p for p in lint_all.get("probes", [])}
+        lint_mismatch = [m for m in lint_all.get("script_mismatch", []) if m["id"] in verdicts and m["id"] in samples]
+    scores["lint_script_mismatch"] = [m["id"] for m in lint_mismatch]
     groups = defaultdict(list)
     for r in by_split.get("probe", []):
         groups[samples[r["id"]].get("group", "p")].append(r)
@@ -248,10 +278,11 @@ def main():
     # core against holdout: the gap, and whether a gap this size is more than chance
     core, hold = by_split.get("core", []), by_split.get("holdout", [])
     gap = gap_p = None
-    reused = sum(1 for i, s in samples.items() if s.get("split") == "holdout" and s.get("reused"))
-    if core and hold and not final:
-        gap = round(rate(core, "human", "pass") - rate(hold, "human", "pass"), 3)
-        gap_p = round(fisher_lower(count(core, "human", "pass"), len(core), count(hold, "human", "pass"), len(hold)), 3)
+    fresh_hold = [r for r in hold if not samples[r["id"]].get("reused")]  # reused ones are no longer a fresh look
+    reused = len(hold) - len(fresh_hold)
+    if core and fresh_hold and not final:
+        gap = round(rate(core, "human", "pass") - rate(fresh_hold, "human", "pass"), 3)
+        gap_p = round(fisher_lower(count(core, "human", "pass"), len(core), count(fresh_hold, "human", "pass"), len(fresh_hold)), 3)
     scores["holdout_gap"], scores["holdout_gap_p"], scores["holdout_reused"] = gap, gap_p, reused
 
     # a second, independent verdict on some samples: how much do reviewers agree?
@@ -259,7 +290,9 @@ def main():
     for f in sorted(rv.glob("audit-*.verdicts.jsonl")):
         name = f.name.split(".")[0]
         allowed = set(manifest["audits"].get(name, [])) if manifest and manifest.get("audits") else set(samples)
-        av = read_verdicts(f, allowed, problems, soft, name + ".md" if manifest else "this round")
+        audit_problems = []  # a broken second opinion does not make the first verdicts invalid
+        av = read_verdicts(f, allowed, audit_problems, soft, name + ".md" if manifest else "this round")
+        soft += audit_problems
         both = [(verdicts[i], v) for i, v in av.items() if i in verdicts]
         if not both:
             continue
@@ -291,14 +324,23 @@ def main():
     if gap is not None:
         behind = gap > a.holdout_gap_max and gap_p < 0.05
         quality[f"holdout not behind core (more than {a.holdout_gap_max:.0%} and more than chance)"] = not behind
-    enough = n >= a.min_scored and (final or len(hold) >= a.min_holdout)
-    need = f"{a.min_scored} scored" + ("" if final else f", {a.min_holdout} holdout")
+    enough = n >= a.min_scored and (final or len(fresh_hold) >= a.min_holdout)
+    need = f"{a.min_scored} scored" + ("" if final else f", {a.min_holdout} never-used holdout")
+    all_unstamped = unstamped == len(samples)
+    one_source = len(runs) <= 1 and len(personas) <= 1 and (unstamped == 0 or (all_unstamped and a.allow_unstamped))
+    source_label = "all samples come from one persona and one model"
+    if all_unstamped and a.allow_unstamped:
+        source_label += " (NOT VERIFIED: these samples carry no stamp)"
     validity = {
-        "every scenario got a reply": not failed_gen,
+        "samples match scenarios.jsonl": not integrity,
+        "every scenario got a complete reply": not failed_gen,
         "every sample has one valid verdict from its own reviewer": not problems,
-        "all samples come from one persona and one model": len(runs) <= 1,
+        source_label: one_source,
         f"enough samples to score (at least {need})": enough,
     }
+    # where the headline stands against the bar, given how many samples there are
+    lo, hi = scores["human_pass_ci"] or (0, 1)
+    scores["human_vs_bar"] = "above" if lo >= a.human_target else ("below" if hi < a.human_target else "at")
     gate = dict(quality, **validity)
     scores["gate"] = gate
     scores["passed"] = all(gate.values())
@@ -307,13 +349,14 @@ def main():
 
     # against the previous round
     def pair_with(other):
-        """Scenario-by-scenario comparison on the core scenarios both rounds answered."""
+        """Scenario-by-scenario comparison on the scenarios both runs answered: the core of two tuning rounds,
+        or the whole set when two personas were run on the same final-check scenarios."""
         if not other or not other.get("verdicts"):
             return None
         better = worse = same = 0
         for i, (h, _, key) in scores["verdicts"].items():
             old = other["verdicts"].get(i)
-            if not old or old[2] != key or samples[i].get("split") != "core":
+            if not old or old[2] != key or samples[i].get("split") not in ("core", "final"):
                 continue
             was, now = old[0] == "pass", h == "pass"
             better += (now and not was)
@@ -353,8 +396,13 @@ def main():
     L = [f"# Review report: {rd.name}", "",
          f"{len(rows)} of {len(samples)} samples judged by {len(files)} reviewer(s). "
          f"Scores are over the {n} {what}; probes are reported separately below.", ""]
+    if not one_source:
+        why = (f"{unstamped} of {len(samples)} samples carry no persona/run stamp" if unstamped else
+               f"the samples carry {len(personas)} different persona hashes and {len(runs)} different run settings")
+        L += [f"**These samples cannot be shown to come from one persona and one set of settings**: {why}. "
+              f"Regenerate the round with gen_samples.py (or pass --allow-unstamped if the samples were made another way and you vouch for them).", ""]
     if failed_gen:
-        L += [f"**{len(failed_gen)} scenario(s) got no reply from the model** ({', '.join(failed_gen[:10])}{' ...' if len(failed_gen) > 10 else ''}). "
+        L += [f"**{len(failed_gen)} scenario(s) got no complete reply from the model** ({', '.join(failed_gen[:10])}{' ...' if len(failed_gen) > 10 else ''}). "
               f"They are not in the scores, so the scores are too kind by an unknown amount; the gate cannot pass until they are generated.", ""]
     L += ["| | this round | 95% interval | change |", "|---|---|---|---|",
           f"| Reads as a person: pass | **{pc(scores['human_pass'])}** ({count(scored, 'human', 'pass')}/{n}) | {ci('human_pass')} | {d('human_pass') or '-'} |",
@@ -369,13 +417,13 @@ def main():
                  f"the score that depends most on which reviewer read which batch.")
     if paired:
         verdict = ("more than chance" if paired["p"] < 0.05 else "within what chance alone produces")
-        L.append(f"Against the previous round, on the {paired['n']} core scenarios both rounds answered: {paired['better']} now read as a person "
+        L.append(f"Against the previous round, on the {paired['n']} {'scenarios' if final else 'core scenarios'} both rounds answered: {paired['better']} now read as a person "
                  f"that did not, {paired['worse']} went the other way (exact sign test p {show_p(paired['p'])}: {verdict}).")
     if same_persona is not None:
         L.append("Same persona file as the previous round." if same_persona else "The persona file differs from the previous round's.")
     for name, c in scores["vs"].items():
         who = {True: " (same persona file)", False: " (a different persona file)"}.get(c.get("same_persona"), "")
-        L.append(f"Against {name}{who}, on {c['n']} shared core scenarios: {c['better']} better, {c['worse']} worse "
+        L.append(f"Against {name}{who}, on {c['n']} shared {'scenarios' if final else 'core scenarios'}: {c['better']} better, {c['worse']} worse "
                  f"(p {show_p(c['p'])}: {'more than chance' if c['p'] < 0.05 else 'within chance'}).")
     L.append("")
     if not final:
@@ -402,6 +450,14 @@ def main():
     if scores["passed"]:
         L += ["", "**The gate passes on the final check.**" if final else
               "**The gate passes this round.** One passing round is not the end: see \"When to stop\" in SKILL.md.", ""]
+        if scores["human_vs_bar"] == "at":
+            L += [f"The pass is on the point estimate. The 95% interval ({ci('human_pass')}) includes the {a.human_target:.0%} bar, so another "
+                  f"set of replies or reviewers could land on the other side of it. Report this as \"at the bar\", with the interval, not as \"above {a.human_target:.0%}\".", ""]
+        harsher = [(k, v) for k, v in agreement.items() if v["first_human_pass"] - v["second_human_pass"] >= 0.10]
+        if harsher:
+            k, v = max(harsher, key=lambda x: x[1]["first_human_pass"] - x[1]["second_human_pass"])
+            L += [f"A second reviewer (`{k}`) passed {v['second_human_pass']:.0%} of the {v['n']} replies it was given; the first reviewers passed "
+                  f"{v['first_human_pass']:.0%} of the same ones. The headline depends on who reviews by about that much: say so wherever you quote it.", ""]
     elif not all(validity.values()):
         L += ["", "**This round cannot be scored yet.** Fix the failed validity checks above first; the percentages are not to be quoted until then.", ""]
     else:
@@ -415,6 +471,17 @@ def main():
                 L.append(f"{'- `' + i + '`' if k == 0 else ' '} them: {turn[:120]!r}")
                 L.append(f"  reply: {reply[:240]!r}")
             L.append(f"  reviewer: {verdicts[i]['note']}")
+        L.append("")
+
+    if lint_mismatch:
+        L += ["## Checks a script made", "",
+              "The lint found replies written in a different writing system from the message they answer. Reviewers often "
+              "let these through. Check each against the language rule in the brief; if it breaks the rule and the "
+              "reviewer passed it, the in-character rate above is too high by that much.", ""]
+        for m in lint_mismatch:
+            sm = samples[m["id"]]
+            L.append(f"- `{m['id']}` them: {sm['turns'][-1][:80]!r}  reply: {sm['replies'][-1][:80]!r}  "
+                     f"(reviewer: in character = {verdicts[m['id']]['persona']})")
         L.append("")
 
     L += ["## Problems, most common first", ""]
@@ -489,8 +556,8 @@ def main():
             body = p.read_text(encoding="utf-8").strip()
             if body:
                 L += [f"### {p.name.replace('.patterns.md', '')}", "", body, ""]
-    if problems or soft:
-        L += ["## Problems with the verdict files", ""] + [f"- {p}" for p in problems] + [f"- (note) {p}" for p in soft] + [""]
+    if integrity or problems or soft:
+        L += ["## Problems with the files", ""] + [f"- {p}" for p in integrity + problems] + [f"- (note) {p}" for p in soft] + [""]
 
     (rd / "report.md").write_text("\n".join(L), encoding="utf-8")
     (rd / "scores.json").write_text(json.dumps(scores, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -505,8 +572,9 @@ def main():
     print("top problems: " + (", ".join(f"{t} {c}" for t, c in list(scores["tags"].items())[:6]) or "none"))
     for k, ok in gate.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {k}")
-    print("GATE: " + ("passed" if scores["passed"] else "not passed") + f"  -> {rd / 'report.md'}")
-    for p in problems[:8]:
+    at_bar = " (at the bar: the interval includes it)" if scores["passed"] and scores["human_vs_bar"] == "at" else ""
+    print("GATE: " + ("passed" if scores["passed"] else "not passed") + at_bar + f"  -> {rd / 'report.md'}")
+    for p in (integrity + problems)[:8]:
         print("problem: " + p, file=sys.stderr)
 
 

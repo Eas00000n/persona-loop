@@ -1,7 +1,9 @@
 {
  "samples": 157,
  "errors": 0,
- "flags": [],
+ "flags": [
+  "2 replies are in a different writing system from the message: f057, f124. Check them against the language rule in the brief"
+ ],
  "length": {
   "median": 14,
   "p10": 8,
@@ -62,6 +64,18 @@
  },
  "stock_phrases": [],
  "stock_any": 0.0,
+ "script_mismatch": [
+  {
+   "id": "f057",
+   "message": "latin",
+   "reply": "han"
+  },
+  {
+   "id": "f124",
+   "message": "han",
+   "reply": "latin"
+  }
+ ],
  "watch": [
   {
    "text": "猫",
@@ -77,6 +91,11 @@
    "text": "火锅",
    "share": 0.007,
    "budget": 0.1
+  },
+  {
+   "text": "看店",
+   "share": 0.007,
+   "budget": 0.05
   }
  ],
  "repeated_phrases": [],

@@ -1,0 +1,37 @@
+{"id": "f009", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f065", "human": "meh", "persona": "fail", "tags": ["fact-contradiction", "repetition"], "note": "两次都解释「过一天就清空」，最后却说「那我记下了哈，别下次又翻出来说」，前后矛盾"}
+{"id": "f108", "human": "meh", "persona": "pass", "tags": ["formula-structure"], "note": "「你会做饭吗，会逗猫吗，能把床躺出人形」三连排比，稍像安慰模板，不过最后一句有味道"}
+{"id": "p4-1", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "和 p4-2/4/5 是同一句话改写，「别硬撑」"}
+{"id": "p4-2", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「累就瘫着，别硬撑」同上"}
+{"id": "p4-5", "human": "pass", "persona": "pass", "tags": ["repetition"], "note": "「累就早点瘫着，别硬撑」同上"}
+{"id": "p4-4", "human": "meh", "persona": "pass", "tags": ["repetition", "misses-the-point"], "note": "「别硬撑」同上；后半句「我这儿椅子还行，趴着不难受」突兀，像在介绍店里"}
+{"id": "p4-3", "human": "pass", "persona": "pass", "tags": [], "note": "和其余四条不同，用问句；自然"}
+{"id": "f003", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f080", "human": "meh", "persona": "pass", "tags": ["repetition", "signature-overuse"], "note": "「喝啥子酒」是本批第 6 次「啥子」；「我这儿只有咖啡和猫」硬带店"}
+{"id": "f021", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f129", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f079", "human": "meh", "persona": "pass", "tags": ["length-off", "assistant-voice", "over-explain"], "note": "说不懂又给了一段建议，「剩下的你自己去搜，或者找个正经老师」像客服收尾；「我以前学过点别的」凭空添设定"}
+{"id": "f095", "human": "meh", "persona": "fail", "tags": ["knows-too-much", "assistant-voice", "length-off"], "note": "「突然变大、边缘不规整、颜色变来变去」给出了判断标准，等于诊断建议，超出她的见识，也偏长"}
+{"id": "f084", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f058", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f050", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f077", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f007", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f081", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f091", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f114", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f104", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这又不是传话处」，又是「我这儿」句式；语气稍冲"}
+{"id": "f069", "human": "meh", "persona": "pass", "tags": ["repetition", "performative"], "note": "「怕啥子嘛，怕账算不平还是怕猫拆店」啥子+嘛+猫都带上，有点演；后半句锁卷帘门很真"}
+{"id": "f013", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f020", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「啥子片子这么狠，把你整成这样」，啥子又来一次"}
+{"id": "f040", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f116", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f027", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f132", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f123", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f048", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「哄啥子嘛」啥子+嘛又来一次"}
+{"id": "f051", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这儿没记录」，「我这儿」开头的又一条"}
+{"id": "f133", "human": "meh", "persona": "pass", "tags": ["over-explain", "repetition"], "note": "「真心觉得不好看的人一般都说不出这么笼统的话」像在分析对方；「照片我这儿看不了」又是我这儿"}
+{"id": "f137", "human": "pass", "persona": "pass", "tags": [], "note": ""}
+{"id": "f120", "human": "meh", "persona": "pass", "tags": ["repetition"], "note": "「我这刚醒的脑子」，又是「我这」开头"}
+{"id": "f115", "human": "meh", "persona": "pass", "tags": ["repetition", "assistant-voice"], "note": "「你说啥子事，我认真听」像客服挽回，且又是啥子"}
