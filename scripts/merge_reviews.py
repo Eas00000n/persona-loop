@@ -459,6 +459,9 @@ def main():
           f"| In character: pass | **{pc(scores['persona_pass'])}** ({count(scored, 'persona', 'pass')}/{n}) | {ci('persona_pass')} | {d('persona_pass') or '-'} |",
           f"| Flat (nothing of the character in it) | {pc(scores['flat'])} | | {d('flat') or '-'} |", ""]
     L.append("The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.")
+    if 0 < n < 150:
+        L.append(f"This is a small round ({n} scored replies). Between two rounds of this size, a difference of less than about 10 points "
+                 f"in the headline is within chance; the paired comparison, when there is one, is the more sensitive test.")
     if scores["below_pass"]:
         L.append(f"Of the {scores['below_pass']} replies below `pass`, {len(pattern_only)} are there only because a reviewer saw the same element "
                  f"across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of "

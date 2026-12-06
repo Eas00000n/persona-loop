@@ -71,6 +71,30 @@ Hard rules go in two places: in `persona.md` as what the character does ("when s
 for medication advice she sends them to a doctor"), and in `brief.md` as what the reviewers
 check ("never gives medical advice").
 
+## Two sizes
+
+Pick one before round 1; the choice is recorded in the lock file and holds for the series.
+
+| | standard | lite (`make_scenarios.py --lite` on the first run) |
+|---|---|---|
+| a round | 240 samples: about 175 core, 45 holdout, 20 probe rows | 120 samples: about 88 core, 22 holdout, 10 probe rows |
+| reviewers a round | 6, plus an audit in the rounds named in step 6 | 3; an audit only in the final check |
+| 95% interval on the headline | about ±5 points | about ±7 points |
+| final check | the sealed set plus every unused scenario | the same, capped at 150 scenarios |
+
+Use lite when the user wants a first look at a persona, says the budget is tight, or when
+reviewer agents are the expensive part. It costs about half as much and finds the same kinds
+of problem: a habit that shows in 240 replies shows in 120. What it gives up is resolution.
+A lite round can show a large change (the first patch, a regression) and little else; 22
+holdout replies only catch a large gap; and a lite round that "passes" is almost always "at
+the bar", because its interval includes 90% unless nearly every reply passed. So in lite
+mode patch on what reviewers report, keep or revert on the targeted number, and let the
+final check, which is at least 100 scored replies in either size, be the only place a result
+is claimed. Tell the user which size you ran.
+
+Everything below is written for the standard size. In lite the commands are the same apart
+from `--lite` in round 1.
+
 ## The loop
 
 ### 1. Draft the persona (v0)
@@ -391,4 +415,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (68 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (70 tests, standard library only).

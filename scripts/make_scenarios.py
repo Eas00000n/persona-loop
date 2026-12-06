@@ -103,10 +103,13 @@ def main():
     ap.add_argument("--fresh", action="append", default=[], help="scenarios written after the loop started; they are used for holdout first")
     ap.add_argument("--seen", action="append", default=[], help="scenarios.jsonl of rounds run before this lock file existed: "
                                                                 "anything in them may go into the core but never into holdout or the sealed set")
-    ap.add_argument("--n", type=int, default=240, help="samples per tuning round, probes included (default 240)")
+    ap.add_argument("--lite", action="store_true", help="a smaller series, set on the first run: 120 samples a round with 2 probes, "
+                                                        "and a final check capped at 150. Half the cost, wider intervals")
+    ap.add_argument("--n", type=int, default=None, help="samples per tuning round, probes included (default 240; 120 with --lite)")
+    ap.add_argument("--max-final", type=int, default=0, help="cap on the final check's scenarios (default: no cap; 150 with --lite)")
     ap.add_argument("--holdout", type=float, default=0.2, help="share of a round's scored scenarios that is fresh holdout (default 0.2)")
     ap.add_argument("--sealed", type=float, default=0.2, help="share of the unseen pool sealed for the final check (default 0.2)")
-    ap.add_argument("--probes", type=int, default=4, help="how many messages to repeat (default 4)")
+    ap.add_argument("--probes", type=int, default=None, help="how many messages to repeat (default 4; 2 with --lite)")
     ap.add_argument("--probe-times", type=int, default=5, help="how many times each probe is asked (default 5)")
     ap.add_argument("--round", type=int, default=1, help="round number")
     ap.add_argument("--final", action="store_true", help="the final check: the sealed set plus every scenario no round has used, and no core")
@@ -115,6 +118,8 @@ def main():
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
+    a.n = a.n if a.n is not None else (120 if a.lite else 240)
+    a.probes = a.probes if a.probes is not None else (2 if a.lite else 4)
     out = Path(a.out)
     lock_path = Path(a.lock) if a.lock else out.resolve().parent.parent / "scenarios.lock.json"
     lock = None
@@ -188,8 +193,10 @@ def main():
         lock = {"version": LOCK_VERSION, "seed": a.seed, "n_holdout": n_hold,
                 "sealed": [it["key"] for it in sealed], "core": [it["key"] for it in core],
                 "probes": probe_pool[: a.probes], "probe_times": a.probe_times,
-                "rounds": {}, "final": None}
+                "rounds": {}, "final": None, "lite": bool(a.lite)}
 
+    if a.lite and not lock.get("lite"):
+        print("note: --lite only has an effect on the first run; this series keeps the size it started with", file=sys.stderr)
     sealed_keys, core_keys = set(lock["sealed"]), set(lock["core"])
     used = {}  # key -> first round that drew it as holdout
     for r, keys in sorted(lock["rounds"].items(), key=lambda x: int(x[0])):
@@ -220,6 +227,9 @@ def main():
             rest = stratified_order([it for k, it in pool.items() if k not in sealed_keys and k not in core_keys
                                      and k not in used and k not in seen], rng)
             final = [pool[k] for k in lock["sealed"] if k in pool] + rest
+            cap = a.max_final or (150 if lock.get("lite") else 0)
+            if cap and len(final) > cap:  # the sealed ones first, then as many unused ones as fit; the rest stay unused
+                final = final[:cap]
             lock["final"] = {"round": a.round, "n": len(final), "keys": [it["key"] for it in final]}
         for i, it in enumerate(final, 1):
             rows.append({"id": f"f{i:03d}", "split": "final", "cat": it["cat"], "src": it["src"], "turns": it["turns"]})

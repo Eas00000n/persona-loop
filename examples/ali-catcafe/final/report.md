@@ -11,6 +11,7 @@
 | Flat (nothing of the character in it) | 1.5% | | - |
 
 The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.
+This is a small round (137 scored replies). Between two rounds of this size, a difference of less than about 10 points in the headline is within chance; the paired comparison, when there is one, is the more sensitive test.
 Of the 13 replies below `pass`, 0 are there only because a reviewer saw the same element across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of the score that depends most on which reviewer read which batch.
 
 ## Gate

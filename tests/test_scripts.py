@@ -103,6 +103,29 @@ class Scenarios(unittest.TestCase):
         _, p = self.make(3, "--final")
         self.assertIn("already used", p.stderr)
 
+    def test_lite_series_is_half_size_and_stays_that_size(self):
+        def lite(rnd, *extra):  # without --n: the size comes from --lite, then from the lock
+            out = self.t / "lite" / f"r{rnd}" / "scenarios.jsonl"
+            run("make_scenarios.py", "--bank", self.t / "bank.txt", "--custom", self.t / "custom.txt", "--round", rnd, "--out", out, *extra)
+            return jl(out)
+
+        r1 = lite(1, "--lite")
+        split = lambda rows, s: [r for r in rows if r["split"] == s]
+        self.assertEqual(120, len(r1))
+        self.assertEqual(10, len(split(r1, "probe")))
+        self.assertGreaterEqual(len(split(r1, "holdout")), 20)
+        self.assertGreaterEqual(len(split(r1, "core")) + len(split(r1, "holdout")), 100)
+        r2 = lite(2)  # no flag: the lock remembers
+        self.assertEqual(120, len(r2))
+        self.assertEqual([key(r) for r in split(r1, "core")], [key(r) for r in split(r2, "core")])
+
+    def test_lite_final_check_is_capped_but_still_scoreable(self):
+        self.make(1, "--lite")
+        fin, _ = self.make(2, "--final")
+        scored = [r for r in fin if r["split"] == "final"]
+        self.assertLessEqual(len(scored), 150)
+        self.assertGreaterEqual(len(scored), 100)
+
     def test_final_set_is_spent_for_later_rounds(self):
         self.make(1)
         fin, _ = self.make(2, "--final")
