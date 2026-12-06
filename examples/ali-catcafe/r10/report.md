@@ -13,7 +13,7 @@
 The interval is what this many samples can tell you: a rate inside another round's interval is not a different rate.
 Of the 21 replies below `pass`, 2 are there only because a reviewer saw the same element across their batch (`repetition`, `signature-overuse`); each of those would pass on its own. Pattern calls are the part of the score that depends most on which reviewer read which batch.
 Against the previous round, on the 176 core scenarios both rounds answered: 18 now read as a person that did not, 9 went the other way (exact sign test p = 0.12: within what chance alone produces).
-The persona file differs from the previous round's.
+The persona file differs from the previous round's. 69 of the previous persona's 69 sentences are unchanged.
 Against r8-rereview (a different persona file), on 176 shared core scenarios: 17 better, 8 worse (p = 0.11: within chance).
 
 | split | samples | reads as a person | in character |

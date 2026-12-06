@@ -168,6 +168,24 @@ Five rounds with gpt-6.2-sol, 110 scored replies each:
 - **When the ruler moved, it re-reviewed.** After round 2 the brief gained two facts (opening hours, the country). Codex reviewed the first two rounds' old replies again under the new brief before comparing; the first two rows are those numbers (under the old brief the first review gave 50.0% and 49.1%).
 - **The re-review also measured how much reviewers vary.** With the same 120 replies reviewed twice, the "reads as a person" verdict agreed on 96 in round 1 and 101 in round 2; "in character" agreed on 82 and 93 (the second review had the two extra facts, so part of that is the ruler). On round 1's replies, "signature overuse" was tagged 38 times in the first review and 4 in the second.
 
+Why the score did not move was looked into afterwards. Three causes, all in the patching step and none in the reviewing:
+
+- **The persona was rewritten from the top every round.** Sentences left word for word between consecutive versions: 3 of 14 from v0 to v1, 0 of 25 from v1 to v2, 7 of 19 from v2 to v3, 0 of 21 from v3 to v4. Each round tested a new persona, and what the previous round had fixed went out with the old text. In the bundled example, the least Claude kept in any of its seven patches was 32 of 45 sentences, and the last two kept 61 of 65 and 69 of 69.
+- **Lint flags stood for rounds with nobody acting on them.** Across the five rounds 63% to 80% of replies ended with a full stop (under 3% in the example once tuned), and the median reply grew from 27 characters to 33.
+- **The budget for 驿站 ("the shop") was set at 30%, which is no budget.** Replies containing the word went from 9% in round 3 to 26% in round 5, under the budget all the way, so lint said nothing; it is the very thing the reviewers complained about most.
+
+GPT and Sonnet pass about the same share of the same replies (in the example's two audits, of 40 replies each, GPT passed 30 and 32 where the two Sonnet reviewers passed 34 and 29, then 37 and 29), so the reviewers were not simply stricter. For these three causes the merge report now counts how many sentences of the previous persona are unchanged and says "a rewrite, not a patch" when it is under half; lint marks a flag that has stood for several rounds, and a watched word that keeps climbing under its budget.
+
+After these changes two more rounds were run from v4 (rounds 6 and 7, same settings):
+
+| round | sentences kept from the previous version | ends with a full stop | reads as a person (95% interval) | judged "not a person" | in character |
+|---|---|---|---|---|---|
+| 5, v4 (before the changes) | 0 of 21 | 80.0% | 54.5% (45.2–63.5) | 5.5% | 83.6% |
+| 6, v5 | 12 of 21 | 5.5% | 65.5% (56.2–73.7) | 11.8% | 86.4% |
+| 7, v6 | 14 of 21 | 0.9% | 75.5% (66.6–82.5) | 0.9% | 92.7% |
+
+Scenario by scenario on the same 88, v6 beat v4 on 30 and lost on 10 (p = 0.002), the first measurable gain in seven rounds. It still did not pass: on never-seen scenarios it scored 68.2%, and each of the two rounds had one reply tagged unsafe. This was one run, and its instructions told the agent by name to read the lint output and to read SKILL.md again, so not all of the change can be credited to the new checks.
+
 So: use a strong model as reviewer. Lite mode has each batch reviewed once, and near 50% the uncertainty on a score is about ±9 points, enough to see a change as large as "far fewer replies are obviously fake" and nothing finer. Getting to a pass takes standard mode with audit batches.
 
 Cost: on ChatGPT Plus, one lite round reviewed by gpt-6.2-sol (three reviewers) used about 6 to 8 percentage points of the five-hour limit; both luna rounds together used 1.
@@ -188,7 +206,7 @@ scripts/
   split_batches.py        cuts the samples into batches of 40, plus a batch for a second reviewer
   merge_reviews.py        checks the round's data is complete and from one persona, then merges verdicts and writes
                           the report: intervals, paired tests, reviewer agreement, the gate
-tests/test_scripts.py     tests for the scripts (75, standard library only)
+tests/test_scripts.py     tests for the scripts (80, standard library only)
 agents/reviewer.md        the reviewer's instructions
 references/
   persona-writing.md      writing a persona that survives contact with a model

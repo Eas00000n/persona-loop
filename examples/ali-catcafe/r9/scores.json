@@ -1314,5 +1314,10 @@
   "same_persona": false
  },
  "vs": {},
- "same_persona_as_prev": false
+ "same_persona_as_prev": false,
+ "persona_kept_from_prev": {
+  "kept": 61,
+  "of": 65,
+  "rewrite": false
+ }
 }

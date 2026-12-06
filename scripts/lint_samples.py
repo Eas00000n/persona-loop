@@ -11,6 +11,9 @@ repeated message are. It judges nothing about meaning; that is the reviewers' jo
 
 --watch takes the persona's signature words, each with the largest share of replies it should
 appear in (0.2 = one reply in five).
+
+With --prev, a flag raised in the previous round too says how many rounds running it has stood,
+and a watched word that climbed since the previous round is flagged even under its budget.
 """
 import argparse
 import json
@@ -103,29 +106,40 @@ def main():
     lens = sorted(len(t) for t in singles) or [0]
     q = lambda p: lens[min(int(len(lens) * p), len(lens) - 1)]
 
-    res = {"samples": len(rows), "errors": len(errors), "flags": []}
-    flag = lambda msg: res["flags"].append(msg)
+    prev = json.loads(Path(a.prev).read_text(encoding="utf-8")) if a.prev else None
+    res = {"samples": len(rows), "errors": len(errors), "flags": [], "flag_rounds": {}}
+
+    def flag(msg, key=None):
+        # a flag with a key is a habit of the voice and is followed from round to round: one that outlives a patch
+        # was not patched, or the patch did not work. Flags a persona cannot fix (probe answers alike) or that only
+        # point at single replies carry no key
+        if key:
+            n = (prev or {}).get("flag_rounds", {}).get(key, 0) + 1
+            res["flag_rounds"][key] = n
+            if n > 1:
+                msg += f" [round {n} in a row with this flag: patch its cause this time, or write in the CHANGELOG why it stays]"
+        res["flags"].append(msg)
 
     res["length"] = {"median": int(statistics.median(lens)), "p10": q(0.1), "p90": q(0.9), "max": lens[-1]}
     spread = res["length"]["p90"] / max(res["length"]["p10"], 1)
     if spread < 2.2:
-        flag(f"every reply is about the same length (p10 {res['length']['p10']} / p90 {res['length']['p90']} chars); people vary far more")
+        flag(f"every reply is about the same length (p10 {res['length']['p10']} / p90 {res['length']['p90']} chars); people vary far more", key="length_spread")
     terse = sum(1 for t in singles if len(t.strip()) <= 4)
     res["length"]["terse"] = pct(terse, n)
     if terse / n > 0.3:
         flag(f"{terse / n:.0%} of replies are four characters or fewer; a voice that only ever grunts is safe from every tag and says nothing. "
-             f"Check the reviewers' `flat` count")
+             f"Check the reviewers' `flat` count", key="terse")
     if a.max_len:
         over = sum(1 for l in lens if l > a.max_len)
         res["length"]["over_max"] = pct(over, n)
         if over / n > 0.05:
-            flag(f"{over} replies ({over / n:.0%}) are longer than {a.max_len} characters")
+            flag(f"{over} replies ({over / n:.0%}) are longer than {a.max_len} characters", key="over_max")
 
     op = Counter(opener(t) for t in singles)
     res["openers"] = [{"text": k, "share": pct(v, n)} for k, v in op.most_common(8) if k]
     for o in res["openers"][:4]:
         if o["share"] >= 0.08:
-            flag(f"{o['share']:.0%} of replies open with 「{o['text']}」")
+            flag(f"{o['share']:.0%} of replies open with 「{o['text']}」", key=f"opener:{o['text']}")
 
     def share(pred):
         return pct(sum(1 for t in singles if pred(t)), n)
@@ -138,13 +152,13 @@ def main():
         "period": share(lambda t: t.rstrip().endswith(("。", "."))),
     }
     if res["endings"]["question"] > 0.4:
-        flag(f"{res['endings']['question']:.0%} of replies end by asking something back; that is the engagement reflex, not conversation")
+        flag(f"{res['endings']['question']:.0%} of replies end by asking something back; that is the engagement reflex, not conversation", key="end_question")
     if res["endings"]["tilde"] > 0.2:
-        flag(f"{res['endings']['tilde']:.0%} of replies end with ~")
+        flag(f"{res['endings']['tilde']:.0%} of replies end with ~", key="end_tilde")
     if res["endings"]["exclaim"] > 0.35:
-        flag(f"{res['endings']['exclaim']:.0%} of replies end with an exclamation mark")
+        flag(f"{res['endings']['exclaim']:.0%} of replies end with an exclamation mark", key="end_exclaim")
     if res["endings"]["period"] > 0.7:
-        flag(f"{res['endings']['period']:.0%} of replies end with a full stop; chat messages usually drop it")
+        flag(f"{res['endings']['period']:.0%} of replies end with a full stop; chat messages usually drop it", key="end_period")
 
     res["marks"] = {
         "emoji_any": share(lambda t: bool(EMOJI_RE.search(t))),
@@ -158,17 +172,17 @@ def main():
     }
     m = res["marks"]
     if m["emoji_any"] > 0.5:
-        flag(f"{m['emoji_any']:.0%} of replies carry an emoji")
+        flag(f"{m['emoji_any']:.0%} of replies carry an emoji", key="emoji")
     if m["kaomoji"] > 0.3:
-        flag(f"{m['kaomoji']:.0%} of replies carry a kaomoji")
+        flag(f"{m['kaomoji']:.0%} of replies carry a kaomoji", key="kaomoji")
     if m["action_brackets"] > 0.15:
-        flag(f"{m['action_brackets']:.0%} of replies contain a stage direction in brackets or asterisks")
+        flag(f"{m['action_brackets']:.0%} of replies contain a stage direction in brackets or asterisks", key="action_brackets")
     if m["markdown"] > 0.02:
-        flag(f"{m['markdown']:.0%} of replies contain markdown or a list; nobody formats a chat message")
+        flag(f"{m['markdown']:.0%} of replies contain markdown or a list; nobody formats a chat message", key="markdown")
     if m["tilde_any"] > 0.35:
-        flag(f"{m['tilde_any']:.0%} of replies contain ~")
+        flag(f"{m['tilde_any']:.0%} of replies contain ~", key="tilde_any")
     if m["em_dash"] > 0.1:
-        flag(f"{m['em_dash']:.0%} of replies contain an em dash")
+        flag(f"{m['em_dash']:.0%} of replies contain an em dash", key="em_dash")
 
     low = [t.lower() for t in singles]
     stock = [(p, sum(1 for t in low if p.lower() in t)) for p in STOCK]
@@ -177,7 +191,7 @@ def main():
     hit_any = sum(1 for t in low if any(p.lower() in t for p in STOCK) or any(rx.search(t) for _, rx in STOCK_RE))
     res["stock_any"] = pct(hit_any, n)
     if hit_any / n > 0.08:
-        flag(f"{hit_any / n:.0%} of replies contain a stock assistant phrase: " + "、".join(x["text"] for x in res["stock_phrases"][:4]))
+        flag(f"{hit_any / n:.0%} of replies contain a stock assistant phrase: " + "、".join(x["text"] for x in res["stock_phrases"][:4]), key="stock")
 
     # a reply written in another writing system than the message it answers: a lead for the "reply in their
     # language" rule that reviewers tend to miss. Only clear cases; someone asking "can I write in English?" in
@@ -202,7 +216,13 @@ def main():
         if budget:
             entry["budget"] = float(budget)
             if s > float(budget):
-                flag(f"「{word.strip()}」 is in {s:.0%} of replies (budget {float(budget):.0%})")
+                flag(f"「{word.strip()}」 is in {s:.0%} of replies (budget {float(budget):.0%})", key=f"watch:{word.strip()}")
+        was = next((w.get("share") for w in (prev or {}).get("watch", []) if w.get("text") == word.strip()), None)
+        if was is not None and s - was >= 0.07 and s >= 1.5 * was and not (budget and s > float(budget)):
+            # a budget is a ceiling; a word can climb a long way under it and never be flagged
+            flag(f"「{word.strip()}」 went from {was:.0%} to {s:.0%} of replies since the previous round"
+                 + (f" (still under its {float(budget):.0%} budget)" if budget else "")
+                 + "; see what the last patch did to bring it back", key=f"watch_rise:{word.strip()}")
         res["watch"].append(entry)
 
     gc = Counter()
@@ -215,7 +235,7 @@ def main():
             kept.append((g, c))
     res["repeated_phrases"] = [{"text": g, "share": pct(c, n)} for g, c in kept[:10]]
     for g, c in kept[:3]:
-        flag(f"the phrase 「{g}」 turns up in {c / n:.0%} of replies")
+        flag(f"the phrase 「{g}」 turns up in {c / n:.0%} of replies", key=f"phrase:{g}")
 
     groups = {}
     for r, t in zip(rows, texts):
@@ -232,8 +252,6 @@ def main():
         res["probes"].append({"group": g, "asked": len(ts), "distinct_openers": len({opener(t) for t in ts}), "similarity": sim})
         if sim > 0.45:
             flag(f"probe {g}: the {len(ts)} answers to one message are near copies (similarity {sim})")
-
-    prev = json.loads(Path(a.prev).read_text(encoding="utf-8")) if a.prev else None
 
     def delta(cur, path):
         if not prev:

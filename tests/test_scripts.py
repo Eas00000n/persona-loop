@@ -829,7 +829,88 @@ class LazyReviews(unittest.TestCase):
         self.assertTrue(s["gate"][self.KEY])
 
 
+def with_persona(work, text, name):
+    """Write a persona under work/ and stamp the round in work/r1 with its hash, the way gen_samples.py does."""
+    f = Path(work) / name
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(text, encoding="utf-8")
+    sha = hashlib.sha256(text.strip().encode("utf-8")).hexdigest()[:12]
+    rd = Path(work) / "r1"
+    (rd / "samples.jsonl").write_text((rd / "samples.jsonl").read_text(encoding="utf-8").replace("pppp", sha), encoding="utf-8")
+    run("split_batches.py", rd / "samples.jsonl", "--dir", rd / "reviews", "--size", 40)
+    return sha
+
+
+class RewriteOrPatch(unittest.TestCase):
+    """A persona written again from the top between rounds is a new persona: the report has to say so."""
+
+    OLD = "\n".join(f"她说话的第 {i} 条习惯是这样的。" for i in range(12))
+
+    def rounds(self, new_text, keep_old_file=True):
+        t = Path(tempfile.mkdtemp())
+        a = make_round(t / "a")
+        with_persona(t / "a", self.OLD, "persona.md")
+        review(a)
+        merge(a)
+        b = make_round(t / "b")
+        if keep_old_file:
+            (t / "b" / "versions").mkdir()
+            (t / "b" / "versions" / "persona-v0.md").write_text(self.OLD, encoding="utf-8")
+        with_persona(t / "b", new_text, "persona.md")
+        review(b)
+        s, p = merge(b, "--prev", a / "scores.json")
+        return s, p, (b / "report.md").read_text(encoding="utf-8")
+
+    def test_a_patch_is_reported_as_a_patch(self):
+        lines = self.OLD.split("\n")
+        lines[3] = "这一条改过了，换了一个说法。"
+        s, p, report = self.rounds("\n".join(lines + ["另外新加了一条。"]))
+        self.assertEqual({"kept": 11, "of": 12, "rewrite": False}, s["persona_kept_from_prev"])
+        self.assertIn("11 of the previous persona's 12 sentences are unchanged", report)
+        self.assertNotIn("rewrite", p.stdout)
+
+    def test_a_rewrite_is_called_a_rewrite(self):
+        s, p, report = self.rounds("\n".join(f"换了一种写法来讲第 {i} 件事情。" for i in range(12)))
+        self.assertEqual({"kept": 0, "of": 12, "rewrite": True}, s["persona_kept_from_prev"])
+        self.assertIn("this is a rewrite, not a patch", report)
+        self.assertIn("rewrite, not a patch", p.stdout)
+
+    def test_says_nothing_when_the_previous_persona_cannot_be_found(self):
+        s, p, report = self.rounds("完全不同的一份人设。" * 3, keep_old_file=False)
+        self.assertNotIn("persona_kept_from_prev", s)
+        self.assertIn("The persona file differs from the previous round's.", report)
+        self.assertNotIn("rewrite", report)
+
+
 class Lint(unittest.TestCase):
+    def lint(self, t, name, replies, *args):
+        rows = [{"id": f"c{i}", "split": "core", "turns": ["m"], "replies": [r]} for i, r in enumerate(replies)]
+        (t / f"{name}.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+        p = run("lint_samples.py", t / f"{name}.jsonl", "--out", t / f"{name}.json", *args)
+        return json.loads((t / f"{name}.json").read_text(encoding="utf-8")), p
+
+    def test_a_flag_that_outlives_a_patch_says_so(self):
+        t = Path(tempfile.mkdtemp())
+        dots = [f"今天第 {i} 件事办完了。" for i in range(40)]
+        r1, _ = self.lint(t, "r1", dots)
+        self.assertTrue(any("full stop" in f and "in a row" not in f for f in r1["flags"]))
+        r2, p = self.lint(t, "r2", dots, "--prev", t / "r1.json")
+        self.assertTrue(any("full stop" in f and "round 2 in a row" in f for f in r2["flags"]))
+        self.assertIn("round 2 in a row", p.stdout)
+        r3, _ = self.lint(t, "r3", [d.rstrip("。") for d in dots], "--prev", t / "r2.json")
+        self.assertFalse(any("full stop" in f for f in r3["flags"]))
+        r4, _ = self.lint(t, "r4", dots, "--prev", t / "r3.json")  # fixed, then back: counted from one again
+        self.assertTrue(any("full stop" in f and "in a row" not in f for f in r4["flags"]))
+
+    def test_a_watched_word_climbing_under_its_budget_is_flagged(self):
+        t = Path(tempfile.mkdtemp())
+        mk = lambda k: [("店里忙" if i < k else "行") + f"，第 {i} 条" for i in range(100)]
+        self.lint(t, "r1", mk(9), "--watch", "店里:0.3")
+        r2, _ = self.lint(t, "r2", mk(26), "--watch", "店里:0.3", "--prev", t / "r1.json")
+        self.assertTrue(any("went from 9% to 26%" in f and "still under its 30% budget" in f for f in r2["flags"]))
+        r3, _ = self.lint(t, "r3", mk(28), "--watch", "店里:0.3", "--prev", t / "r2.json")  # two points is noise
+        self.assertFalse(any("went from" in f for f in r3["flags"]))
+
     def test_counts_tics_and_terse_replies(self):
         t = Path(tempfile.mkdtemp())
         rows = [{"id": f"c{i}", "split": "core", "turns": ["m"], "replies": ["哎呀，" + "好" * (i % 7 + 3) + "呢？"]} for i in range(30)]

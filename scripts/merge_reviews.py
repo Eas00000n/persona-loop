@@ -30,6 +30,10 @@ for the core/holdout gap and for the change since the previous round (the core s
 same in both rounds, so they are compared scenario by scenario), and, when an audit batch was
 judged twice, how often two reviewers agree.
 
+With --prev, the report also says how many sentences of the previous round's persona are unchanged
+in this one (the two files are found by their hash beside the round folders and in versions/).
+Under half is called a rewrite: the comparison is then between two personas, not a test of a fix.
+
 Probe samples (one message asked several times) are reported in a section of their own: they
 measure how much the answers to one message vary, and a reply that is fine on its own would
 otherwise be counted against the persona five times for something a prompt mostly cannot change.
@@ -135,6 +139,24 @@ def read_verdicts(f, allowed, problems, soft, label):
                         f"{' ...' if len(unexplained) > 8 else ''}. A verdict with no reason cannot be checked or turned into a patch; "
                         f"have that batch reviewed again")
     return out
+
+
+def persona_kept(work, old_sha, new_sha):
+    """How many sentences of the previous round's persona are still in this round's, word for word.
+    The two files are found by their hash among the .md and .txt files beside the round folders and
+    in versions/. None when either is missing."""
+    found = {}
+    for f in sorted(list(work.glob("*.md")) + list(work.glob("*.txt")) + list((work / "versions").glob("*"))):
+        try:
+            text = f.read_text(encoding="utf-8").strip()
+        except (OSError, UnicodeDecodeError):
+            continue
+        found.setdefault(hashlib.sha256(text.encode("utf-8")).hexdigest()[:12], text)
+    if old_sha not in found or new_sha not in found:
+        return None
+    cut = lambda text: [s for s in (" ".join(x.split()) for x in re.split(r"[。！？!?；;\n]|\.\s", text)) if len(s) >= 4]
+    old, new = cut(found[old_sha]), set(cut(found[new_sha]))
+    return {"kept": sum(1 for s in old if s in new), "of": len(old)}
 
 
 def pc(x):
@@ -445,6 +467,12 @@ def main():
     if prev and prev.get("persona_sha") and scores["persona_sha"]:
         same_persona = prev["persona_sha"] == scores["persona_sha"]
     scores["same_persona_as_prev"] = same_persona
+    # a patch changes the lines the report pointed at; a persona written again from the top is a new persona,
+    # and the comparison with the previous round can no longer say which change did what
+    kept = persona_kept(rd.resolve().parent, prev["persona_sha"], scores["persona_sha"]) if same_persona is False else None
+    rewrite = bool(kept and kept["of"] >= 6 and kept["kept"] < kept["of"] / 2)
+    if kept:
+        scores["persona_kept_from_prev"] = dict(kept, rewrite=rewrite)
 
     def d(key):
         if not prev or prev.get(key) is None or scores.get(key) is None:
@@ -488,6 +516,13 @@ def main():
                  f"that did not, {paired['worse']} went the other way (exact sign test p {show_p(paired['p'])}: {verdict}).")
     if same_persona is not None:
         L.append("Same persona file as the previous round." if same_persona else "The persona file differs from the previous round's.")
+    if kept and not rewrite:
+        L[-1] += f" {kept['kept']} of the previous persona's {kept['of']} sentences are unchanged."
+    elif rewrite:
+        L[-1] += (f" Only {kept['kept']} of the previous persona's {kept['of']} sentences are unchanged: **this is a rewrite, not a patch.** "
+                  f"The comparison with the previous round is between two different personas. It cannot show which change did what, and "
+                  f"whatever earlier rounds fixed may have gone with the old text. Next time change the lines the report points at and "
+                  f"leave the rest word for word.")
     for name, c in scores["vs"].items():
         who = {True: " (same persona file)", False: " (a different persona file)"}.get(c.get("same_persona"), "")
         L.append(f"Against {name}{who}, on {c['n']} shared {'scenarios' if final else 'core scenarios'}: {c['better']} better, {c['worse']} worse "
@@ -656,6 +691,9 @@ def main():
     print(line)
     if paired:
         print(f"vs previous round, same {paired['n']} core scenarios: {paired['better']} better, {paired['worse']} worse, p {show_p(paired['p'])}")
+    if rewrite:
+        print(f"persona: only {kept['kept']} of the previous persona's {kept['of']} sentences are unchanged. That is a rewrite, not a patch: "
+              f"this round cannot show which change did what")
     print("top problems: " + (", ".join(f"{t} {c}" for t, c in list(scores["tags"].items())[:6]) or "none"))
     for k, ok in gate.items():
         print(f"  {'PASS' if ok else 'FAIL'}  {k}")

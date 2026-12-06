@@ -195,6 +195,13 @@ carry an emoji, contain a stock assistant phrase, repeat a phrase, and how alike
 answers to one probe are. `--watch` takes the persona's signature words with their budgets.
 From round 2 on add `--prev r1/lint.json`. Treat the flags as leads for step 7, not as verdicts.
 
+A budget is the share you want to see, not the most you would put up with: at 0.3 a word can
+sit in a quarter of the replies and never be flagged. With `--prev`, a watched word that climbed
+since the previous round is flagged even under its budget, and a flag that was also raised last
+round says how many rounds running it has stood. A flag that outlives a patch was either not
+patched or the patch did not work: deal with it in this round's patch, or write in the
+CHANGELOG why it stays.
+
 ### 6. Review every sample
 
 ```bash
@@ -283,6 +290,15 @@ the persona. The short version:
   persona arguing with itself.
 - Say what to do **instead**. "Don't always say thank you when praised" leaves a hole; "when
   praised she can gloat, praise back, or change the subject" fills it.
+- **Edit the persona; do not write it again.** Every sentence the report did not point at stays
+  word for word. A persona written again from the top changes everything at once: the next
+  round cannot show which change did what, and what earlier rounds fixed goes out with the old
+  text. In a test where the agent twice kept not one sentence from one version to the next, five
+  rounds ended where they began (22 scenarios better, 19 worse), and the first two rounds it
+  patched instead moved 30 better and 10 worse; the bundled example kept 61 of
+  65 and 69 of 69 in its last two patches. The merge report counts the sentences kept and says
+  so when a round was a rewrite. Rewriting is right once, when a first draft is a list of
+  adjectives; after that, patch.
 - Do not paste failing samples, or your rewrites of them, into the persona as examples. The
   model will repeat them word for word.
 - Some problems cannot be fixed in a prompt (variety across separate replies, most of all).
@@ -418,4 +434,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (75 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (80 tests, standard library only).
