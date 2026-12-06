@@ -362,7 +362,7 @@ def review(rd, bad=(), prefix="batch", flip=(), tags=None):
         lines = []
         for i in ids:
             h = "fail" if (i in bad) != (i in flip) else "pass"
-            lines.append(json.dumps({"id": i, "human": h, "persona": "pass", "tags": (tags or {}).get(i, []), "note": ""}))
+            lines.append(json.dumps({"id": i, "human": h, "persona": "pass", "tags": (tags or {}).get(i, []), "note": "" if h == "pass" else "reads like a form letter"}))
         (rd / "reviews" / f"{name}.verdicts.jsonl").write_text("\n".join(lines), encoding="utf-8")
         if prefix == "batch":
             (rd / "reviews" / f"{name}.patterns.md").write_text("- nothing repeats", encoding="utf-8")
@@ -775,6 +775,58 @@ class MergeAgainstTheLock(unittest.TestCase):
         text = (rd / "report.md").read_text(encoding="utf-8")
         self.assertIn("reason to stop tuning", text)
         self.assertNotIn("patch the persona, run another round", text)
+
+
+class LazyReviews(unittest.TestCase):
+    """What a reviewer in a hurry leaves behind: verdicts with no reason, one set of notes for every batch."""
+
+    KEY = "every sample has one valid verdict from its own reviewer"
+
+    def test_a_fail_with_no_reason_makes_the_round_invalid(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, bad=("c003",))
+        f = sorted((rd / "reviews").glob("batch-*.verdicts.jsonl"))
+        for x in f:
+            x.write_text(x.read_text(encoding="utf-8").replace("reads like a form letter", ""), encoding="utf-8")
+        s, p = merge(rd)
+        self.assertFalse(s["gate"][self.KEY])
+        self.assertFalse(s["passed"])
+        self.assertIn("empty note", p.stderr)
+        self.assertIn("c003", p.stderr)
+        self.assertLess(s["human_pass"], 1)  # the verdict is still counted, so the report shows what was said
+
+    def test_a_persona_fail_with_no_reason_counts_too(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd)
+        f = sorted((rd / "reviews").glob("batch-*.verdicts.jsonl"))[0]
+        rows = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines()]
+        rows[0]["persona"] = "fail"
+        f.write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+        s, p = merge(rd)
+        self.assertFalse(s["gate"][self.KEY])
+        self.assertIn(rows[0]["id"], p.stderr)
+
+    def test_a_fail_with_a_reason_is_fine(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd, bad=("c003",))
+        s, _ = merge(rd)
+        self.assertTrue(s["gate"][self.KEY])
+
+    def test_the_same_long_notes_in_two_batches_are_caught(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd)
+        text = "- most replies open with the same two words and steer every chat back to the shop\n- three replies state opening hours nobody gave them"
+        for x in (rd / "reviews").glob("batch-*.patterns.md"):
+            x.write_text(text + "\n", encoding="utf-8")
+        s, p = merge(rd)
+        self.assertFalse(s["gate"][self.KEY])
+        self.assertIn("word for word the same", p.stderr)
+
+    def test_two_reviewers_with_nothing_to_say_are_not_accused(self):
+        rd = make_round(tempfile.mkdtemp())
+        review(rd)  # every batch's notes read "- nothing repeats"
+        s, _ = merge(rd)
+        self.assertTrue(s["gate"][self.KEY])
 
 
 class Lint(unittest.TestCase):

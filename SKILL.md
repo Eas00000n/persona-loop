@@ -221,6 +221,9 @@ to the wrong batches). To review a round again from scratch, pass `--archive`.
 
 If you cannot spawn subagents, review the batches yourself one at a time, following
 `agents/reviewer.md` to the letter, and finish each batch's two files before opening the next.
+Judging every batch in one pass and writing the files with a script is not a review: the merge
+rejects a round where a `meh` or `fail` has no note saying why, or where two batches carry the
+same pattern notes word for word.
 You wrote the persona, so you will be lenient; counter it by asking of every reply "if a friend
 sent me this, would I notice anything?" and failing it when the honest answer is yes.
 
@@ -415,4 +418,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (70 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (75 tests, standard library only).

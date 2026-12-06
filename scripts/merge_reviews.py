@@ -18,8 +18,10 @@ never-used scenarios of the final check (the sealed set plus whatever no round d
   quality   human pass >= 90%, human fail <= 3%, persona pass >= 97%, flat replies <= 10%,
             no reply tagged unsafe, holdout not behind core (see below)
   validity  every scenario got a reply, every sample got exactly one valid verdict from the
-            reviewer who was given it, the samples all come from one persona and one model, and
-            there are enough of them (100 scored, 20 holdout) for the percentages to mean anything
+            reviewer who was given it (a meh or fail with an empty note is not valid, and neither
+            are batches whose pattern notes are word for word the same), the samples all come from
+            one persona and one model, and there are enough of them (100 scored, 20 holdout) for
+            the percentages to mean anything
 
 A round that fails a validity check has no score to speak of; the gate cannot pass on missing data.
 
@@ -100,7 +102,7 @@ def kappa(pairs):
 
 def read_verdicts(f, allowed, problems, soft, label):
     """-> {id: verdict}. allowed is the set of ids this file may judge."""
-    out = {}
+    out, unexplained = {}, []
     for ln, l in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
         l = l.strip()
         if not l or l.startswith("```"):
@@ -122,10 +124,16 @@ def read_verdicts(f, allowed, problems, soft, label):
             continue
         v["tags"] = [str(t).strip().lower() for t in (v.get("tags") or []) if str(t).strip()]
         v["note"] = str(v.get("note") or "").strip()
+        if not v["note"] and (v["human"] != "pass" or v["persona"] != "pass"):
+            unexplained.append(vid)  # counted, so the report still shows what the reviewer said, but the round is not valid
         for t in v["tags"]:
             if t not in KNOWN_TAGS:
                 soft.append(f"{f.name}:{ln} {vid}: tag {t!r} is not in the rubric (counted as written)")
         out[vid] = v
+    if unexplained:
+        problems.append(f"{f.name}: {len(unexplained)} verdict(s) say meh or fail with an empty note: {', '.join(unexplained[:8])}"
+                        f"{' ...' if len(unexplained) > 8 else ''}. A verdict with no reason cannot be checked or turned into a patch; "
+                        f"have that batch reviewed again")
     return out
 
 
@@ -213,6 +221,14 @@ def main():
                 problems.append(f"{f.name}: {vid} was already judged in another batch")
                 continue
             verdicts[vid] = v
+    # separate reviewers do not write the same notes word for word
+    seen_pat = {}
+    for p in sorted(rv.glob("batch-*.patterns.md")):
+        body = " ".join(p.read_text(encoding="utf-8").split())
+        if len(body) >= 80 and body in seen_pat:  # two reviewers may both write "nothing repeats"; not a paragraph
+            problems.append(f"{p.name} is word for word the same as {seen_pat[body]}: the batches were not reviewed separately")
+        elif len(body) >= 80:
+            seen_pat[body] = p.name
     missing = [i for i in samples if i not in verdicts]
     if missing:
         problems.append(f"{len(missing)} samples have no verdict: {', '.join(missing[:12])}{' ...' if len(missing) > 12 else ''}")

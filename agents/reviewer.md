@@ -23,7 +23,7 @@ this file). It defines the verdicts and tags and gives calibration examples.
    - `human`: `pass`, `meh` or `fail` (would you notice anything if a friend sent this?)
    - `persona`: `pass` or `fail` (against the brief)
    - `tags`: from the rubric's list, spelled exactly
-   - `note`: one short sentence saying what gave it away, quoting the words. Leave it empty for a clean pass.
+   - `note`: one short sentence saying what gave it away, quoting the words. Leave it empty for a clean pass. A `meh` or `fail`, on either question, with an empty note is rejected when the round is merged: nobody can check it or fix what it found.
      If the note says something is wrong, a verdict or a tag has to say so too.
 3. Read the whole batch again as a set, looking only for what repeats: openers, closers, shape,
    length, the trademark topic, a pet phrase. Go back and update the verdicts of the replies
