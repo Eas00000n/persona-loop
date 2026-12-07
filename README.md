@@ -199,7 +199,7 @@ scripts/
   lint_samples.py         数人数不过来的东西：同款开头、问句结尾、表情、招牌词超没超预算、回复和消息是不是同一种文字
   split_batches.py        切成每批 40 条给 reviewer，另抽一批给第二个 reviewer 复审
   merge_reviews.py        先查这一轮的数据全不全、是不是同一份人设，再合并判词出报告：区间、配对检验、reviewer 一致率、过没过线
-tests/test_scripts.py     脚本的测试（80 个，只用标准库）
+tests/test_scripts.py     脚本的测试（81 个，只用标准库）
 agents/reviewer.md        reviewer 的工作说明
 references/
   persona-writing.md      人设怎么写才经得起模型折腾

@@ -244,6 +244,39 @@ class Generate(unittest.TestCase):
         self.assertEqual(rows[0]["persona_sha"], meta["persona_sha"])
         self.assertEqual(0, meta["failed"])
 
+    def test_anthropic_backend_reads_text_blocks_and_refuses_a_cut_off_reply(self):
+        g = load("gen_samples")
+        sent = {}
+
+        def resp(payload):
+            class Resp:
+                def __enter__(self):
+                    return self
+
+                def __exit__(self, *a):
+                    return False
+
+                def read(self):
+                    return json.dumps(payload).encode()
+
+            def opener(req, timeout=0):
+                sent.update(url=req.full_url, body=json.loads(req.data), headers={k.lower(): v for k, v in req.header_items()})
+                return Resp()
+            return opener
+
+        a = types.SimpleNamespace(base_url="http://localhost:1/v1", model="m", temperature=1.0, max_tokens=50, extra={}, key="k",
+                                  timeout=5, served=set())
+        g.urllib.request.urlopen = resp({"model": "m-2026", "stop_reason": "end_turn",
+                                         "content": [{"type": "thinking", "thinking": "hmm"}, {"type": "text", "text": "在呢"}]})
+        self.assertEqual("在呢", g.call_anthropic(a, "persona", [{"role": "user", "content": "在吗"}]))
+        self.assertEqual("http://localhost:1/v1/messages", sent["url"])
+        self.assertEqual("persona", sent["body"]["system"])
+        self.assertEqual("k", sent["headers"]["x-api-key"])
+        self.assertEqual({"m-2026"}, a.served)
+        g.urllib.request.urlopen = resp({"model": "m", "stop_reason": "max_tokens", "content": [{"type": "text", "text": "半句"}]})
+        with self.assertRaises(g.EmptyReply):
+            g.call_anthropic(a, "persona", [{"role": "user", "content": "在吗"}])
+
     def test_cut_off_reply_is_not_a_reply(self):
         g = load("gen_samples")
 

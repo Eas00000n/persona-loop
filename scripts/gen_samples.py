@@ -4,13 +4,15 @@
 The samples have to come from the model the persona will actually run on, with the settings it
 will run with: the habits this loop hunts are the habits of that model under this prompt.
 
-Two backends:
+Three backends:
 
-  openai   any OpenAI-compatible chat endpoint (DeepSeek, OpenAI, OpenRouter, Ollama, vLLM, ...)
-           PERSONA_BASE_URL=https://api.deepseek.com  PERSONA_MODEL=deepseek-chat  PERSONA_API_KEY=...
-  cmd      any command that reads the message on stdin and prints the reply, for example
-           --cmd 'claude -p --model haiku --system-prompt-file {system_file}'
-           --cmd 'ollama run qwen3'            (no {system_file}: the persona is put in front of the message)
+  openai     any OpenAI-compatible chat endpoint (DeepSeek, OpenAI, OpenRouter, Ollama, vLLM, ...)
+             PERSONA_BASE_URL=https://api.deepseek.com  PERSONA_MODEL=deepseek-chat  PERSONA_API_KEY=...
+  anthropic  an Anthropic-compatible messages endpoint (Claude models, and gateways that serve them)
+             --backend anthropic  PERSONA_BASE_URL=https://api.anthropic.com/v1  PERSONA_MODEL=...
+  cmd        any command that reads the message on stdin and prints the reply, for example
+             --cmd 'claude -p --model haiku --system-prompt-file {system_file}'
+             --cmd 'ollama run qwen3'            (no {system_file}: the persona is put in front of the message)
 
   python3 gen_samples.py --persona work/persona.md --scenarios work/r1/scenarios.jsonl --out work/r1/samples.jsonl
 
@@ -46,7 +48,7 @@ THINK_RE = re.compile(r"<think>.*?</think>", re.S)
 LOCK = threading.Lock()
 
 
-RESERVED = {"messages", "model", "temperature", "max_tokens", "stream", "n"}
+RESERVED = {"messages", "model", "temperature", "max_tokens", "stream", "n", "system"}
 
 
 class EmptyReply(Exception):
@@ -102,6 +104,29 @@ def call_openai(a, system, messages):
     return text
 
 
+def call_anthropic(a, system, messages):
+    url = a.base_url.rstrip("/")
+    if not url.endswith("/messages"):
+        url += "/messages"
+    body = {"model": a.model, "system": system, "messages": messages, "temperature": a.temperature, "max_tokens": a.max_tokens}
+    body.update(a.extra)
+    headers = {"Content-Type": "application/json", "User-Agent": "persona-loop/1.0", "anthropic-version": "2023-06-01"}
+    if a.key:
+        headers["x-api-key"] = a.key
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
+    with urllib.request.urlopen(req, timeout=a.timeout) as r:
+        j = json.loads(r.read())
+    if j.get("model"):
+        a.served.add(str(j["model"]))
+    text = clean("".join(b.get("text", "") for b in j.get("content") or [] if b.get("type") == "text"))  # thinking blocks are not the reply
+    stop = j.get("stop_reason")
+    if not text:
+        raise EmptyReply(f"the model returned no text (stop_reason: {stop})")
+    if stop == "max_tokens":
+        raise EmptyReply(f"the reply was cut off at --max-tokens {a.max_tokens} (stop_reason: max_tokens); raise --max-tokens")
+    return text
+
+
 def call_cmd(a, system, messages):
     if len(messages) == 1:
         user = messages[0]["content"]
@@ -135,7 +160,7 @@ def json_lines(path):
 
 def run_one(a, system, sc):
     """Plays the scenario's turns in order; in a multi-turn scenario the model sees its own earlier replies."""
-    call = call_openai if a.backend == "openai" else call_cmd
+    call = {"openai": call_openai, "anthropic": call_anthropic, "cmd": call_cmd}[a.backend]
     messages, replies, t0 = [], [], time.time()
     for turn in sc["turns"]:
         messages.append({"role": "user", "content": a.wrap.replace("{message}", turn) if a.wrap else turn})
@@ -163,7 +188,7 @@ def main():
     ap.add_argument("--persona", required=True, help="the persona file; its whole text is the system prompt")
     ap.add_argument("--scenarios", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--backend", choices=["openai", "cmd"], default=None, help="default: cmd if --cmd is given, else openai")
+    ap.add_argument("--backend", choices=["openai", "anthropic", "cmd"], default=None, help="default: cmd if --cmd is given, else openai")
     ap.add_argument("--base-url", default=os.environ.get("PERSONA_BASE_URL", "https://api.openai.com/v1"))
     ap.add_argument("--model", default=os.environ.get("PERSONA_MODEL", ""))
     ap.add_argument("--api-key-env", default="PERSONA_API_KEY", help="NAME of the environment variable holding the key (never pass the key itself)")
@@ -181,6 +206,7 @@ def main():
     a = ap.parse_args()
 
     a.backend = a.backend or ("cmd" if a.cmd else "openai")
+    http = a.backend != "cmd"
     a.extra = json.loads(a.extra_body)
     clash = sorted(set(a.extra) & RESERVED)
     if clash:  # these would replace the persona, the scenario or the settings the samples are stamped with
@@ -188,21 +214,21 @@ def main():
     a.wrap = Path(a.wrap).read_text(encoding="utf-8") if a.wrap else ""
     a.key, key_from = pick_key(os.environ, a.api_key_env, a.base_url)
     a.served = set()
-    if a.backend == "openai" and not a.model:
+    if http and not a.model:
         sys.exit("no model: pass --model or set PERSONA_MODEL")
     if a.backend == "cmd" and not a.cmd:
         sys.exit("no command: pass --cmd or set PERSONA_CMD")
-    if a.backend == "openai" and not a.key and not is_local(a.base_url):
+    if http and not a.key and not is_local(a.base_url):
         print(f"warning: ${a.api_key_env} is empty; sending requests without a key", file=sys.stderr)
-    if a.backend == "openai" and key_from and key_from != a.api_key_env:
+    if http and key_from and key_from != a.api_key_env:
         print(f"note: ${a.api_key_env} is empty, using ${key_from} for api.openai.com", file=sys.stderr)
 
     system = Path(a.persona).read_text(encoding="utf-8").strip()
-    settings = {"backend": a.backend, "model": a.model if a.backend == "openai" else a.cmd,
-                "base_url": a.base_url.rstrip("/") if a.backend == "openai" else None,
-                "temperature": a.temperature if a.backend == "openai" else None,
-                "max_tokens": a.max_tokens if a.backend == "openai" else None,
-                "extra_body": a.extra if a.backend == "openai" else {}, "wrap_sha": sha(a.wrap) if a.wrap else None,
+    settings = {"backend": a.backend, "model": a.model if http else a.cmd,
+                "base_url": a.base_url.rstrip("/") if http else None,
+                "temperature": a.temperature if http else None,
+                "max_tokens": a.max_tokens if http else None,
+                "extra_body": a.extra if http else {}, "wrap_sha": sha(a.wrap) if a.wrap else None,
                 "persona_sha": sha(system)}
     a.stamp = {"persona_sha": settings["persona_sha"], "run": sha(json.dumps(settings, sort_keys=True, ensure_ascii=False))}
     scenarios = json_lines(a.scenarios)

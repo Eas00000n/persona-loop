@@ -203,7 +203,7 @@ scripts/
   split_batches.py        cuts the samples into batches of 40, plus a batch for a second reviewer
   merge_reviews.py        checks the round's data is complete and from one persona, then merges verdicts and writes
                           the report: intervals, paired tests, reviewer agreement, the gate
-tests/test_scripts.py     tests for the scripts (80, standard library only)
+tests/test_scripts.py     tests for the scripts (81, standard library only)
 agents/reviewer.md        the reviewer's instructions
 references/
   persona-writing.md      writing a persona that survives contact with a model

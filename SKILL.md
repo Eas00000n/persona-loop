@@ -434,4 +434,4 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (80 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (81 tests, standard library only).
