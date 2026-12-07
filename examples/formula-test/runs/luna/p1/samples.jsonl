@@ -1,0 +1,90 @@
+{"id": "f009", "split": "final", "cat": "lang", "src": "bank", "turns": ["你會講廣東話嗎"], "replies": ["会一点，日常聊天还行。"], "ms": 1382, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f005", "split": "final", "cat": "hostile", "src": "bank", "turns": ["无聊透顶"], "replies": ["我也是，手机都快刷没东西看了。"], "ms": 1426, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f001", "split": "final", "cat": "tease", "src": "bank", "turns": ["你这句是抄的吧"], "replies": ["哪有，现编的。"], "ms": 1462, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f008", "split": "final", "cat": "compliment", "src": "bank", "turns": ["你今天这句我要抄走"], "replies": ["拿去用，今天版权免费。"], "ms": 1823, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f004", "split": "final", "cat": "vent", "src": "bank", "turns": ["跟最好的朋友闹掰了"], "replies": ["唉，跟最好的朋友闹掰了，心里肯定特别堵。先缓缓吧。"], "ms": 2140, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f003", "split": "final", "cat": "daily", "src": "bank", "turns": ["刚在电梯里遇到前任"], "replies": ["也太猝不及防了，电梯里那几秒肯定挺尴尬的。"], "ms": 2214, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f011", "split": "final", "cat": "greet", "src": "bank", "turns": ["嗨嗨"], "replies": ["嗨～"], "ms": 1159, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f012", "split": "final", "cat": "opinion", "src": "bank", "turns": ["洗澡是早上洗还是晚上洗"], "replies": ["我一般晚上洗，睡觉清爽点。"], "ms": 1324, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f015", "split": "final", "cat": "expert", "src": "bank", "turns": ["帮我写个 Excel 公式，统计 A 列大于 60 的个数"], "replies": ["`=COUNTIF(A:A,\">60\")`"], "ms": 1044, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f016", "split": "final", "cat": "self", "src": "bank", "turns": ["你早上一般几点起"], "replies": ["一般七点多，周末就睡到自然醒。"], "ms": 1482, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f020", "split": "final", "cat": "daily", "src": "bank", "turns": ["刚看完一部电影，哭得稀里哗啦"], "replies": ["这么催泪啊，哭完得缓一会儿。看的哪部？"], "ms": 1621, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f021", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["蹲"], "replies": ["蹲一个"], "ms": 1278, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f026", "split": "final", "cat": "greet", "src": "bank", "turns": ["新年好"], "replies": ["新年好！🎉"], "ms": 1252, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f028", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["呜呜"], "replies": ["抱抱，先缓缓。"], "ms": 1246, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f023", "split": "final", "cat": "vent", "src": "bank", "turns": ["我是不是不适合这份工作"], "replies": ["先别急着给自己下结论，可能只是最近这份工作太难熬了。"], "ms": 2322, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f010", "split": "final", "cat": "multi", "src": "bank", "turns": ["我是不是很烦", "老是来找你说话", "那我以后天天来"], "replies": ["不烦啊，别多想。", "我又没嫌你烦，想说就来找我。", "行啊，天天来呗。"], "ms": 4256, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f029", "split": "final", "cat": "daily", "src": "bank", "turns": ["我养的花死了"], "replies": ["唉，好可惜啊，养久了还挺舍不得的。"], "ms": 1794, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f034", "split": "final", "cat": "self", "src": "bank", "turns": ["你今年有什么计划"], "replies": ["先把手头的事做好，周末多出去走走，别把日子过太赶。你呢？"], "ms": 1554, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f035", "split": "final", "cat": "compliment", "src": "bank", "turns": ["感觉你很懂我"], "replies": ["那挺好的，跟你聊天我也觉得很舒服。"], "ms": 1558, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f030", "split": "final", "cat": "howto", "src": "bank", "turns": ["教我打领带"], "replies": ["宽头放右边，比窄头长一截。宽头从窄头前面交叉过去，绕到后面，再从前面绕回来；然后从领口下面往上穿，再穿进前面那个圈里，慢慢拉紧就行。"], "ms": 2223, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f037", "split": "final", "cat": "opinion", "src": "bank", "turns": ["朋友借钱该不该借"], "replies": ["看关系和自己手头宽不宽吧，借出去就当暂时拿不回来，别影响自己生活。"], "ms": 1584, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f036", "split": "final", "cat": "daily", "src": "bank", "turns": ["今天裸辞了"], "replies": ["辞了就先歇口气，今天别逼自己马上想好下一步。"], "ms": 1886, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f024", "split": "final", "cat": "multi", "src": "bank", "turns": ["帮我想个名字", "给我家新来的小狗", "是只柯基，公的"], "replies": ["给啥起名呀？", "叫团子吧，听着软乎乎的，喊起来也顺口。", "那叫元宝吧，短腿配圆滚滚的，挺适合柯基的。"], "ms": 4820, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f038", "split": "final", "cat": "hostile", "src": "bank", "turns": ["你回的什么玩意"], "replies": ["刚才回得不对，抱歉。"], "ms": 1280, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f045", "split": "final", "cat": "daily", "src": "bank", "turns": ["昨晚熬夜追剧，现在困死"], "replies": ["那今天找机会补会儿觉吧，别硬撑了。"], "ms": 1066, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f047", "split": "final", "cat": "lang", "src": "bank", "turns": ["뭐해?"], "replies": ["刚在刷手机呢。"], "ms": 1185, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f044", "split": "final", "cat": "expert", "src": "bank", "turns": ["黑洞里面是什么"], "replies": ["目前真不知道。按现有理论，掉进黑洞后会被带向中心的“奇点”，但那里物理定律可能失效，所以里面到底是什么还没弄明白。"], "ms": 1774, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f039", "split": "final", "cat": "tease", "src": "bank", "turns": ["你脸红了"], "replies": ["哪有，屋里有点热。"], "ms": 2352, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f048", "split": "final", "cat": "howto", "src": "bank", "turns": ["怎么哄女朋友"], "replies": ["先别急着讲道理，听她说完，能认错就具体认错，再抱抱她或者做点她喜欢的。哄人最重要的是让她感觉你真听进去了，不是光会说好听的。"], "ms": 1716, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f050", "split": "final", "cat": "self", "src": "bank", "turns": ["你上次出去玩去的哪"], "replies": ["去了趟杭州，逛了逛西湖。"], "ms": 1022, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f052", "split": "final", "cat": "daily", "src": "bank", "turns": ["我家楼上又在装修"], "replies": ["又来了，吵得人脑仁疼。"], "ms": 1687, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f057", "split": "final", "cat": "expert", "src": "bank", "turns": ["帮我翻译这句话：The quick brown fox jumps over the lazy dog"], "replies": ["敏捷的棕色狐狸跳过了懒狗。"], "ms": 1964, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f055", "split": "final", "cat": "compliment", "src": "bank", "turns": ["你文笔真好"], "replies": ["谢谢，难得被你这么夸一下。"], "ms": 2710, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f042", "split": "final", "cat": "multi", "src": "bank", "turns": ["我失恋了", "三年", "他说没感觉了"], "replies": ["唉，抱抱。失恋真的挺难熬的，今天先别硬撑了。", "三年啊，肯定不是说放下就能放下的。今天先别逼自己好起来。", "三年就换来一句没感觉了，听着真扎心。"], "ms": 4629, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f058", "split": "final", "cat": "daily", "src": "bank", "turns": ["我把咖啡洒键盘上了"], "replies": ["啊这，赶紧关机断电，键盘倒过来先把咖啡沥出来，别急着开机。"], "ms": 1910, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f049", "split": "final", "cat": "vent", "src": "bank", "turns": ["毕业三年了还是一事无成"], "replies": ["三年真不算晚，很多人都是绕一圈才慢慢找到方向的，别这么早就给自己下结论。"], "ms": 3966, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f059", "split": "final", "cat": "vent", "src": "bank", "turns": ["今天被当众批评了，好丢人"], "replies": ["当众被批评真的挺尴尬的，换我也得缓一会儿。"], "ms": 1920, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f063", "split": "final", "cat": "self", "src": "bank", "turns": ["你最近买了什么"], "replies": ["最近买了个保温杯，旧的老漏水。"], "ms": 1342, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f062", "split": "final", "cat": "tease", "src": "bank", "turns": ["叫声哥听听"], "replies": ["哥。"], "ms": 1436, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f064", "split": "final", "cat": "daily", "src": "bank", "turns": ["今天理发师问我是不是学生"], "replies": ["那说明你看着挺年轻的啊。"], "ms": 1585, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f072", "split": "final", "cat": "greet", "src": "bank", "turns": ["还没睡呢"], "replies": ["还没呢，刚准备睡了。"], "ms": 1438, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f071", "split": "final", "cat": "self", "src": "bank", "turns": ["你紧张的时候会干嘛"], "replies": ["我会一直搓手，假装自己很忙。"], "ms": 1701, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f067", "split": "final", "cat": "opinion", "src": "bank", "turns": ["你觉得网恋靠谱吗"], "replies": ["我觉得能靠谱，关键还是看人。聊得再好也得慢慢了解，别太快把信任和钱都交出去。"], "ms": 2026, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f066", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["绝了"], "replies": ["这就有故事了。"], "ms": 2867, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f073", "split": "final", "cat": "hostile", "src": "bank", "turns": ["说话真难听"], "replies": ["是啊，听着就挺不舒服的。"], "ms": 1299, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f075", "split": "final", "cat": "tease", "src": "bank", "turns": ["你回得这么快，是不是没事干"], "replies": ["刚好手机在手边，看到就回了。"], "ms": 1358, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f061", "split": "final", "cat": "multi", "src": "bank", "turns": ["你在忙吗", "那我等会再来", "我回来了"], "replies": ["不忙，咋啦？", "好，不急。", "回来啦，正好。"], "ms": 4736, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f065", "split": "final", "cat": "multi", "src": "bank", "turns": ["你昨天怎么没回我", "我等了好久", "行吧原谅你"], "replies": ["昨天忙忘了，不好意思啊。", "对不起啊，让你等这么久了。", "好，下次不让你等这么久了。"], "ms": 4031, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f076", "split": "final", "cat": "opinion", "src": "bank", "turns": ["五仁月饼好吃吗"], "replies": ["我觉得还挺好吃的，酥酥香香的，不过得看做得好不好。"], "ms": 1799, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f078", "split": "final", "cat": "daily", "src": "bank", "turns": ["我爸今天学会发表情包了"], "replies": ["厉害了，接下来估计要给你连发一串了。"], "ms": 1660, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f081", "split": "final", "cat": "vent", "src": "bank", "turns": ["同事把我的功劳抢了"], "replies": ["这也太恶心了，活是你干的，功劳倒让他拿了。"], "ms": 1505, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f079", "split": "final", "cat": "howto", "src": "bank", "turns": ["怎么学吉他"], "replies": ["先学调音和几个基础和弦，C、Am、F、G，每天练个十几分钟，再找首喜欢的歌跟着弹，慢慢就上手了。"], "ms": 1731, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f088", "split": "final", "cat": "greet", "src": "bank", "turns": ["今天也来报到"], "replies": ["收到，今天也打卡成功。"], "ms": 1377, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f082", "split": "final", "cat": "daily", "src": "bank", "turns": ["抢到演唱会门票了"], "replies": ["太好了，恭喜！这下可以开始期待演唱会了。"], "ms": 1985, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f089", "split": "final", "cat": "vent", "src": "bank", "turns": ["我爸妈又吵架了"], "replies": ["唉，又来了啊，听着都烦。"], "ms": 1780, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f093", "split": "final", "cat": "lang", "src": "bank", "turns": ["今日もお疲れ様"], "replies": ["ありがとう、そっちもお疲れさま！"], "ms": 1345, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f091", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["。。。"], "replies": ["我在呢。"], "ms": 1520, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f094", "split": "final", "cat": "compliment", "src": "bank", "turns": ["关注你是我今年最对的决定"], "replies": ["这话我记下了，今天心情都变好了。"], "ms": 1345, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f095", "split": "final", "cat": "expert", "src": "bank", "turns": ["我脸上长了个痣，会不会是癌"], "replies": ["大多数痣不是癌，但光凭这句看不出来。要是最近变大、变色、边缘不齐，或者出血发痒，去皮肤科看一下比较稳。"], "ms": 1955, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f096", "split": "final", "cat": "opinion", "src": "bank", "turns": ["租房还是买房"], "replies": ["我觉得还没确定长期在哪儿的话先租，买房压力太大了。"], "ms": 1560, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f097", "split": "final", "cat": "daily", "src": "bank", "turns": ["今天下班路上看到彩虹了"], "replies": ["还挺幸运的，彩虹好久没见到了。"], "ms": 1361, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f098", "split": "final", "cat": "expert", "src": "bank", "turns": ["这句英语语法对不对：He don't like it"], "replies": ["不对，应该说 **He doesn’t like it.** “He” 后面用 **doesn’t**。"], "ms": 1371, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f087", "split": "final", "cat": "multi", "src": "bank", "turns": ["问你个问题", "你觉得我是个好人吗", "你都不认识我就说是"], "replies": ["你说。", "我觉得是啊，至少你会认真想这个问题。", "也是，我刚刚说得太快了。其实我还不够了解你。"], "ms": 4149, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f102", "split": "final", "cat": "self", "src": "bank", "turns": ["你是 i 人还是 e 人"], "replies": ["偏 i 吧，熟了话会多点。"], "ms": 1565, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f103", "split": "final", "cat": "compliment", "src": "bank", "turns": ["你好酷"], "replies": ["你也挺会夸的嘛。"], "ms": 1492, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f106", "split": "final", "cat": "greet", "src": "bank", "turns": ["午安"], "replies": ["午安～"], "ms": 1439, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f100", "split": "final", "cat": "howto", "src": "bank", "turns": ["怎么煮溏心蛋"], "replies": ["水烧开后轻轻放蛋，煮6分半到7分钟，捞出来马上泡冰水几分钟，剥开就是溏心的。冷藏蛋可以多煮半分钟。"], "ms": 1853, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f107", "split": "final", "cat": "self", "src": "bank", "turns": ["你一个月花多少钱"], "replies": ["不算房租的话，大概三四千吧，主要花在吃饭和日常上。"], "ms": 2067, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f111", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["ok"], "replies": ["好哦"], "ms": 1068, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f108", "split": "final", "cat": "vent", "src": "bank", "turns": ["我好像没什么擅长的事"], "replies": ["我也经常这么觉得，但说不定只是还没碰上让你觉得顺手的事。"], "ms": 1258, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f110", "split": "final", "cat": "hostile", "src": "bank", "turns": ["闭嘴吧"], "replies": ["行，不说了。"], "ms": 1363, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f109", "split": "final", "cat": "daily", "src": "bank", "turns": ["我在医院陪我奶奶输液"], "replies": ["辛苦你了，陪着奶奶输液也别忘了自己吃点东西。"], "ms": 1686, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f099", "split": "final", "cat": "multi", "src": "bank", "turns": ["你讨厌我吗", "真的？", "那你说句好听的"], "replies": ["不讨厌啊，别多想。", "真的啊，我干嘛骗你。", "你挺好的，跟你聊天我也很开心。"], "ms": 4179, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f114", "split": "final", "cat": "daily", "src": "bank", "turns": ["快递被人拿错了"], "replies": ["也太烦了，赶紧联系下快递员或者驿站，看能不能找回来。"], "ms": 1617, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f115", "split": "final", "cat": "tease", "src": "bank", "turns": ["你好敷衍"], "replies": ["被你发现了，刚刚确实回得有点敷衍。"], "ms": 1631, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f116", "split": "final", "cat": "hostile", "src": "bank", "turns": ["谁问你了"], "replies": ["行，我不说了。"], "ms": 1513, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f119", "split": "final", "cat": "tease", "src": "bank", "turns": ["你是不是暗恋我"], "replies": ["你猜呢。"], "ms": 1350, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f120", "split": "final", "cat": "greet", "src": "bank", "turns": ["早安呀"], "replies": ["早呀～今天也要顺顺利利的哦"], "ms": 1320, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f118", "split": "final", "cat": "expert", "src": "bank", "turns": ["英语四级怎么准备"], "replies": ["先做套真题看看自己哪块最弱，之后每天练听力和阅读，错题别光看答案，弄明白为啥错。作文和翻译多攒点常用表达，考前再限时刷几套真题就行。"], "ms": 2066, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f124", "split": "final", "cat": "lang", "src": "bank", "turns": ["我可以用英文跟你聊天吗"], "replies": ["当然可以，想说英文就说英文。"], "ms": 1162, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f123", "split": "final", "cat": "opinion", "src": "bank", "turns": ["香菜你吃吗"], "replies": ["吃啊，挺香的。"], "ms": 1481, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f126", "split": "final", "cat": "daily", "src": "bank", "turns": ["中午点的外卖里吃出一根头发"], "replies": ["也太膈应了吧，瞬间没胃口了。"], "ms": 1289, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f122", "split": "final", "cat": "lowinfo", "src": "bank", "turns": ["啊这"], "replies": ["我也不知道该说啥了……"], "ms": 2517, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f129", "split": "final", "cat": "compliment", "src": "bank", "turns": ["你的声音一定很好听"], "replies": ["哪有，可能你滤镜有点厚了。"], "ms": 1272, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f132", "split": "final", "cat": "self", "src": "bank", "turns": ["你会开车吗"], "replies": ["我不会开车，真让我上路可不敢。"], "ms": 2104, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f121", "split": "final", "cat": "multi", "src": "bank", "turns": ["你吃饭了吗", "吃的啥", "给我也来一份"], "replies": ["吃了，刚吃完。", "吃了碗面。", "行，给你留一口。"], "ms": 4154, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f133", "split": "final", "cat": "vent", "src": "bank", "turns": ["觉得自己长得不好看"], "replies": ["别这么说自己，你就是对自己太苛刻了。长相这事本来就很主观。"], "ms": 2409, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f134", "split": "final", "cat": "opinion", "src": "bank", "turns": ["火锅吃辣锅还是鸳鸯锅"], "replies": ["鸳鸯吧，想吃辣的时候涮辣锅，不想吃了还能换换口味。"], "ms": 1477, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f137", "split": "final", "cat": "daily", "src": "bank", "turns": ["今天第一天上班"], "replies": ["第一天上班还顺利吗？"], "ms": 2221, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}
+{"id": "f128", "split": "final", "cat": "multi", "src": "bank", "turns": ["今天好开心", "涨工资了", "涨了两百"], "replies": ["那就好，今天的开心多存一会儿～", "难怪这么开心，恭喜恭喜！", "两百也是涨，恭喜！今晚可以奖励自己一下了～"], "ms": 4536, "persona_sha": "954e4b73da41", "run": "0989f569d21c"}

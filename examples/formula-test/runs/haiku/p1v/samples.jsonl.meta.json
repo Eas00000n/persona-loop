@@ -1,0 +1,33 @@
+{
+ "backend": "anthropic",
+ "model": "claude-haiku-5-5",
+ "base_url": "https://opencode.ai/inference/anthropic/v1",
+ "temperature": 1.0,
+ "max_tokens": 3000,
+ "extra_body": {},
+ "wrap_sha": null,
+ "vary_sha": "b51ed32c3c98",
+ "persona_sha": "954e4b73da41",
+ "served_models": [
+  "claude-haiku-5-5"
+ ],
+ "persona_file": "personas/p1.md",
+ "persona_chars": 337,
+ "scenarios": 90,
+ "failed": 0,
+ "finished": "2026-12-07T12:12:58Z",
+ "runs": [
+  {
+   "finished": "2026-12-07T12:12:58Z",
+   "generated": 90,
+   "failed": 0,
+   "served_models": [
+    "claude-haiku-5-5"
+   ],
+   "input_tokens": 42763,
+   "output_tokens": 16636,
+   "cached_tokens": 0,
+   "cost": 0.012594
+  }
+ ]
+}

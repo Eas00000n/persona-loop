@@ -48,6 +48,10 @@ Useful flags:
 - `--wrap wrapper.txt`: a template for the user message with `{message}` where the scenario goes.
   If the production bot sends "@someone 在你的帖子下说：…（当前时间 21:40）", reproduce that here;
   the wrapper changes behaviour as much as the persona does.
+- `--vary notes.txt`: one line of the file is added after the persona for each scenario (the same
+  line on a rerun). If the production bot adds something at request time, her mood or what she is
+  doing, reproduce it here, or the samples will be less varied than the live bot and the patches
+  will chase a problem production does not have.
 - `--limit 5`: smoke test.
 
 ## Anthropic-compatible endpoint

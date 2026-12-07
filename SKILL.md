@@ -191,8 +191,10 @@ python3 scripts/lint_samples.py r1/samples.jsonl --watch 招牌词:0.2,另一个
 ```
 
 This counts what no reader can count: how many replies open the same way, end with a question,
-carry an emoji, contain a stock assistant phrase, repeat a phrase, and how alike the five
-answers to one probe are. `--watch` takes the persona's signature words with their budgets.
+carry an emoji, contain a stock assistant phrase, repeat a phrase, make the same move in changing
+words (the `moves` line: asking what happened, offering two guesses, handing the question back,
+inviting them to say more, the comfort kit, steps, saying their message back), and how alike the
+five answers to one probe are. `--watch` takes the persona's signature words with their budgets.
 From round 2 on add `--prev r1/lint.json`. Treat the flags as leads for step 7, not as verdicts.
 
 A budget is the share you want to see, not the most you would put up with: at 0.3 a word can
@@ -434,4 +436,5 @@ so far plus an honest list of what still fails.
 - `references/backends.md`: connecting the model that plays the persona.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (81 tests, standard library only).
+- `examples/formula-test/`: a small test of what a few persona lines and request-time notes do to formula, with the replies.
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (86 tests, standard library only).

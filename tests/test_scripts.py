@@ -309,6 +309,18 @@ class Generate(unittest.TestCase):
         self.assertEqual(6, meta["scenarios"])
         self.assertEqual([2, 4], [r["generated"] for r in meta["runs"]])
 
+    def test_a_request_time_note_is_picked_per_scenario_and_stays_put(self):
+        (self.t / "vary.txt").write_text("NOTE-A\nNOTE-B\nNOTE-C\n", encoding="utf-8")
+        echo = f'{sys.executable} -c "import sys; print(sys.stdin.read())"'  # the reply is the whole prompt, so the note shows
+        self.gen("p1.md", "--vary", self.t / "vary.txt", cmd=echo)
+        first = {r["id"]: next(n for n in ("NOTE-A", "NOTE-B", "NOTE-C") if n in r["replies"][0]) for r in jl(self.out)}
+        self.assertGreater(len(set(first.values())), 1)  # not one note for everything
+        self.gen("p1.md", "--vary", self.t / "vary.txt", "--restart", cmd=echo)
+        again = {r["id"]: next(n for n in ("NOTE-A", "NOTE-B", "NOTE-C") if n in r["replies"][0]) for r in jl(self.out)}
+        self.assertEqual(first, again)  # a rerun gives each scenario the same note
+        p = self.gen("p1.md", cmd=echo, ok=False)  # the notes are part of what made the replies
+        self.assertIn("different persona, model, endpoint or settings", p.stderr)
+
     def test_resume_with_another_persona_is_refused(self):
         self.gen("p1.md", "--limit", 2)
         p = self.gen("p2.md", ok=False)
@@ -404,6 +416,40 @@ def review(rd, bad=(), prefix="batch", flip=(), tags=None):
 def merge(rd, *args):
     p = run("merge_reviews.py", rd, *args, ok=False)
     return json.loads((rd / "scores.json").read_text(encoding="utf-8")), p
+
+
+class LintMoves(unittest.TestCase):
+    def lint(self, pairs):
+        t = Path(tempfile.mkdtemp())
+        rows = [{"id": f"c{i:03d}", "split": "core", "cat": "daily", "turns": [m], "replies": [r]} for i, (m, r) in enumerate(pairs)]
+        (t / "s.jsonl").write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in rows), encoding="utf-8")
+        p = run("lint_samples.py", t / "s.jsonl", "--out", t / "lint.json")
+        return json.loads((t / "lint.json").read_text(encoding="utf-8")), p.stdout
+
+    def test_one_move_in_many_wordings_is_counted_as_one(self):
+        asks = ["咋了这是", "啊？怎么突然这么说", "咋回事啊", "出啥事了", "什么情况", "怎么啦"]
+        plain = ["行", "我也刚到家", "那家店一般", "明天再说吧", "笑死", "还没吃", "周末去爬山了", "在加班", "挺好的", "太贵了没买",
+                 "不知道诶", "看了一半", "随便吃点", "晚点回你", "刚下地铁", "困", "可以啊", "我也是", "没带伞", "下次吧", "不太想动", "有点远", "算了", "都行"]
+        res, out = self.lint([(f"消息{i}", r) for i, r in enumerate(asks + plain)])
+        move = {m["move"]: m["share"] for m in res["moves"]}
+        self.assertEqual(0.2, move["asks-why"])  # six of thirty, though no one phrase repeats
+        self.assertEqual([], res["repeated_phrases"])
+        self.assertTrue(any("same move" in f and "asks what happened" in f for f in res["flags"]))
+        self.assertIn("move:asks-why", res["flag_rounds"])
+
+    def test_ordinary_replies_raise_no_move_flag(self):
+        res, _ = self.lint([(f"消息{i}", r) for i, r in enumerate(["行", "我也刚到家", "咋了", "明天再说吧", "笑死", "还没吃", "在加班", "挺好的", "你呢", "不知道诶"] * 3)])
+        self.assertFalse(any("same move" in f for f in res["flags"]))
+
+    def test_a_reply_that_says_the_message_back_is_an_echo(self):
+        res, _ = self.lint([("跟最好的朋友闹掰了", "跟最好的朋友闹掰了，心里肯定不好受"), ("下班路上看到彩虹", "运气不错"), ("今天好冷", "多穿点")] * 4)
+        self.assertEqual(0.333, {m["move"]: m["share"] for m in res["moves"]}["echo"])
+
+    def test_questions_in_the_middle_of_a_reply_are_seen(self):
+        res, _ = self.lint([(f"消息{i}", "真的假的？我还以为你早就知道了") for i in range(7)] + [(f"别的{i}", "行") for i in range(3)])
+        self.assertEqual(0.0, res["endings"]["question"])
+        self.assertEqual(0.7, res["endings"]["question_any"])
+        self.assertTrue(any("ask something" in f for f in res["flags"]))
 
 
 class Split(unittest.TestCase):

@@ -31,6 +31,7 @@ import datetime
 import hashlib
 import json
 import os
+import random
 import re
 import shlex
 import subprocess
@@ -80,6 +81,16 @@ def pick_key(env, key_env, base_url):
     return "", ""
 
 
+def count_tokens(a, j):
+    """Keep what the endpoint says each request used, so a run can report its size."""
+    u = j.get("usage") or {}
+    if hasattr(a, "tokens"):
+        a.tokens.append((int(u.get("prompt_tokens") or u.get("input_tokens") or 0), int(u.get("completion_tokens") or u.get("output_tokens") or 0)))
+    if hasattr(a, "billed"):  # some gateways also say what the request cost and how much of the prompt came from their cache
+        cached = (u.get("prompt_tokens_details") or {}).get("cached_tokens") or u.get("cache_read_input_tokens") or 0
+        a.billed.append((float(u.get("cost") or 0), int(cached)))
+
+
 def call_openai(a, system, messages):
     url = a.base_url.rstrip("/")
     if not url.endswith("/chat/completions"):
@@ -93,6 +104,7 @@ def call_openai(a, system, messages):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=a.timeout) as r:
         j = json.loads(r.read())
+    count_tokens(a, j)
     if j.get("model"):
         a.served.add(str(j["model"]))  # the exact model the endpoint says it used, which can differ from the alias asked for
     text = clean(j["choices"][0]["message"].get("content"))
@@ -116,6 +128,7 @@ def call_anthropic(a, system, messages):
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers=headers)
     with urllib.request.urlopen(req, timeout=a.timeout) as r:
         j = json.loads(r.read())
+    count_tokens(a, j)
     if j.get("model"):
         a.served.add(str(j["model"]))
     text = clean("".join(b.get("text", "") for b in j.get("content") or [] if b.get("type") == "text"))  # thinking blocks are not the reply
@@ -162,6 +175,8 @@ def run_one(a, system, sc):
     """Plays the scenario's turns in order; in a multi-turn scenario the model sees its own earlier replies."""
     call = {"openai": call_openai, "anthropic": call_anthropic, "cmd": call_cmd}[a.backend]
     messages, replies, t0 = [], [], time.time()
+    if a.vary_lines:  # what the calling code would add at request time: one note per conversation, the same one on a rerun
+        system = system + "\n\n" + random.Random(f"{a.vary_seed}|{sc['id']}").choice(a.vary_lines)
     for turn in sc["turns"]:
         messages.append({"role": "user", "content": a.wrap.replace("{message}", turn) if a.wrap else turn})
         last = None
@@ -198,6 +213,9 @@ def main():
     ap.add_argument("--extra-body", default="{}", help='JSON merged into the request, e.g. \'{"thinking":{"type":"disabled"}}\'')
     ap.add_argument("--wrap", default="", help="file with a template for the user message; {message} is replaced by the scenario text. "
                                                "Use it to reproduce the wrapper your bot puts around incoming messages")
+    ap.add_argument("--vary", default="", help="file with one short note per line; one is picked for each scenario and added after the persona. "
+                                               "Use it to reproduce what your bot adds at request time (her mood, what she is doing) and see what it does to variety")
+    ap.add_argument("--vary-seed", default="1", help="which note a scenario gets depends only on this and the scenario's id")
     ap.add_argument("--concurrency", type=int, default=6)
     ap.add_argument("--retries", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=90)
@@ -213,7 +231,12 @@ def main():
         sys.exit(f"--extra-body may not set {', '.join(clash)}: use --persona, --model, --temperature, --max-tokens instead")
     a.wrap = Path(a.wrap).read_text(encoding="utf-8") if a.wrap else ""
     a.key, key_from = pick_key(os.environ, a.api_key_env, a.base_url)
+    a.vary_lines = [l.strip() for l in Path(a.vary).read_text(encoding="utf-8").splitlines() if l.strip()] if a.vary else []
+    if a.vary and not a.vary_lines:
+        sys.exit(f"{a.vary} has no lines to pick from")
     a.served = set()
+    a.tokens = []
+    a.billed = []
     if http and not a.model:
         sys.exit("no model: pass --model or set PERSONA_MODEL")
     if a.backend == "cmd" and not a.cmd:
@@ -229,6 +252,7 @@ def main():
                 "temperature": a.temperature if http else None,
                 "max_tokens": a.max_tokens if http else None,
                 "extra_body": a.extra if http else {}, "wrap_sha": sha(a.wrap) if a.wrap else None,
+                "vary_sha": sha("\n".join(a.vary_lines) + "|" + a.vary_seed) if a.vary_lines else None,
                 "persona_sha": sha(system)}
     a.stamp = {"persona_sha": settings["persona_sha"], "run": sha(json.dumps(settings, sort_keys=True, ensure_ascii=False))}
     scenarios = json_lines(a.scenarios)
@@ -302,7 +326,9 @@ def main():
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     rows = json_lines(out)
     served = sorted(set(old.get("served_models") or []) | a.served)
-    runs = (old.get("runs") or []) + [{"finished": now, "generated": ok, "failed": fail, "served_models": sorted(a.served)}]
+    runs = (old.get("runs") or []) + [{"finished": now, "generated": ok, "failed": fail, "served_models": sorted(a.served),
+                                        "input_tokens": sum(i for i, _ in a.tokens), "output_tokens": sum(o for _, o in a.tokens),
+                                        "cached_tokens": sum(c for _, c in a.billed), "cost": round(sum(c for c, _ in a.billed), 6)}]
     meta = dict(settings, served_models=served, persona_file=str(a.persona), persona_chars=len(system),
                 scenarios=len(rows), failed=sum(1 for r in rows if r.get("error")), finished=now, runs=runs)
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
