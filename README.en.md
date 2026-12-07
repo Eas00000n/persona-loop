@@ -34,7 +34,21 @@ On scenarios that never appeared during tuning, a persona written carefully once
 3. Independent reviewer agents judge every reply blind (they never see the persona) on two questions: **would a real person type this, and is it her?**
 4. Trace each problem back to the line in the persona that causes it, and change that line.
 5. Run it again. Every round includes scenarios that have never been used, to catch a persona that only got better on the ones it was tuned on.
-6. Stop when the gate passes, when no gain can be measured, or when new scenarios stop following the tuned ones; then run one final check on scenarios that were sealed away until then.
+6. After two or three rounds, and again before the final check, **a person spends ten minutes on a blind test**: two replies to the same message, old persona and new, which reads more like a person.
+7. Stop when the gate passes, when no gain can be measured, or when new scenarios stop following the tuned ones; then run one final check on scenarios that were sealed away until then.
+
+### Why a person has to look
+
+The reviewers are models. They can read a few hundred replies for you and find what is wrong, but they share blind spots: I used the same kind of reviewers to rank a dozen chat models by how human they sound, published it, and many people who use those models said the order did not match their experience. So whether the loop is going the right way cannot be left to models alone.
+
+One step of the loop is now for a person. The agent gives you a local address; behind it are forty questions, one key each:
+
+- **Pairs** (24): the same message, this round's reply and an earlier round's, sides shuffled, and you are not told which is new. Pick the one that reads more like a real person, or "about the same".
+- **Singles** (16): does this one reply read like a real person? After a "no" you can tap why (too written, customer service, too long, formula, not this character, ...).
+
+When you finish it reports: whether the new version really reads better to a person; whether you accept the replies the reviewers passed; and the replies you rejected, with your reasons, which rank above the reviewers' findings when the persona is patched next. If the new version is no better, or worse, the loop goes back, and your objections are written into the brief the reviewers judge by.
+
+You do not have to be at the computer: it can write a single offline page to send you, and read back the results you return.
 
 ## Using it
 
@@ -52,7 +66,7 @@ Then, in a new session:
 Use persona-loop to tune a persona: a woman in her early twenties replying to fans on X, sarcastic but likeable, into video games.
 ```
 
-If you already have a persona that "sounds like an AI" or "keeps breaking character", hand it over instead. The skill takes it from there: fill the gaps, write scenarios, generate samples, send out reviewers, show you the report, patch, repeat.
+If you already have a persona that "sounds like an AI" or "keeps breaking character", hand it over instead. The skill takes it from there: fill the gaps, write scenarios, generate samples, send out reviewers, show you the report, patch, repeat; every few rounds it asks you for ten minutes on a blind test.
 
 It needs API access to the model that will play the character (any OpenAI-compatible endpoint: DeepSeek, OpenAI, OpenRouter, a local Ollama), given as three environment variables: `PERSONA_BASE_URL`, `PERSONA_MODEL`, `PERSONA_API_KEY`. The key stays in the environment variable; do not paste it into the chat. The scripts read only the one variable you name (one exception: when the requests really go to api.openai.com and that variable is empty, `OPENAI_API_KEY` is used), never write it to a file, and never send one provider's key to another provider's endpoint.
 
@@ -117,7 +131,7 @@ Two things to be clear about. The numbers above come from the account's profile 
 
 ## Without an agent
 
-The five scripts use only the Python standard library and run on their own:
+The six scripts use only the Python standard library and run on their own:
 
 ```bash
 python3 scripts/make_scenarios.py --lang en --custom custom.txt --round 1 --out work/r1/scenarios.jsonl
@@ -128,6 +142,8 @@ python3 scripts/split_batches.py work/r1/samples.jsonl --dir work/r1/reviews --s
 python3 scripts/merge_reviews.py work/r1
 # from round 2: make_scenarios.py --round 2 --out work/r2/scenarios.jsonl (the pool and the deal are in work/scenarios.lock.json)
 #               merge_reviews.py work/r2 --prev work/r1/scores.json
+# after two or three rounds, a person's blind test: open the address it prints; it reports when they finish
+python3 scripts/human_check.py serve work/r3 --against work/r1
 # at the end: make_scenarios.py --round N --final --out work/final/scenarios.jsonl, then the same steps
 ```
 
@@ -191,7 +207,7 @@ Not verified: the prompts the sub-sessions received are encrypted and could not 
 ## What is in the repository
 
 ```
-SKILL.md                  the procedure: eight steps, when to stop, what to hand over
+SKILL.md                  the procedure: nine steps, when to stop, what to hand over
 INSTALL.md                the install steps, written for the agent
 scripts/
   make_scenarios.py       deals the scenarios: a fixed core, holdout that is new each round and never reused,
@@ -203,7 +219,9 @@ scripts/
   split_batches.py        cuts the samples into batches of 40, plus a batch for a second reviewer
   merge_reviews.py        checks the round's data is complete and from one persona, then merges verdicts and writes
                           the report: intervals, paired tests, reviewer agreement, the gate
-tests/test_scripts.py     tests for the scripts (86, standard library only)
+  human_check.py          the blind test for a person: builds the page (pairs and single replies), collects the answers,
+                          and reports them against the reviewers' verdicts
+tests/test_scripts.py     tests for the scripts (93, standard library only)
 agents/reviewer.md        the reviewer's instructions
 references/
   persona-writing.md      writing a persona that survives contact with a model
@@ -211,8 +229,10 @@ references/
   patching.md             from report to cause to edit, and what a prompt cannot fix
   scenario-design.md      what the scenarios should cover, and keeping the holdout clean
   backends.md             connecting the model
+  person-check.md         getting the blind test to a person, reading the result, using it in the next round
 assets/
   persona-template.md     skeleton for the first draft
+  human-check.html        the blind test page (one file, works offline)
   scenarios/zh.txt en.txt general scenario banks (419 Chinese, 374 English), 17 categories plus probes
 docs/make_chart.py        draws the chart above from the example's scores.json files
 docs/reading-the-numbers.en.md  the example run's full numbers and how to read them
@@ -225,6 +245,7 @@ examples/ali-catcafe/     every file from the run above: ten rounds, the round 8
 - It does not decide who the character is. Where the character is undecided, the report says so and asks you.
 - It cannot fix what a prompt cannot reach: answers to the same message being too alike, memory across conversations, a safety net for crisis messages. It lists these as runtime recommendations for you to build in code.
 - It is not a safety evaluation. The rubric says how to judge a reply to a crisis message, but the judges are models and no professional has reviewed any of it. Before a character meets real users, crisis handling needs its own work and its own checks.
+- It does not stand in for the real audience. The blind test is one or two people and forty replies: enough to tell direction, not small differences, and it cannot show repetition across replies.
 - It does not promise followers, and it does not promise the gate will pass. What it gives you is a clear view of what your character does across a few hundred replies, whether each change helped, and how far that conclusion can be trusted.
 
 ## License

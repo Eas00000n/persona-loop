@@ -55,7 +55,7 @@ git clone --depth 1 https://github.com/Eas00000n/persona-loop "<skills folder>/p
 python3 -m unittest discover -s "<skills folder>/persona-loop/tests"
 ```
 
-86 tests, about ten seconds, no network. If they pass, the scripts work on this machine. If
+93 tests, about ten seconds, no network. If they pass, the scripts work on this machine. If
 `python3` is missing or older than 3.8, the skill cannot run: say so in your report.
 
 ## 4. Report to the user

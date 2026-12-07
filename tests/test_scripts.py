@@ -1,4 +1,4 @@
-"""Tests for the five scripts. Standard library only:
+"""Tests for the scripts. Standard library only:
 
     python3 -m unittest discover -s tests -v
 
@@ -1000,6 +1000,152 @@ class Lint(unittest.TestCase):
         self.assertEqual(0.4, res["length"]["terse"])
         self.assertEqual("哎呀", res["openers"][0]["text"])
         self.assertTrue(any("four characters" in f for f in res["flags"]))
+
+
+def write_round(folder, n=40, tag="new", verdict=lambda k: "pass" if k % 2 else "meh", probes=2):
+    """A round folder with n scored replies over four categories, a couple of probe rows, and reviewer verdicts."""
+    d = Path(folder)
+    (d / "reviews").mkdir(parents=True, exist_ok=True)
+    rows = [{"id": f"c{k:03d}", "split": "core", "cat": ["daily", "vent", "self", "tease"][k % 4], "turns": [f"message {k}"],
+             "replies": [f"{tag} reply {k}"]} for k in range(n)]
+    rows += [{"id": f"p1-{k}", "split": "probe", "cat": "probe", "turns": ["the probe"], "replies": [f"{tag} probe {k}"]} for k in range(probes)]
+    (d / "samples.jsonl").write_text("\n".join(json.dumps(r) for r in rows) + "\n", encoding="utf-8")
+    if verdict:
+        (d / "reviews" / "batch-01.verdicts.jsonl").write_text(
+            "\n".join(json.dumps({"id": f"c{k:03d}", "human": verdict(k), "persona": "pass", "tags": [], "note": ""}) for k in range(n)) + "\n", encoding="utf-8")
+    return d
+
+
+class HumanCheck(unittest.TestCase):
+    def setUp(self):
+        self.t = Path(tempfile.mkdtemp())
+        self.new = write_round(self.t / "r3", tag="new")
+        self.old = write_round(self.t / "r1", tag="old", verdict=lambda k: "fail")
+        (self.t / "brief.md").write_text("who she is", encoding="utf-8")
+
+    def key(self):
+        return json.loads((self.new / "human-check" / "key.json").read_text(encoding="utf-8"))
+
+    def answer(self, pick, single=lambda it: "pass"):
+        """A results file as the page would produce it. pick(item) names the round to prefer: new, old or same."""
+        k = self.key()
+        ans = []
+        for it in k["items"]:
+            if it["kind"] == "pair":
+                want = pick(it)
+                ans.append({"id": it["id"], "choice": "same" if want == "same" else "left" if it["left"] == want else "right", "note": ""})
+            else:
+                ans.append({"id": it["id"], "choice": single(it), "reasons": ["service"] if single(it) == "fail" else []})
+        f = self.t / "results.json"
+        f.write_text(json.dumps({"check": k["id"], "answers": ans}), encoding="utf-8")
+        return f
+
+    def test_the_page_is_blind_and_the_key_is_not(self):
+        run("human_check.py", "make", self.new, "--against", self.old)
+        k = self.key()
+        pairs = [i for i in k["items"] if i["kind"] == "pair"]
+        singles = [i for i in k["items"] if i["kind"] == "single"]
+        self.assertEqual((len(pairs), len(singles)), (24, 16))
+        self.assertEqual({i["left"] for i in pairs}, {"new", "old"}, "the newer reply must not always sit on the same side")
+        self.assertFalse({i["sid"] for i in pairs} & {i["sid"] for i in singles})
+        self.assertFalse([i for i in k["items"] if i["sid"].startswith("p1-")], "probe rows are not for a person to judge")
+        self.assertEqual(sum(1 for i in singles if i["verdict_new"] == "pass"), 8, "half the singles are replies the reviewers passed")
+        html = (self.new / "human-check" / "check.html").read_text(encoding="utf-8")
+        self.assertIn("new reply", html)
+        self.assertIn("who she is", html)
+        for word in ('"left": "new"', '"left": "old"', "verdict_new", '"sid"'):
+            self.assertNotIn(word, html, "the page must not say which reply is which or what the reviewers thought")
+
+    def test_score_reads_a_results_file_and_says_which_round_reads_better(self):
+        run("human_check.py", "make", self.new, "--against", self.old)
+        p = run("human_check.py", "score", self.new, "--answers", self.answer(lambda it: "new"))
+        self.assertIn("this round reads better", p.stdout)
+        res = json.loads((self.new / "human-check" / "result.json").read_text(encoding="utf-8"))
+        self.assertEqual((res["pairs"]["new"], res["pairs"]["old"], res["pairs"]["verdict"]), (24, 0, "newer"))
+        # the earlier round failed everything, so the reviewers saw a difference wherever this round passed
+        self.assertEqual(res["pairs"]["with_reviewers"][0], res["pairs"]["with_reviewers"][1])
+        self.assertTrue((self.new / "human-check" / "report.md").exists())
+
+    def test_score_says_so_when_the_earlier_round_reads_better_or_nothing_shows(self):
+        run("human_check.py", "make", self.new, "--against", self.old)
+        p = run("human_check.py", "score", self.new, "--answers", self.answer(lambda it: "old"))
+        self.assertIn("EARLIER round reads better", p.stdout)
+        flip = iter(["new", "old"] * 12)
+        p = run("human_check.py", "score", self.new, "--answers", self.answer(lambda it: next(flip)))
+        self.assertIn("no difference shown", p.stdout)
+
+    def test_singles_show_where_the_person_and_the_reviewers_part(self):
+        run("human_check.py", "make", self.new, "--against", self.old)
+        p = run("human_check.py", "score", self.new, "--answers", self.answer(lambda it: "new", single=lambda it: "fail"))
+        self.assertIn("rejected 8 of 8 replies the reviewers passed", p.stdout)
+        res = json.loads((self.new / "human-check" / "result.json").read_text(encoding="utf-8"))
+        self.assertEqual(res["singles"]["reviewers_passed"], [0, 8])
+        self.assertEqual(res["singles"]["estimated_pass_rate"], 0.0)
+        self.assertEqual(res["singles"]["reasons"], {"service": 16})
+        report = (self.new / "human-check" / "report.md").read_text(encoding="utf-8")
+        self.assertIn("customer-service tone", report)
+        self.assertIn("new reply", report, "the report quotes the replies the person said no to")
+
+    def test_round_one_has_only_singles(self):
+        run("human_check.py", "make", self.new)
+        k = self.key()
+        self.assertEqual({i["kind"] for i in k["items"]}, {"single"})
+        self.assertEqual(len(k["items"]), 30)
+
+    def test_answers_for_another_check_are_refused_and_a_check_is_not_overwritten(self):
+        run("human_check.py", "make", self.new, "--against", self.old)
+        f = self.answer(lambda it: "new")
+        wrong = self.t / "wrong.json"
+        wrong.write_text(json.dumps({"check": "somethingelse", "answers": []}), encoding="utf-8")
+        p = run("human_check.py", "score", self.new, "--answers", wrong, ok=False)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("wrong file", p.stderr)
+        run("human_check.py", "score", self.new, "--answers", f)
+        p = run("human_check.py", "make", self.new, "--against", self.old, ok=False)
+        self.assertNotEqual(p.returncode, 0)
+        self.assertIn("already holds answers", p.stderr)
+        run("human_check.py", "make", self.new, "--against", self.old, "--again", "--seed", 2)
+        self.assertTrue((self.new / "human-check-1" / "result.json").exists(), "the earlier check is set aside, not deleted")
+        self.assertFalse((self.new / "human-check" / "answers.jsonl").exists())
+
+    def test_serve_collects_answers_and_scores_when_the_person_finishes(self):
+        import re as _re
+        import urllib.request
+        proc = subprocess.Popen([sys.executable, str(S / "human_check.py"), "serve", str(self.new), "--against", str(self.old), "--pairs", "8", "--singles", "4", "--wait", "1"],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+        try:
+            url = ""
+            for _ in range(30):
+                line = proc.stdout.readline()
+                m = _re.search(r"http://127\.0\.0\.1:\d+/\?t=\S+", line)
+                if m:
+                    url = m.group(0)
+                    break
+            self.assertTrue(url, "serve must print the address to open")
+            base, token = url.split("/?t=")
+            opener = urllib.request.build_opener()  # not urlopen: other tests in this file replace it
+            page = opener.open(url, timeout=10).read().decode("utf-8")
+            self.assertIn("new reply", page)
+
+            def post(path, body, t=token):
+                req = urllib.request.Request(f"{base}/{path}?t={t}", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+                return opener.open(req, timeout=10).status
+
+            with self.assertRaises(Exception):
+                post("answer", {"id": "q01", "choice": "left"}, t="nope")
+            k = self.key()
+            ans = [{"id": it["id"], "choice": ("left" if it["left"] == "new" else "right") if it["kind"] == "pair" else "pass"} for it in k["items"]]
+            self.assertEqual(post("answer", ans[0]), 200)
+            self.assertEqual(len(jl(self.new / "human-check" / "answers.jsonl")), 1, "each answer is on disk as soon as it is given")
+            self.assertEqual(post("done", {"check": k["id"], "answers": ans}), 200)
+            out, err = proc.communicate(timeout=20)
+        finally:
+            if proc.poll() is None:
+                proc.kill()
+        self.assertEqual(proc.returncode, 0, err)
+        self.assertIn("this round reads better", out)
+        res = json.loads((self.new / "human-check" / "result.json").read_text(encoding="utf-8"))
+        self.assertEqual((res["answered"], res["pairs"]["new"]), (12, 8))
 
 
 if __name__ == "__main__":

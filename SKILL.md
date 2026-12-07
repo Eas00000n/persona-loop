@@ -17,9 +17,10 @@ So the method is a loop, and the persona is whatever survives it:
 draft persona ─▶ sample 200+ replies ─▶ lint + review every reply ─▶ diagnose ─▶ patch ─┐
       ▲                (from the real model)   ("would a person say this?")              │
       └──────────────────────── until the gate passes ◀────────────────────────────────┘
-                                         │
-                                         ▼
-              final check: scenarios that were sealed away and never tuned on
+                 │                               │
+                 ▼                               ▼
+   every few rounds: a person,      final check: scenarios that were sealed
+   blind, ten minutes (step 9)      away and never tuned on
 ```
 
 What this measures, and what it does not: the reviewers are models reading against a written
@@ -27,6 +28,13 @@ rubric, not the character's real audience. The loop is good at finding what is w
 persona and at telling a large improvement from none. It cannot certify that people will like
 the character, and it cannot tell 89% from 91%. The scripts print the uncertainty next to every
 number; carry it into what you tell the user.
+
+Models also share blind spots. A ranking of chat models made with reviewers like these came
+out in an order that people who use those models did not recognise. So the reviewers do the
+reading, which a person cannot do for hundreds of replies, and a person decides whether the
+loop is going the right way, which the reviewers cannot be trusted to do alone. Step 9 puts
+forty blind choices in front of a person every few rounds. Do not skip it because the scores
+look good: that is when it matters.
 
 The method was written down after tuning @dafeifish, an AI character account on X whose persona
 went through more than twenty revisions by reading large batches of real replies and changing
@@ -58,7 +66,8 @@ custom.txt          scenarios written for this character
 fresh.txt           scenarios added after round 1 (they only ever become holdout)
 scenarios.lock.json written by make_scenarios.py: which scenario is core, sealed, or used by which round
 CHANGELOG.md        one entry per round: what changed, why, what it was expected to move
-r1/ r2/ ...         scenarios.jsonl, samples.jsonl (+ .meta.json), lint.json, reviews/, report.md, scores.json
+r1/ r2/ ...         scenarios.jsonl, samples.jsonl (+ .meta.json), lint.json, reviews/, report.md, scores.json,
+                    and human-check/ in the rounds a person looked at (step 9)
 final/              the same files for the final check
 versions/           persona-v0.md, persona-v1.md, ... a copy before every patch
 ```
@@ -327,7 +336,9 @@ shrank to 17 against 8, within chance, when the earlier round was reviewed again
 
 After round 1, show the user the report's headline numbers and a dozen samples (the best, the
 worst, the typical) before patching. They know the character better than any rubric, and one
-"she would never say that" from them is worth a round.
+"she would never say that" from them is worth a round. If they have ten minutes, run step 9
+on round 1 now (`human_check.py serve r1`, thirty single replies): it is the cheapest moment
+to learn that the reviewers and the user do not hear the same thing.
 
 ### 8. Go again
 
@@ -362,6 +373,66 @@ from 89.4% to 91.1% without anything having changed. So:
   either way; the report prints p-values there too so you are not tempted.
 - Never quote the best single round as the result.
 
+### 9. Put it in front of a person
+
+Everything up to here is models judging a model. Before the loop goes far on that, and before
+any result is reported, a person has to look. The script makes it ten minutes of their time:
+
+```bash
+python3 scripts/human_check.py serve r3 --against r1
+```
+
+It prints an address. The person opens it and answers about forty questions, one key each,
+without knowing which reply is which:
+
+- 24 **pairs**: the same message with this round's reply and the earlier round's, sides
+  shuffled. Which reads more like a real person? A, B, or about the same.
+- 16 **singles**: one reply from this round. Does it read like a real person? If not, a tap on
+  why. Half are replies the reviewers passed and half are ones they did not.
+
+Answers are saved as they are given; the command returns when the person finishes, writes
+`r3/human-check/report.md` and prints what the answers say. Run it in the background and tell
+the user the address. If they are not at this machine, or you cannot open a port,
+`references/person-check.md` has three other ways to get the questions to them, and what to
+tell them (never which side is the new one).
+
+**When.** Three moments; the first two are not optional when a person can be reached.
+
+1. **After round 2 or 3**, once a patch has had a round to show itself: the latest round
+   against round 1. A few rounds in is early enough to turn round if the reviewers are leading
+   the persona somewhere a person does not like, and late enough that there is something to
+   compare.
+2. **Before the final check**: the last round against round 1. A loop whose last round a
+   person does not prefer to its first has not improved the persona, whatever the scores say.
+3. Whenever the scores and the user's own reading disagree, or the user says the replies still
+   feel off. Run it on the latest round against the round they last liked.
+
+**What to do with the answer.** The report's last section says which of these you are in.
+
+- **This round reads better to the person.** The reviewers and the person are pulling the same
+  way. Carry on.
+- **No difference shown.** The patches moved the reviewers' scores and not what a person
+  hears. Do not run another round on reviewer findings alone. Patch next on what the person
+  marked: the reasons they tapped and the replies they said no to are listed in the report.
+- **The earlier round reads better.** Put that round's persona back from `versions/`. The
+  reviewers have been rewarding something this person dislikes (often curtness, or casual
+  speech laid on too thick), so fix the ruler before running again: write what the person
+  objected to into `brief.md` as lines a reviewer can check. That is a change of ruler; step 7
+  says how to record it and what it does to comparisons.
+- **The person rejected replies the reviewers passed** (the report says so at three in ten or
+  more). The pass rate overstates how the persona reads. Same repair: their reasons go into
+  the brief. From then on, quote the reviewers' rate together with the person's.
+- **The person accepted what the reviewers failed.** The reviewers are stricter than this
+  reader, or strict about things they do not mind. Do not spend rounds on those findings.
+
+Forty answers are few: 18 of 24 pairs one way is the least that shows a difference. They
+decide direction and whether the reviewers can be trusted. They do not replace reading every
+reply, which is still how habits are found, and a person looking at one reply at a time cannot
+see repetition across replies at all.
+
+If no person can be reached, go on with the loop, and put in the first line of the hand-over
+that no person has checked the result.
+
 ### When to stop
 
 Stop tuning in one of three cases. The first is success; the other two say the loop has
@@ -372,7 +443,9 @@ nothing more to tell you.
    reply tagged unsafe, holdout not behind core, and every validity check. (Defaults of
    `merge_reviews.py`; change them only if the user asks, and say so in the hand-over.) The
    second round is a rerun of the unchanged persona: `merge_reviews.py` reports whether the
-   persona file is the same as the previous round's.
+   persona file is the same as the previous round's. A gate passed by reviewers is not yet
+   success: the person check before the final check (step 9) has to agree, or at least not
+   say the opposite.
 2. **The last two patches together show no gain.** Merge the current round with
    `--compare` against the round two patches back (same rubric; see step 7 if it changed).
    If that paired line is within chance, stop. A single patch within chance is not a reason
@@ -415,6 +488,9 @@ The example's `baseline-oneshot/` is that comparison.
 - the final check's result with its 95% interval, stated against the bar the way the report
   states it (above / at / below), and the reviewer agreement measured on its audit, with both
   reviewers' pass rates
+- what the person checks said (step 9): which round against which, how the pairs fell, how
+  many of the replies the reviewers passed the person also accepted, and who the person was.
+  If there was no person check, say so first, before any number
 - the round-by-round scores as a small table (reads as a person / fails / in character / flat / holdout gap),
   marked where the brief or rubric changed
 - `CHANGELOG.md`
@@ -422,7 +498,8 @@ The example's `baseline-oneshot/` is that comparison.
   ("What a prompt cannot fix")
 - 15-20 samples from the last round, picked to be representative rather than flattering
 - what you did not test (languages, long conversations, images, real traffic), and that the
-  judges were models: nobody has shown these replies to the character's actual audience
+  judges were models checked by one or two people on forty replies: nobody has shown these
+  replies to the character's actual audience
 
 Report the numbers as they are. If the gate did not pass, the deliverable is the best persona
 so far plus an honest list of what still fails.
@@ -434,7 +511,8 @@ so far plus an honest list of what still fails.
 - `references/review-rubric.md`: what "a person would not say this" looks like, with the tag list. Read before step 6.
 - `references/patching.md`: turning findings into edits, and what a prompt cannot fix. Read before step 7.
 - `references/backends.md`: connecting the model that plays the persona.
+- `references/person-check.md`: getting the blind questions to a person, reading their answers, and turning them into the next round. Read before step 9.
 - `agents/reviewer.md`: the reviewer's instructions (hand this path to each reviewer).
 - `assets/persona-template.md`: skeleton for v0.
 - `examples/formula-test/`: a small test of what a few persona lines and request-time notes do to formula, with the replies.
-- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (86 tests, standard library only).
+- `tests/`: `python3 -m unittest discover -s tests` checks the scripts (93 tests, standard library only).
